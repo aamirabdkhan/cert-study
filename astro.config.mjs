@@ -7,6 +7,7 @@ import rehypeKatex from 'rehype-katex';
 import remarkCallouts from './src/lib/remark-callouts.ts';
 import rehypeResponsiveTables from './src/lib/rehype-tables.ts';
 import remarkWikilinks from './src/lib/remark-wikilinks.ts';
+import remarkStripEmoji from './src/lib/remark-strip-emoji.ts';
 import { slugify } from './src/lib/notes.ts';
 import { readdirSync } from 'node:fs';
 
@@ -37,12 +38,13 @@ const wikilinkIndex = buildWikilinkIndex();
 
 // https://astro.build/config
 export default defineConfig({
+  site: process.env.SITE_URL || 'https://cert-study.vercel.app',
   output: 'static',
   adapter: vercel({ webAnalytics: { enabled: true } }),
   integrations: [sitemap()],
   image: { service: passthroughImageService() },
   markdown: {
-    remarkPlugins: [remarkMath, [remarkWikilinks, { index: wikilinkIndex }], remarkCallouts],
+    remarkPlugins: [remarkMath, remarkStripEmoji, [remarkWikilinks, { index: wikilinkIndex }], remarkCallouts],
     rehypePlugins: [rehypeKatex, rehypeResponsiveTables],
     shikiConfig: { themes: { light: 'github-light', dark: 'github-dark' } },
   },

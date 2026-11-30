@@ -3,12 +3,18 @@ import '../styles/tokens.css';
 import '../styles/base.css';
 import 'katex/dist/katex.min.css';
 import ThemeToggle from '../components/ThemeToggle.astro';
+import { buildMeta } from '../lib/seo.ts';
 
 interface Props {
   title: string;
   description?: string;
+  image?: string;
+  body?: string;
 }
-const { title, description } = Astro.props;
+const { title, description, image, body } = Astro.props;
+const origin = Astro.site?.href.replace(/\/$/, '') ?? 'http://localhost:4321';
+const url = `${origin}${Astro.url.pathname}`;
+const meta = buildMeta({ title, description, url, body, image: image ?? `${origin}/og-default.svg` });
 ---
 
 <!doctype html>
@@ -16,8 +22,18 @@ const { title, description } = Astro.props;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-    {description && <meta name="description" content={description} />}
+    <title>{meta.title}</title>
+    <meta name="description" content={meta.description} />
+    <link rel="canonical" href={meta.canonical} />
+    <meta property="og:type" content={meta.og.type} />
+    <meta property="og:title" content={meta.og.title} />
+    <meta property="og:description" content={meta.og.description} />
+    <meta property="og:url" content={meta.og.url} />
+    {meta.og.image && <meta property="og:image" content={meta.og.image} />}
+    <meta name="twitter:card" content={meta.twitter.card} />
+    <meta name="twitter:title" content={meta.twitter.title} />
+    <meta name="twitter:description" content={meta.twitter.description} />
+    {meta.twitter.image && <meta name="twitter:image" content={meta.twitter.image} />}
     <script is:inline>
       // apply saved theme before paint (no flash)
       try {

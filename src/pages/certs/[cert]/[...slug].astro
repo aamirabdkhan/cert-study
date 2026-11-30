@@ -5,6 +5,7 @@ import Nav from '../../../components/Nav.astro';
 import NoteMeta from '../../../components/NoteMeta.astro';
 import Backlinks from '../../../components/Backlinks.astro';
 import { notePageProps } from '../../../lib/note-page.ts';
+import { parseNote } from '../../../lib/notes.ts';
 
 export async function getStaticPaths() {
   const all = await getCollection('certs');
@@ -24,9 +25,9 @@ if (!props) return new Response(null, { status: 404 });
 
 const entry = certNotes.find((e) => e.id.split('/').pop() === slug)!;
 const { Content } = await render(entry);
-const title = (props.entry.data.title as string) ?? slug!;
+const title = parseNote(props.entry.data, props.entry.body, slug!).title;
 ---
-<Base title={title} description={(props.entry.data.source as string) ?? undefined}>
+<Base title={title} body={props.entry.body}>
   <Nav slot="nav" />
   <article>
     <NoteMeta data={props.entry.data} />
