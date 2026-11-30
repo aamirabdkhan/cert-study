@@ -1,0 +1,14 @@
+---
+interface Props { data: Record<string, any>; }
+const { data } = Astro.props;
+const tags: string[] = Array.isArray(data.tags) ? data.tags : [];
+---
+<div class="note-meta lbl">
+  {data.topic && <span class="mono chip">{data.topic}</span>}
+  {data.status && <span class="mono chip">{data.status}</span>}
+  {tags.map((t) => <span class="mono chip">#{t}</span>)}
+</div>
+<style>
+  .note-meta { display: flex; flex-wrap: wrap; gap: var(--s2); margin-bottom: var(--s4); }
+  .chip { border: 1px solid var(--line); border-radius: 5px; padding: 2px 7px; color: var(--mut); text-transform: none; letter-spacing: 0; }
+</style>

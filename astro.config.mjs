@@ -6,6 +6,34 @@ import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 import remarkCallouts from './src/lib/remark-callouts.ts';
 import rehypeResponsiveTables from './src/lib/rehype-tables.ts';
+import remarkWikilinks from './src/lib/remark-wikilinks.ts';
+import { slugify } from './src/lib/notes.ts';
+import { readdirSync } from 'node:fs';
+
+// Build a slug -> route index so wikilinks resolve at compile time.
+function buildWikilinkIndex() {
+  const base = 'src/content/certs';
+  const index = new Map();
+  let certs = [];
+  try { certs = readdirSync(base, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name); } catch {}
+  for (const cert of certs) {
+    const walk = (dir) => {
+      let entries = [];
+      try { entries = readdirSync(dir, { withFileTypes: true }); } catch { return; }
+      for (const e of entries) {
+        const p = `${dir}/${e.name}`;
+        if (e.isDirectory()) walk(p);
+        else if (e.name.endsWith('.md')) {
+          const slug = slugify(e.name);
+          index.set(slug, `/certs/${cert}/${slug}`);
+        }
+      }
+    };
+    walk(`${base}/${cert}`);
+  }
+  return index;
+}
+const wikilinkIndex = buildWikilinkIndex();
 
 // https://astro.build/config
 export default defineConfig({
@@ -14,7 +42,7 @@ export default defineConfig({
   integrations: [sitemap()],
   image: { service: passthroughImageService() },
   markdown: {
-    remarkPlugins: [remarkMath, remarkCallouts],
+    remarkPlugins: [remarkMath, [remarkWikilinks, { index: wikilinkIndex }], remarkCallouts],
     rehypePlugins: [rehypeKatex, rehypeResponsiveTables],
     shikiConfig: { themes: { light: 'github-light', dark: 'github-dark' } },
   },
