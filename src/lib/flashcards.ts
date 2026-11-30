@@ -28,3 +28,7 @@ export function loadDecks(certId: string): Record<string, Card[]> {
 
   return decks;
 }
+
+export function selectDeck(decks: Record<string, Card[]>, deck: string): Card[] {
+  return decks[slugify(deck)] ?? [];
+}

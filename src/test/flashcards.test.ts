@@ -1,6 +1,6 @@
 import assert from 'node:assert';
 import { test } from 'node:test';
-import { loadDecks, parseTsvDeck } from '../lib/flashcards.ts';
+import { loadDecks, parseTsvDeck, selectDeck } from '../lib/flashcards.ts';
 
 test('parseTsvDeck returns one card per non-empty TSV line', () => {
   assert.deepEqual(
@@ -21,4 +21,10 @@ test('parseTsvDeck trims cards and skips malformed lines', () => {
 
 test('loadDecks returns no decks for an unknown cert', () => {
   assert.deepEqual(loadDecks('missing-cert'), {});
+});
+
+test('selectDeck resolves route names with spaces and em dashes', () => {
+  const cards = [{ front: 'Question', back: 'Answer' }];
+
+  assert.deepEqual(selectDeck({ 'm01-intro-review': cards }, 'M01 Intro — Review'), cards);
 });
