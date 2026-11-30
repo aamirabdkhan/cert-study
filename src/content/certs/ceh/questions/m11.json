@@ -1,0 +1,242 @@
+[
+  {
+    "id": "m11-q1",
+    "module": "M11",
+    "stem": "A portal authenticates Mia once, then accepts every request carrying her browser ticket. An intruder copies that ticket after login and uses it to access her account. What did the intruder take over?",
+    "options": [{"key":"A","text":"A new spoofed session"},{"key":"B","text":"An already-authenticated active session"},{"key":"C","text":"A DNS zone transfer"},{"key":"D","text":"A TCP three-way handshake"}],
+    "answer": "B",
+    "explanation": "Session hijacking takes over an existing authenticated session."
+  },
+  {
+    "id": "m11-q2",
+    "module": "M11",
+    "stem": "A server issues IDs such as ORD-8841, ORD-8842, and ORD-8843. Which weakness most directly lets an attacker infer another user's token?",
+    "options": [{"key":"A","text":"Predictable token generation"},{"key":"B","text":"Token binding"},{"key":"C","text":"HSTS"},{"key":"D","text":"IPsec tunnel mode"}],
+    "answer": "A",
+    "explanation": "Sequential IDs expose predictable token math for session prediction."
+  },
+  {
+    "id": "m11-q3",
+    "module": "M11",
+    "stem": "During TCP takeover, what comes immediately after tracking the active connection in the three-phase lifecycle?",
+    "options": [{"key":"A","text":"Injecting commands"},{"key":"B","text":"Desynchronizing endpoints"},{"key":"C","text":"Issuing a new cookie"},{"key":"D","text":"Closing the browser"}],
+    "answer": "B",
+    "explanation": "The lifecycle is tracking, desynchronizing, then injecting."
+  },
+  {
+    "id": "m11-q4",
+    "module": "M11",
+    "stem": "A listener captures packets and records credentials but never modifies traffic or interrupts either endpoint. Which hijacking mode is this?",
+    "options": [{"key":"A","text":"Active hijacking"},{"key":"B","text":"Blind hijacking"},{"key":"C","text":"Passive hijacking"},{"key":"D","text":"RST hijacking"}],
+    "answer": "C",
+    "explanation": "Passive hijacking only observes and records traffic."
+  },
+  {
+    "id": "m11-q5",
+    "module": "M11",
+    "stem": "An attacker sends a FIN packet while trying to split a TCP session. What conspicuous result can occur?",
+    "options": [{"key":"A","text":"An ACK storm"},{"key":"B","text":"A renewed TLS certificate"},{"key":"C","text":"A DNSSEC validation"},{"key":"D","text":"A new ISN"}],
+    "answer": "A",
+    "explanation": "FIN-based desynchronization can create an ACK ping-pong storm."
+  },
+  {
+    "id": "m11-q6",
+    "module": "M11",
+    "stem": "A site allows unlimited guesses against short session tokens. Which attack is now especially practical?",
+    "options": [{"key":"A","text":"Brute-forcing session IDs"},{"key":"B","text":"Token binding"},{"key":"C","text":"Oakley negotiation"},{"key":"D","text":"ARP hardcoding"}],
+    "answer": "A",
+    "explanation": "A small ID space plus no rate limit enables brute-force guessing."
+  },
+  {
+    "id": "m11-q7",
+    "module": "M11",
+    "stem": "A banking Trojan changes a payment recipient inside the victim's browser after login, then alters the displayed receipt. Which component is it manipulating?",
+    "options": [{"key":"A","text":"ARP cache"},{"key":"B","text":"Document Object Model"},{"key":"C","text":"IPsec SA"},{"key":"D","text":"DNS resolver"}],
+    "answer": "B",
+    "explanation": "Man-in-the-Browser malware rewrites form fields through the browser DOM."
+  },
+  {
+    "id": "m11-q8",
+    "module": "M11",
+    "stem": "Why can Man-in-the-Browser fraud succeed even when the user used HTTPS and completed 2FA?",
+    "options": [{"key":"A","text":"It changes traffic before TLS encrypts it, after authentication"},{"key":"B","text":"It breaks Diffie-Hellman remotely"},{"key":"C","text":"It requires no logged-in user"},{"key":"D","text":"It only attacks DNS requests"}],
+    "answer": "A",
+    "explanation": "MitB acts inside the authenticated browser before outgoing encryption."
+  },
+  {
+    "id": "m11-q9",
+    "module": "M11",
+    "stem": "Malicious JavaScript on a trusted page reads document.cookie and sends the value away. What attack supplied the script?",
+    "options": [{"key":"A","text":"CSRF"},{"key":"B","text":"XSS"},{"key":"C","text":"CRIME"},{"key":"D","text":"PetitPotam"}],
+    "answer": "B",
+    "explanation": "XSS injects script that can read and steal cookies."
+  },
+  {
+    "id": "m11-q10",
+    "module": "M11",
+    "stem": "A logged-in user's browser is tricked into submitting an unauthorized transfer, but the attacker never sees the cookie. What is this?",
+    "options": [{"key":"A","text":"Session prediction"},{"key":"B","text":"CSRF"},{"key":"C","text":"RST hijacking"},{"key":"D","text":"Source routing"}],
+    "answer": "B",
+    "explanation": "CSRF abuses a site's trust in an authenticated browser without stealing its cookie."
+  },
+  {
+    "id": "m11-q11",
+    "module": "M11",
+    "stem": "Before a victim logs in, an attacker obtains a legitimate unauthenticated SID and keeps it alive. Which session-fixation phase is this?",
+    "options": [{"key":"A","text":"Entrance"},{"key":"B","text":"Injection"},{"key":"C","text":"Session set-up"},{"key":"D","text":"Desynchronization"}],
+    "answer": "C",
+    "explanation": "Session set-up is where the attacker acquires the trap SID."
+  },
+  {
+    "id": "m11-q12",
+    "module": "M11",
+    "stem": "What server defect makes a session-fixation link useful after the victim signs in?",
+    "options": [{"key":"A","text":"Failure to regenerate the session ID on login"},{"key":"B","text":"Use of ESP encryption"},{"key":"C","text":"Use of HttpOnly"},{"key":"D","text":"Forced ARP entries"}],
+    "answer": "A",
+    "explanation": "Fixation succeeds when the server keeps the old trap SID after authentication."
+  },
+  {
+    "id": "m11-q13",
+    "module": "M11",
+    "stem": "An attacker sends a victim a link containing a session ID for the attacker's own account. The victim enters card details, which save to that account. What is this attack?",
+    "options": [{"key":"A","text":"Session donation"},{"key":"B","text":"Blind hijacking"},{"key":"C","text":"Forbidden Attack"},{"key":"D","text":"TCP reset"}],
+    "answer": "A",
+    "explanation": "Session donation makes the victim use an active session owned by the attacker."
+  },
+  {
+    "id": "m11-q14",
+    "module": "M11",
+    "stem": "An analyst injects guesses into compressed HTTPS requests and compares ciphertext lengths to recover a cookie one character at a time. Which attack is this?",
+    "options": [{"key":"A","text":"CRIME"},{"key":"B","text":"CSRF"},{"key":"C","text":"ARP spoofing"},{"key":"D","text":"RST hijacking"}],
+    "answer": "A",
+    "explanation": "CRIME exploits DEFLATE compression length changes to infer secrets."
+  },
+  {
+    "id": "m11-q15",
+    "module": "M11",
+    "stem": "A TLS service repeats an AES-GCM nonce, enabling forged cryptographic material and injected code. Which named attack applies?",
+    "options": [{"key":"A","text":"Forbidden Attack"},{"key":"B","text":"Session donation"},{"key":"C","text":"XSS"},{"key":"D","text":"UDP hijacking"}],
+    "answer": "A",
+    "explanation": "Forbidden Attack exploits reused TLS nonces with AES-GCM."
+  },
+  {
+    "id": "m11-q16",
+    "module": "M11",
+    "stem": "A tester coerces a Domain Controller to authenticate to a rogue listener through MS-EFSRPC. Which API call is central to this PetitPotam chain?",
+    "options": [{"key":"A","text":"EfsRpcOpenFileRaw"},{"key":"B","text":"SYN+ACK"},{"key":"C","text":"Cache-Control"},{"key":"D","text":"Diffie-Hellman"}],
+    "answer": "A",
+    "explanation": "PetitPotam uses the MS-EFSRPC EfsRpcOpenFileRaw call."
+  },
+  {
+    "id": "m11-q17",
+    "module": "M11",
+    "stem": "In PetitPotam abuse, which tool can use the acquired certificate to request and inject a Kerberos TGT?",
+    "options": [{"key":"A","text":"Rubeus.exe"},{"key":"B","text":"CrimeCheck"},{"key":"C","text":"Wireshark"},{"key":"D","text":"Fiddler"}],
+    "answer": "A",
+    "explanation": "Rubeus.exe with asktgt /ptt requests and injects the TGT."
+  },
+  {
+    "id": "m11-q18",
+    "module": "M11",
+    "stem": "In a TCP three-way handshake, which response acknowledges the client's SYN and supplies the server's initial sequence number?",
+    "options": [{"key":"A","text":"ACK"},{"key":"B","text":"FIN"},{"key":"C","text":"SYN+ACK"},{"key":"D","text":"RST"}],
+    "answer": "C",
+    "explanation": "The server sends SYN+ACK, acknowledging the client and giving its own ISN."
+  },
+  {
+    "id": "m11-q19",
+    "module": "M11",
+    "stem": "After sniffing an active TCP stream, an attacker calculates the next expected sequence number and sends forged victim-source data first. What happens to the victim's later real packet?",
+    "options": [{"key":"A","text":"The server treats it as duplicate or out of order"},{"key":"B","text":"The server creates a new TLS key"},{"key":"C","text":"The server changes it into UDP"},{"key":"D","text":"The server renews the cookie"}],
+    "answer": "A",
+    "explanation": "The injected packet advances server counters, so victim data is rejected as duplicate or out of order."
+  },
+  {
+    "id": "m11-q20",
+    "module": "M11",
+    "stem": "A forged TCP packet uses a correct ACK number and RST flag, causing a target to drop a Telnet connection. What is the main result?",
+    "options": [{"key":"A","text":"Session takeover with command control"},{"key":"B","text":"Denial of service and CLOSED state"},{"key":"C","text":"Cookie theft by script"},{"key":"D","text":"Encrypted DNS resolution"}],
+    "answer": "B",
+    "explanation": "RST hijacking kills the connection; it is a DoS, not session control."
+  },
+  {
+    "id": "m11-q21",
+    "module": "M11",
+    "stem": "A remote attacker cannot observe replies from a target but guesses ISN and next sequence values to send one-way commands. What is this called?",
+    "options": [{"key":"A","text":"Blind hijacking"},{"key":"B","text":"MITM"},{"key":"C","text":"Passive hijacking"},{"key":"D","text":"Session donation"}],
+    "answer": "A",
+    "explanation": "Blind hijacking guesses values without viewing server responses."
+  },
+  {
+    "id": "m11-q22",
+    "module": "M11",
+    "stem": "Why is a forged UDP response often easier to race to a client than a forged TCP packet?",
+    "options": [{"key":"A","text":"UDP has no handshake, sequencing, or acknowledgments"},{"key":"B","text":"UDP encrypts every packet"},{"key":"C","text":"UDP requires IPsec"},{"key":"D","text":"UDP has longer session IDs"}],
+    "answer": "A",
+    "explanation": "UDP is connectionless and has no sequence numbers or ACKs to predict."
+  },
+  {
+    "id": "m11-q23",
+    "module": "M11",
+    "stem": "An attacker sends bogus ARP replies so local hosts map a trusted IP to the attacker's MAC address. What has been poisoned?",
+    "options": [{"key":"A","text":"ARP tables"},{"key":"B","text":"TLS private keys"},{"key":"C","text":"DNS over HTTPS"},{"key":"D","text":"ISAKMP SAs"}],
+    "answer": "A",
+    "explanation": "ARP spoofing poisons ARP tables, redirecting local traffic."
+  },
+  {
+    "id": "m11-q24",
+    "module": "M11",
+    "stem": "A victim accepts a forged ICMP redirect claiming a better gateway and begins routing traffic through an attacker. Which technique was used?",
+    "options": [{"key":"A","text":"Forged ICMP messages"},{"key":"B","text":"Token binding"},{"key":"C","text":"Session fixation"},{"key":"D","text":"AH transport mode"}],
+    "answer": "A",
+    "explanation": "Forged ICMP redirects can deceive a host into using an attacker gateway."
+  },
+  {
+    "id": "m11-q25",
+    "module": "M11",
+    "stem": "A responder sees repeated ARP updates, client-server frames with changed MAC addresses, and ACK storms. What manual defense should be applied on the server?",
+    "options": [{"key":"A","text":"Forced ARP entry"},{"key":"B","text":"Disable HttpOnly"},{"key":"C","text":"Use session donation"},{"key":"D","text":"Send a FIN packet"}],
+    "answer": "A",
+    "explanation": "Those three signs trigger hardcoding the proper MAC with a forced ARP entry."
+  },
+  {
+    "id": "m11-q26",
+    "module": "M11",
+    "stem": "Which cookie attribute prevents client-side JavaScript from reading a session cookie?",
+    "options": [{"key":"A","text":"Secure"},{"key":"B","text":"SameSite"},{"key":"C","text":"HttpOnly"},{"key":"D","text":"HSTS"}],
+    "answer": "C",
+    "explanation": "HttpOnly blocks script access to the cookie."
+  },
+  {
+    "id": "m11-q27",
+    "module": "M11",
+    "stem": "Which cookie attribute stops the browser from sending the cookie in third-party cross-site requests, helping stop request forgery?",
+    "options": [{"key":"A","text":"SameSite"},{"key":"B","text":"HttpOnly"},{"key":"C","text":"Secure"},{"key":"D","text":"Pragma"}],
+    "answer": "A",
+    "explanation": "SameSite mitigates CSRF by restricting cross-site cookie sending."
+  },
+  {
+    "id": "m11-q28",
+    "module": "M11",
+    "stem": "A stolen session token fails on an attacker's device because it is cryptographically tied to the legitimate client's TLS key pair. What defense caused this?",
+    "options": [{"key":"A","text":"Token binding"},{"key":"B","text":"Source routing"},{"key":"C","text":"CRIME"},{"key":"D","text":"RST hijacking"}],
+    "answer": "A",
+    "explanation": "Token binding makes a stolen cookie unusable without the client's private key."
+  },
+  {
+    "id": "m11-q29",
+    "module": "M11",
+    "stem": "Which IPsec protocol supplies confidentiality so a packet's contents cannot be read by a sniffer?",
+    "options": [{"key":"A","text":"AH"},{"key":"B","text":"ESP"},{"key":"C","text":"IKE"},{"key":"D","text":"ISAKMP"}],
+    "answer": "B",
+    "explanation": "ESP provides encryption and therefore confidentiality; AH does not."
+  },
+  {
+    "id": "m11-q30",
+    "module": "M11",
+    "stem": "Two VPN gateways must conceal both the inner payload and original IP header across the internet. Which IPsec mode fits?",
+    "options": [{"key":"A","text":"Transport mode"},{"key":"B","text":"Tunnel mode"},{"key":"C","text":"Passive mode"},{"key":"D","text":"Blind mode"}],
+    "answer": "B",
+    "explanation": "Tunnel mode encapsulates the entire original IP packet under a new outer header."
+  }
+]

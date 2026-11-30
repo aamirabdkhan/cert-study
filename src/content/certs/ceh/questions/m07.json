@@ -1,0 +1,242 @@
+[
+  {
+    "id": "m07-q1",
+    "module": "M07",
+    "stem": "A malicious executable installs a complete spyware package while its host is offline. Which component best describes it?",
+    "options": [{"key":"A","text":"Downloader"},{"key":"B","text":"Dropper"},{"key":"C","text":"Injector"},{"key":"D","text":"Exploit"}],
+    "answer": "B",
+    "explanation": "A dropper carries its full payload and installs it without an Internet download."
+  },
+  {
+    "id": "m07-q2",
+    "module": "M07",
+    "stem": "A small initial program contacts an external server to retrieve its main malicious file. What is this program?",
+    "options": [{"key":"A","text":"Wrapper"},{"key":"B","text":"Packer"},{"key":"C","text":"Downloader"},{"key":"D","text":"Crypter"}],
+    "answer": "C",
+    "explanation": "A downloader must reach the Internet to fetch and install its payload."
+  },
+  {
+    "id": "m07-q3",
+    "module": "M07",
+    "stem": "An attacker combines a legitimate application and malware into one executable so users launch both. Which component performs this binding?",
+    "options": [{"key":"A","text":"Wrapper"},{"key":"B","text":"Injector"},{"key":"C","text":"Obfuscator"},{"key":"D","text":"Payload"}],
+    "answer": "A",
+    "explanation": "A wrapper binds a malicious program and a legitimate program into one file; IExpress Wizard is an example."
+  },
+  {
+    "id": "m07-q4",
+    "module": "M07",
+    "stem": "Which malware-hiding tool primarily compresses code and file structure to reduce size and confuse scanners?",
+    "options": [{"key":"A","text":"Crypter"},{"key":"B","text":"Packer"},{"key":"C","text":"Dropper"},{"key":"D","text":"Exploit"}],
+    "answer": "B",
+    "explanation": "A packer compresses a file; a crypter encrypts binary code with a key."
+  },
+  {
+    "id": "m07-q5",
+    "module": "M07",
+    "stem": "A binary is encrypted with a secret key specifically to hide it from antivirus scanners. What tool category was used?",
+    "options": [{"key":"A","text":"Crypter"},{"key":"B","text":"Packer"},{"key":"C","text":"Wrapper"},{"key":"D","text":"Injector"}],
+    "answer": "A",
+    "explanation": "A crypter encrypts binary bytes with a secret key to evade scanners."
+  },
+  {
+    "id": "m07-q6",
+    "module": "M07",
+    "stem": "Malicious code is forced into an already-running legitimate process to conceal its execution. Which component is responsible?",
+    "options": [{"key":"A","text":"Injector"},{"key":"B","text":"Payload"},{"key":"C","text":"Downloader"},{"key":"D","text":"Wrapper"}],
+    "answer": "A",
+    "explanation": "An injector places malicious code directly into a normal running process."
+  },
+  {
+    "id": "m07-q7",
+    "module": "M07",
+    "stem": "APT operators are researching staff, selecting a target, and testing tools against security products. Which lifecycle phase is this?",
+    "options": [{"key":"A","text":"Preparation"},{"key":"B","text":"Initial Intrusion"},{"key":"C","text":"Expansion"},{"key":"D","text":"Cleanup"}],
+    "answer": "A",
+    "explanation": "Preparation includes target research, team setup, and testing tools against scanners."
+  },
+  {
+    "id": "m07-q8",
+    "module": "M07",
+    "stem": "A spear-phishing message gives attackers their first foothold in an organization. Which APT phase follows this activity?",
+    "options": [{"key":"A","text":"Preparation"},{"key":"B","text":"Initial Intrusion"},{"key":"C","text":"Persistence"},{"key":"D","text":"Cleanup"}],
+    "answer": "B",
+    "explanation": "Initial Intrusion is the first access phase, commonly through spear-phishing or a public-server exploit."
+  },
+  {
+    "id": "m07-q9",
+    "module": "M07",
+    "stem": "After compromising one workstation, attackers harvest administrator credentials and move to other servers. Which APT phase is occurring?",
+    "options": [{"key":"A","text":"Expansion"},{"key":"B","text":"Persistence"},{"key":"C","text":"Search and Exfiltration"},{"key":"D","text":"Preparation"}],
+    "answer": "A",
+    "explanation": "Expansion includes lateral movement, credential harvesting, and privilege escalation."
+  },
+  {
+    "id": "m07-q10",
+    "module": "M07",
+    "stem": "Attackers add hidden startup tasks and service backdoors so access survives reboots. Which APT phase is this?",
+    "options": [{"key":"A","text":"Initial Intrusion"},{"key":"B","text":"Expansion"},{"key":"C","text":"Persistence"},{"key":"D","text":"Cleanup"}],
+    "answer": "C",
+    "explanation": "Persistence establishes ways to return after reboot, such as services, drivers, and startup tasks."
+  },
+  {
+    "id": "m07-q11",
+    "module": "M07",
+    "stem": "An intrusion team copies sensitive records to its own server after locating them. Which APT phase best fits?",
+    "options": [{"key":"A","text":"Preparation"},{"key":"B","text":"Search and Exfiltration"},{"key":"C","text":"Expansion"},{"key":"D","text":"Cleanup"}],
+    "answer": "B",
+    "explanation": "Search and Exfiltration covers finding targeted data and copying it outside the organization."
+  },
+  {
+    "id": "m07-q12",
+    "module": "M07",
+    "stem": "Attackers clear logs and alter timestamps after an operation. Which final APT phase are they attempting?",
+    "options": [{"key":"A","text":"Persistence"},{"key":"B","text":"Expansion"},{"key":"C","text":"Initial Intrusion"},{"key":"D","text":"Cleanup"}],
+    "answer": "D",
+    "explanation": "Cleanup erases evidence, hides tools, and resets timestamps."
+  },
+  {
+    "id": "m07-q13",
+    "module": "M07",
+    "stem": "Which Trojan type commonly supplies an attacker with a GUI for controlling files, screen, and webcam?",
+    "options": [{"key":"A","text":"Form grabber"},{"key":"B","text":"Remote Access Trojan"},{"key":"C","text":"Backdoor"},{"key":"D","text":"Macro virus"}],
+    "answer": "B",
+    "explanation": "A RAT provides broad remote control and typically includes a graphical client."
+  },
+  {
+    "id": "m07-q14",
+    "module": "M07",
+    "stem": "An internal host makes suspicious outbound TCP connections on port 31337. Which legacy Trojan is most associated with this port?",
+    "options": [{"key":"A","text":"NetBus"},{"key":"B","text":"SubSeven"},{"key":"C","text":"Back Orifice"},{"key":"D","text":"njRAT"}],
+    "answer": "C",
+    "explanation": "Back Orifice uses port 31337."
+  },
+  {
+    "id": "m07-q15",
+    "module": "M07",
+    "stem": "Which Trojan is associated with default port 1177?",
+    "options": [{"key":"A","text":"DarkComet RAT"},{"key":"B","text":"njRAT"},{"key":"C","text":"Back Orifice"},{"key":"D","text":"NetBus"}],
+    "answer": "B",
+    "explanation": "njRAT is associated with port 1177."
+  },
+  {
+    "id": "m07-q16",
+    "module": "M07",
+    "stem": "A banking Trojan steals values in a browser at submit time, before HTTPS protects transmission. Which capability is this?",
+    "options": [{"key":"A","text":"HTML injection"},{"key":"B","text":"TAN grabber"},{"key":"C","text":"Form grabber"},{"key":"D","text":"Code emulation"}],
+    "answer": "C",
+    "explanation": "A form grabber captures submitted browser data before HTTPS encryption."
+  },
+  {
+    "id": "m07-q17",
+    "module": "M07",
+    "stem": "Malware adds a fake ATM-PIN field to a genuine online-banking page. What banking-Trojan technique is this?",
+    "options": [{"key":"A","text":"HTML injection"},{"key":"B","text":"Form grabbing"},{"key":"C","text":"Credential harvesting"},{"key":"D","text":"Packer"}],
+    "answer": "A",
+    "explanation": "HTML injection inserts deceptive fields into a real bank page."
+  },
+  {
+    "id": "m07-q18",
+    "module": "M07",
+    "stem": "A malicious program attaches to a document or executable and needs a user to open it before spreading. What is it?",
+    "options": [{"key":"A","text":"Worm"},{"key":"B","text":"Virus"},{"key":"C","text":"Fileless malware"},{"key":"D","text":"Backdoor"}],
+    "answer": "B",
+    "explanation": "A virus needs a host file and human action to spread."
+  },
+  {
+    "id": "m07-q19",
+    "module": "M07",
+    "stem": "Malware independently copies itself through a network without a host file or user action. Which type is it?",
+    "options": [{"key":"A","text":"Worm"},{"key":"B","text":"Virus"},{"key":"C","text":"Trojan"},{"key":"D","text":"Dropper"}],
+    "answer": "A",
+    "explanation": "A worm is self-contained and spreads automatically across networks."
+  },
+  {
+    "id": "m07-q20",
+    "module": "M07",
+    "stem": "A virus changes its encrypted outer form on each infection but preserves the same core payload. Which type is this?",
+    "options": [{"key":"A","text":"Stealth virus"},{"key":"B","text":"Metamorphic virus"},{"key":"C","text":"Polymorphic virus"},{"key":"D","text":"Multipartite virus"}],
+    "answer": "C",
+    "explanation": "A polymorphic virus uses encryption and a mutation engine while retaining its core code."
+  },
+  {
+    "id": "m07-q21",
+    "module": "M07",
+    "stem": "A malware sample rewrites its internal instructions and structure every generation without an encryption loop. What is it?",
+    "options": [{"key":"A","text":"Polymorphic virus"},{"key":"B","text":"Metamorphic virus"},{"key":"C","text":"Stealth virus"},{"key":"D","text":"Boot sector virus"}],
+    "answer": "B",
+    "explanation": "A metamorphic virus completely rewrites its code body between generations."
+  },
+  {
+    "id": "m07-q22",
+    "module": "M07",
+    "stem": "An attack uses PowerShell to inject code into RAM and leaves no executable on disk. Which general technique is being used?",
+    "options": [{"key":"A","text":"Fileless malware"},{"key":"B","text":"Macro virus"},{"key":"C","text":"Boot sector infection"},{"key":"D","text":"Signature scanning"}],
+    "answer": "A",
+    "explanation": "Fileless malware operates in memory without writing an executable to disk."
+  },
+  {
+    "id": "m07-q23",
+    "module": "M07",
+    "stem": "An intruder abuses PowerShell, WMI, and mshta.exe already present in Windows to run malicious commands. These trusted utilities are called what?",
+    "options": [{"key":"A","text":"LOLBins"},{"key":"B","text":"YARA rules"},{"key":"C","text":"PE headers"},{"key":"D","text":"TAN grabbers"}],
+    "answer": "A",
+    "explanation": "Living off the Land Binaries are legitimate built-in tools hijacked for malicious execution."
+  },
+  {
+    "id": "m07-q24",
+    "module": "M07",
+    "stem": "On Linux, which syscall can create an anonymous in-memory file for a memory-only payload?",
+    "options": [{"key":"A","text":"strace"},{"key":"B","text":"memfd_create"},{"key":"C","text":"netstat -ano"},{"key":"D","text":"Autoruns"}],
+    "answer": "B",
+    "explanation": "memfd_create creates an anonymous memory file and can support fileless payload delivery."
+  },
+  {
+    "id": "m07-q25",
+    "module": "M07",
+    "stem": "An analyst extracts embedded URLs and registry-path text from a suspicious executable without launching it. What analysis type is being performed?",
+    "options": [{"key":"A","text":"Dynamic analysis"},{"key":"B","text":"Static analysis"},{"key":"C","text":"Code emulation"},{"key":"D","text":"Interception"}],
+    "answer": "B",
+    "explanation": "Static analysis inspects file contents without executing the sample; strings or BinText can extract readable text."
+  },
+  {
+    "id": "m07-q26",
+    "module": "M07",
+    "stem": "Which PE section normally contains executable instructions?",
+    "options": [{"key":"A","text":".data"},{"key":"B","text":".rsrc"},{"key":"C","text":".text"},{"key":"D","text":".meta"}],
+    "answer": "C",
+    "explanation": "The PE .text section contains executable instructions."
+  },
+  {
+    "id": "m07-q27",
+    "module": "M07",
+    "stem": "A PDF triage result reports nonzero /JavaScript and /OpenAction counts. Which tool produced this clue?",
+    "options": [{"key":"A","text":"PDFiD"},{"key":"B","text":"PDFStreamDumper"},{"key":"C","text":"PEview"},{"key":"D","text":"Frida"}],
+    "answer": "A",
+    "explanation": "PDFiD counts suspicious PDF tags; these values indicate JavaScript and automatic execution on opening."
+  },
+  {
+    "id": "m07-q28",
+    "module": "M07",
+    "stem": "During Windows sandbox analysis, which netstat option exposes the PID owning each connection?",
+    "options": [{"key":"A","text":"-a"},{"key":"B","text":"-n"},{"key":"C","text":"-o"},{"key":"D","text":"-s"}],
+    "answer": "C",
+    "explanation": "The -o option shows the owning process ID; netstat -ano combines all, numeric, and PID output."
+  },
+  {
+    "id": "m07-q29",
+    "module": "M07",
+    "stem": "Which antivirus method runs suspicious code in a simulated processor so a polymorphic sample decrypts itself?",
+    "options": [{"key":"A","text":"Signature scanning"},{"key":"B","text":"Integrity checking"},{"key":"C","text":"Code emulation"},{"key":"D","text":"Application whitelisting"}],
+    "answer": "C",
+    "explanation": "Code emulation lets encrypted polymorphic malware run its decryptor in a safe virtual CPU."
+  },
+  {
+    "id": "m07-q30",
+    "module": "M07",
+    "stem": "A security platform correlates alerts from endpoints, network, email, identity, and cloud services. What is it?",
+    "options": [{"key":"A","text":"Traditional AV"},{"key":"B","text":"NGAV"},{"key":"C","text":"EDR"},{"key":"D","text":"XDR"}],
+    "answer": "D",
+    "explanation": "XDR correlates telemetry across enterprise layers, unlike EDR's endpoint-focused scope."
+  }
+]

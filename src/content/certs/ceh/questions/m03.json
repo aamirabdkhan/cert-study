@@ -1,0 +1,242 @@
+[
+  {
+    "id": "m03-q1",
+    "module": "M03",
+    "stem": "An assessor reviews public job listings and company web pages without sending any traffic to company hosts. Which phase is this?",
+    "options": [{"key":"A","text":"Enumeration"},{"key":"B","text":"Scanning"},{"key":"C","text":"Footprinting"},{"key":"D","text":"Vulnerability testing"}],
+    "answer": "C",
+    "explanation": "Footprinting collects public target details without directly touching target systems."
+  },
+  {
+    "id": "m03-q2",
+    "module": "M03",
+    "stem": "A tester makes active connections to obtain account names and shared-folder lists from a host. What is this activity?",
+    "options": [{"key":"A","text":"Enumeration"},{"key":"B","text":"Passive gathering"},{"key":"C","text":"Host discovery"},{"key":"D","text":"Firewalking"}],
+    "answer": "A",
+    "explanation": "Enumeration uses direct active connections to retrieve internal details such as usernames and shares."
+  },
+  {
+    "id": "m03-q3",
+    "module": "M03",
+    "stem": "Before checking versions or known flaws across a subnet, what must a vulnerability scanner do first?",
+    "options": [{"key":"A","text":"Run a UDP scan"},{"key":"B","text":"Locate live nodes"},{"key":"C","text":"Grab banners"},{"key":"D","text":"Map ACLs"}],
+    "answer": "B",
+    "explanation": "Vulnerability scanning begins by determining which target hosts are alive."
+  },
+  {
+    "id": "m03-q4",
+    "module": "M03",
+    "stem": "Which Nmap option performs ping scanning for live hosts while skipping individual port scans?",
+    "options": [{"key":"A","text":"-sP"},{"key":"B","text":"-sA"},{"key":"C","text":"-sU"},{"key":"D","text":"-oX"}],
+    "answer": "A",
+    "explanation": "nmap -sP performs a ping scan for host discovery without port scanning."
+  },
+  {
+    "id": "m03-q5",
+    "module": "M03",
+    "stem": "A client receives SYN-ACK after sending SYN to a server. Which packet completes TCP connection setup?",
+    "options": [{"key":"A","text":"FIN"},{"key":"B","text":"RST"},{"key":"C","text":"ACK"},{"key":"D","text":"PSH"}],
+    "answer": "C",
+    "explanation": "TCP three-way handshake sequence is SYN, SYN-ACK, then ACK."
+  },
+  {
+    "id": "m03-q6",
+    "module": "M03",
+    "stem": "Which TCP flag signals immediate rejection or abort of a connection attempt?",
+    "options": [{"key":"A","text":"SYN"},{"key":"B","text":"ACK"},{"key":"C","text":"URG"},{"key":"D","text":"RST"}],
+    "answer": "D",
+    "explanation": "RST resets or immediately rejects a TCP connection attempt."
+  },
+  {
+    "id": "m03-q7",
+    "module": "M03",
+    "stem": "An unprivileged auditor needs most reliable Nmap TCP method and accepts that logs will show full connections. Which scan fits?",
+    "options": [{"key":"A","text":"TCP Connect scan (-sT)"},{"key":"B","text":"TCP SYN scan (-sS)"},{"key":"C","text":"Null scan (-sN)"},{"key":"D","text":"ACK scan (-sA)"}],
+    "answer": "A",
+    "explanation": "-sT completes full connections, is reliable, and works for unprivileged users."
+  },
+  {
+    "id": "m03-q8",
+    "module": "M03",
+    "stem": "Nmap sends SYN, receives SYN-ACK, then immediately sends RST without completing handshake. Which scan is this?",
+    "options": [{"key":"A","text":"UDP scan"},{"key":"B","text":"TCP SYN stealth scan"},{"key":"C","text":"TCP Connect scan"},{"key":"D","text":"Xmas scan"}],
+    "answer": "B",
+    "explanation": "-sS is half-open SYN scanning: it resets after SYN-ACK instead of sending ACK."
+  },
+  {
+    "id": "m03-q9",
+    "module": "M03",
+    "stem": "Under RFC 793 behavior, a FIN scan gets an RST from one port. What does that result indicate?",
+    "options": [{"key":"A","text":"Port is open"},{"key":"B","text":"Firewall is unfiltered"},{"key":"C","text":"Port is closed"},{"key":"D","text":"Host is down"}],
+    "answer": "C",
+    "explanation": "For Null, FIN, and Xmas scans, a closed port returns RST; an open port gives no response."
+  },
+  {
+    "id": "m03-q10",
+    "module": "M03",
+    "stem": "Which flags are all set in an Xmas scan?",
+    "options": [{"key":"A","text":"SYN, ACK, RST"},{"key":"B","text":"FIN, PSH, URG"},{"key":"C","text":"ACK only"},{"key":"D","text":"No flags"}],
+    "answer": "B",
+    "explanation": "An Xmas scan sets FIN, PSH, and URG."
+  },
+  {
+    "id": "m03-q11",
+    "module": "M03",
+    "stem": "A tester needs to learn whether firewall rules filter traffic, not whether ports are open. Which Nmap scan should be used?",
+    "options": [{"key":"A","text":"-sA"},{"key":"B","text":"-sF"},{"key":"C","text":"-sT"},{"key":"D","text":"-sI"}],
+    "answer": "A",
+    "explanation": "ACK scanning (-sA) determines filtered versus unfiltered firewall behavior, not open versus closed ports."
+  },
+  {
+    "id": "m03-q12",
+    "module": "M03",
+    "stem": "During UDP scanning, what response normally identifies a closed UDP port?",
+    "options": [{"key":"A","text":"TCP SYN-ACK"},{"key":"B","text":"TCP RST"},{"key":"C","text":"ICMP Port Unreachable"},{"key":"D","text":"ICMP Time Exceeded"}],
+    "answer": "C",
+    "explanation": "A closed UDP port returns ICMP Port Unreachable."
+  },
+  {
+    "id": "m03-q13",
+    "module": "M03",
+    "stem": "Which pair correctly matches a UDP service with its port?",
+    "options": [{"key":"A","text":"DNS — 53"},{"key":"B","text":"FTP — 80"},{"key":"C","text":"SMTP — 161"},{"key":"D","text":"DHCP — 25"}],
+    "answer": "A",
+    "explanation": "DNS commonly uses UDP port 53."
+  },
+  {
+    "id": "m03-q14",
+    "module": "M03",
+    "stem": "Which Nmap option limits probing to 100 most common ports?",
+    "options": [{"key":"A","text":"-T0"},{"key":"B","text":"-F"},{"key":"C","text":"-oX"},{"key":"D","text":"-sP"}],
+    "answer": "B",
+    "explanation": "-F performs a fast scan of top 100 common ports."
+  },
+  {
+    "id": "m03-q15",
+    "module": "M03",
+    "stem": "A reporting workflow needs structured XML scan output. Which Nmap flag provides it?",
+    "options": [{"key":"A","text":"-sX"},{"key":"B","text":"-F"},{"key":"C","text":"-oX"},{"key":"D","text":"-T4"}],
+    "answer": "C",
+    "explanation": "-oX saves Nmap results in XML format."
+  },
+  {
+    "id": "m03-q16",
+    "module": "M03",
+    "stem": "Which timing template is Nmap's slowest choice for IDS evasion?",
+    "options": [{"key":"A","text":"-T0 Paranoid"},{"key":"B","text":"-T2 Polite"},{"key":"C","text":"-T3 Normal"},{"key":"D","text":"-T5 Insane"}],
+    "answer": "A",
+    "explanation": "-T0 Paranoid is extremely slow and intended for IDS evasion."
+  },
+  {
+    "id": "m03-q17",
+    "module": "M03",
+    "stem": "For an idle scan, what property must zombie host's IPID counter have?",
+    "options": [{"key":"A","text":"Randomized and busy"},{"key":"B","text":"Encrypted"},{"key":"C","text":"Predictable and sequential"},{"key":"D","text":"Always zero"}],
+    "answer": "C",
+    "explanation": "Idle scanning needs an idle zombie with predictable sequential IPID values."
+  },
+  {
+    "id": "m03-q18",
+    "module": "M03",
+    "stem": "In an Nmap idle scan, scanner observes zombie IPID increase by two after probing target port. What is target port state?",
+    "options": [{"key":"A","text":"Filtered"},{"key":"B","text":"Open"},{"key":"C","text":"Closed"},{"key":"D","text":"Unknown"}],
+    "answer": "B",
+    "explanation": "An IPID increase of two means an open target port caused zombie to issue RST, plus second scanner check."
+  },
+  {
+    "id": "m03-q19",
+    "module": "M03",
+    "stem": "A tester connects to FTP, SMTP, and HTTP services to read welcome text revealing product and version. What technique is this?",
+    "options": [{"key":"A","text":"OS fingerprinting"},{"key":"B","text":"Banner grabbing"},{"key":"C","text":"Session splicing"},{"key":"D","text":"ARP inspection"}],
+    "answer": "B",
+    "explanation": "Banner grabbing retrieves service messages that reveal application versions and sometimes OS details."
+  },
+  {
+    "id": "m03-q20",
+    "module": "M03",
+    "stem": "Which OS identification approach sends unusual probes and compares TCP/IP response details such as TTL and window size?",
+    "options": [{"key":"A","text":"Passive OS fingerprinting"},{"key":"B","text":"Banner grabbing"},{"key":"C","text":"Active OS fingerprinting"},{"key":"D","text":"Sniffer mode"}],
+    "answer": "C",
+    "explanation": "Active OS fingerprinting sends crafted packets and analyzes target TCP/IP stack responses."
+  },
+  {
+    "id": "m03-q21",
+    "module": "M03",
+    "stem": "An analyst identifies operating system by silently inspecting passing traffic and sends no new packets. What method is used?",
+    "options": [{"key":"A","text":"Passive OS fingerprinting"},{"key":"B","text":"Active OS fingerprinting"},{"key":"C","text":"Firewalking"},{"key":"D","text":"TCP Connect scanning"}],
+    "answer": "A",
+    "explanation": "Passive OS fingerprinting infers OS from observed traffic without transmitting probes."
+  },
+  {
+    "id": "m03-q22",
+    "module": "M03",
+    "stem": "A probe TTL is set to expire one hop beyond perimeter firewall. ICMP Time Exceeded returns from inside network. What does this show?",
+    "options": [{"key":"A","text":"Firewall allowed tested port"},{"key":"B","text":"Target port is closed"},{"key":"C","text":"Zombie host failed"},{"key":"D","text":"IDS dropped packet"}],
+    "answer": "A",
+    "explanation": "In Firewalking, ICMP Time Exceeded from behind firewall shows probe passed firewall ACL."
+  },
+  {
+    "id": "m03-q23",
+    "module": "M03",
+    "stem": "Which tool is commonly described as Wireshark for command line?",
+    "options": [{"key":"A","text":"Snort"},{"key":"B","text":"Netcat"},{"key":"C","text":"tcpdump"},{"key":"D","text":"Nmap"}],
+    "answer": "C",
+    "explanation": "tcpdump is command-line packet analyzer; Wireshark provides graphical packet analysis."
+  },
+  {
+    "id": "m03-q24",
+    "module": "M03",
+    "stem": "Snort must compare live traffic against defined rules and alert on attack matches. Which operating mode is required?",
+    "options": [{"key":"A","text":"Sniffer mode"},{"key":"B","text":"Packet Logger mode"},{"key":"C","text":"NIDS mode"},{"key":"D","text":"Promiscuous mode"}],
+    "answer": "C",
+    "explanation": "Snort NIDS mode applies user-defined rules to live traffic and triggers alerts."
+  },
+  {
+    "id": "m03-q25",
+    "module": "M03",
+    "stem": "An attacker splits TCP header across tiny IP fragments so IDS cannot inspect complete header in one packet. Which evasion technique is used?",
+    "options": [{"key":"A","text":"Session splicing"},{"key":"B","text":"IP fragmentation"},{"key":"C","text":"Insertion attack"},{"key":"D","text":"Firewalking"}],
+    "answer": "B",
+    "explanation": "IP fragmentation divides packet headers across fragments to hinder IDS inspection."
+  },
+  {
+    "id": "m03-q26",
+    "module": "M03",
+    "stem": "A malicious command is broken into small chunks with delays so no individual packet matches IDS signature. What technique is this?",
+    "options": [{"key":"A","text":"Session splicing"},{"key":"B","text":"Banner grabbing"},{"key":"C","text":"Idle scanning"},{"key":"D","text":"DAI"}],
+    "answer": "A",
+    "explanation": "Session splicing chops payload into small packets or delays pieces to evade signature matching."
+  },
+  {
+    "id": "m03-q27",
+    "module": "M03",
+    "stem": "Extra fake data reaches IDS but expires before target due to crafted TTL; IDS and host reconstruct different strings. What attack is this?",
+    "options": [{"key":"A","text":"Evasion attack"},{"key":"B","text":"Xmas scan"},{"key":"C","text":"Insertion attack"},{"key":"D","text":"ARP poisoning"}],
+    "answer": "C",
+    "explanation": "Insertion attacks make IDS accept packets that target rejects, commonly by TTL manipulation."
+  },
+  {
+    "id": "m03-q28",
+    "module": "M03",
+    "stem": "Which control inspects HTTP/HTTPS content at Layer 7 to block SQL injection and XSS?",
+    "options": [{"key":"A","text":"Traditional firewall"},{"key":"B","text":"Web Application Firewall"},{"key":"C","text":"WIPS"},{"key":"D","text":"Dynamic ARP Inspection"}],
+    "answer": "B",
+    "explanation": "A WAF examines web application traffic at OSI Layer 7 and blocks attacks such as SQLi and XSS."
+  },
+  {
+    "id": "m03-q29",
+    "module": "M03",
+    "stem": "A decoy uses full real production-like systems with no service emulation and is silently monitored by network tap. Which honeypot type is it?",
+    "options": [{"key":"A","text":"Low-interaction honeypot"},{"key":"B","text":"Research honeypot"},{"key":"C","text":"High-interaction honeypot"},{"key":"D","text":"Pure honeypot"}],
+    "answer": "D",
+    "explanation": "A pure honeypot mirrors full production systems without emulation and is passively monitored."
+  },
+  {
+    "id": "m03-q30",
+    "module": "M03",
+    "stem": "Which switch security feature validates ARP claims against DHCP snooping database to stop ARP spoofing?",
+    "options": [{"key":"A","text":"Dynamic ARP Inspection"},{"key":"B","text":"Wireless IPS"},{"key":"C","text":"Packet encryption"},{"key":"D","text":"NIDS mode"}],
+    "answer": "A",
+    "explanation": "Dynamic ARP Inspection checks ARP packets against DHCP snooping data and drops invalid claims."
+  }
+]

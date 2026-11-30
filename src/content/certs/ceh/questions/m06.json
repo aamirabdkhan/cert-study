@@ -1,0 +1,242 @@
+[
+  {
+    "id": "m06-q1",
+    "module": "M06",
+    "stem": "A Windows team wants to stop multicast credential-poisoning replies after failed DNS lookups. In Group Policy, which configuration disables LLMNR?",
+    "options": [{"key":"A","text":"Set Turn off multicast name resolution to Disabled"},{"key":"B","text":"Set Turn off multicast name resolution to Enabled"},{"key":"C","text":"Enable NetBIOS over TCP/IP"},{"key":"D","text":"Disable SMB signing"}],
+    "answer": "B",
+    "explanation": "Enabling the policy named Turn off multicast name resolution turns LLMNR off."
+  },
+  {
+    "id": "m06-q2",
+    "module": "M06",
+    "stem": "A sensor sees suspicious Windows name-resolution traffic on UDP 137. Which protocol is involved?",
+    "options": [{"key":"A","text":"LLMNR"},{"key":"B","text":"NBT-NS"},{"key":"C","text":"SMB signing"},{"key":"D","text":"HTTPS"}],
+    "answer": "B",
+    "explanation": "NBT-NS listens on UDP port 137; LLMNR uses UDP port 5355."
+  },
+  {
+    "id": "m06-q3",
+    "module": "M06",
+    "stem": "During an audit, many web requests receive HTTP 401 responses from one source. What attack should the defender suspect?",
+    "options": [{"key":"A","text":"Brute-force password attack"},{"key":"B","text":"ARP scanning"},{"key":"C","text":"DLL hijacking"},{"key":"D","text":"Steganography"}],
+    "answer": "A",
+    "explanation": "Repeated HTTP 401 responses in web-server logs can indicate brute-force attempts."
+  },
+  {
+    "id": "m06-q4",
+    "module": "M06",
+    "stem": "Which action comes immediately before payload generation in the seven-step vulnerability exploitation process?",
+    "options": [{"key":"A","text":"Identify the vulnerability"},{"key":"B","text":"Develop the exploit"},{"key":"C","text":"Select the delivery method"},{"key":"D","text":"Gain remote access"}],
+    "answer": "C",
+    "explanation": "The process selects a local or remote delivery method before generating and delivering a payload."
+  },
+  {
+    "id": "m06-q5",
+    "module": "M06",
+    "stem": "An assessor exports system details to systeminfo.txt and needs likely missing-patch exploits. Which tool is designed for this local Windows audit?",
+    "options": [{"key":"A","text":"WES-NG"},{"key":"B","text":"BloodHound"},{"key":"C","text":"Snow"},{"key":"D","text":"Respounder"}],
+    "answer": "A",
+    "explanation": "WES-NG analyzes systeminfo output to identify missing patches and possible exploits."
+  },
+  {
+    "id": "m06-q6",
+    "module": "M06",
+    "stem": "In Metasploit, which module category contains scanners, fuzzers, and denial-of-service tools?",
+    "options": [{"key":"A","text":"Exploit"},{"key":"B","text":"Auxiliary"},{"key":"C","text":"Payload"},{"key":"D","text":"Post-exploitation"}],
+    "answer": "B",
+    "explanation": "Auxiliary modules provide functions such as scanning, fuzzing, and denial of service."
+  },
+  {
+    "id": "m06-q7",
+    "module": "M06",
+    "stem": "A tester needs a tiny payload that first creates a connection back to the testing host, then downloads a larger component. What payload type is the tiny first component?",
+    "options": [{"key":"A","text":"Single"},{"key":"B","text":"Stage"},{"key":"C","text":"Stager"},{"key":"D","text":"Encoder"}],
+    "answer": "C",
+    "explanation": "A stager establishes the network link; it then downloads the larger stage into memory."
+  },
+  {
+    "id": "m06-q8",
+    "module": "M06",
+    "stem": "In a stack-overflow debugger session, which register holds the address of the next instruction and is the key control target?",
+    "options": [{"key":"A","text":"ESP"},{"key":"B","text":"EBP"},{"key":"C","text":"EIP"},{"key":"D","text":"SSDT"}],
+    "answer": "C",
+    "explanation": "EIP holds the address of the next instruction; hijacking it redirects execution."
+  },
+  {
+    "id": "m06-q9",
+    "module": "M06",
+    "stem": "After fuzzing crashes a service, an analyst needs exact byte distance to the overwritten instruction pointer. Which Metasploit utility provides it when given the observed EIP value?",
+    "options": [{"key":"A","text":"pattern_offset.rb"},{"key":"B","text":"msfvenom"},{"key":"C","text":"nasm_shell.rb"},{"key":"D","text":"generic_send_tcp"}],
+    "answer": "A",
+    "explanation": "pattern_offset.rb queries the unique cyclic pattern using the overwritten EIP value to find the exact offset."
+  },
+  {
+    "id": "m06-q10",
+    "module": "M06",
+    "stem": "Why are byte values from 0x01 through 0xff sent during a buffer-overflow test after control of EIP is confirmed?",
+    "options": [{"key":"A","text":"To enumerate Active Directory users"},{"key":"B","text":"To find bad characters dropped or truncated by the application"},{"key":"C","text":"To create a NOP sled"},{"key":"D","text":"To clear Windows logs"}],
+    "answer": "B",
+    "explanation": "The bad-character step identifies bytes the vulnerable application removes, changes, or truncates."
+  },
+  {
+    "id": "m06-q11",
+    "module": "M06",
+    "stem": "A debugger shows a DLL with ASLR and DEP disabled. Which action locates a usable JMP ESP address in that module?",
+    "options": [{"key":"A","text":"Run !mona find -s \"\\xff\\xe4\" -m <module.dll>"},{"key":"B","text":"Run dir /R"},{"key":"C","text":"Run getsystem -t 1"},{"key":"D","text":"Run wevtutil el"}],
+    "answer": "A",
+    "explanation": "The JMP ESP opcode is FFE4; Mona can search the selected module for that instruction."
+  },
+  {
+    "id": "m06-q12",
+    "module": "M06",
+    "stem": "A customer can view another customer's bank data, but neither account gains administrative rights. What type of escalation occurred?",
+    "options": [{"key":"A","text":"Vertical privilege escalation"},{"key":"B","text":"Horizontal privilege escalation"},{"key":"C","text":"Named-pipe impersonation"},{"key":"D","text":"Pivoting"}],
+    "answer": "B",
+    "explanation": "Horizontal escalation moves between accounts at the same privilege level."
+  },
+  {
+    "id": "m06-q13",
+    "module": "M06",
+    "stem": "A Windows program loads library.dll without a complete path and finds an attacker-controlled copy in its working directory. Which weakness is being exploited?",
+    "options": [{"key":"A","text":"DLL hijacking"},{"key":"B","text":"ADS hiding"},{"key":"C","text":"LLMNR poisoning"},{"key":"D","text":"Echo hiding"}],
+    "answer": "A",
+    "explanation": "DLL hijacking abuses an incomplete DLL path and Windows search order to load a malicious DLL."
+  },
+  {
+    "id": "m06-q14",
+    "module": "M06",
+    "stem": "When is an unquoted Windows service path with spaces actually exploitable?",
+    "options": [{"key":"A","text":"Whenever its executable ends in .exe"},{"key":"B","text":"Only when a parent directory has a space and attacker has write permission there"},{"key":"C","text":"Only when SMB signing is enabled"},{"key":"D","text":"Whenever the service runs as a standard user"}],
+    "answer": "B",
+    "explanation": "Exploitation needs spaces in path folders plus write access to a directory where a parsed executable can be placed."
+  },
+  {
+    "id": "m06-q15",
+    "module": "M06",
+    "stem": "Which CPU flaw uses speculative execution and branch prediction to break process isolation across AMD, ARM, and Intel systems?",
+    "options": [{"key":"A","text":"Meltdown"},{"key":"B","text":"Spectre"},{"key":"C","text":"Blue Pill"},{"key":"D","text":"DKOM"}],
+    "answer": "B",
+    "explanation": "Spectre abuses speculative execution and branch prediction to expose data across process boundaries."
+  },
+  {
+    "id": "m06-q16",
+    "module": "M06",
+    "stem": "A Meterpreter user runs getsystem -t 1 and becomes NT AUTHORITY\\SYSTEM. Which Windows mechanism did this technique use?",
+    "options": [{"key":"A","text":"Named pipe impersonation"},{"key":"B","text":"DLL search order"},{"key":"C","text":"LSB insertion"},{"key":"D","text":"Event log clearing"}],
+    "answer": "A",
+    "explanation": "getsystem -t 1 uses named-pipe impersonation to borrow a privileged client's token."
+  },
+  {
+    "id": "m06-q17",
+    "module": "M06",
+    "stem": "An operator adds a route through a compromised session so tools can reach an otherwise unreachable internal subnet. What technique is this?",
+    "options": [{"key":"A","text":"Relaying"},{"key":"B","text":"Pivoting"},{"key":"C","text":"Staging"},{"key":"D","text":"Shredding"}],
+    "answer": "B",
+    "explanation": "Pivoting routes traffic for an internal subnet through a compromised pivot host."
+  },
+  {
+    "id": "m06-q18",
+    "module": "M06",
+    "stem": "Which PowerView command lists members of the Domain Admins group?",
+    "options": [{"key":"A","text":"Get-NetComputer"},{"key":"B","text":"Get-NetForest"},{"key":"C","text":"Get-NetGroup -GroupName \"Domain Admins\""},{"key":"D","text":"Invoke-ShareFinder -Verbose"}],
+    "answer": "C",
+    "explanation": "Get-NetGroup with the Domain Admins group name displays membership of that privileged group."
+  },
+  {
+    "id": "m06-q19",
+    "module": "M06",
+    "stem": "Which tool combines SharpHound collection with Neo4j-backed graph analysis to expose shortest paths to Domain Admin?",
+    "options": [{"key":"A","text":"PowerView"},{"key":"B","text":"BloodHound"},{"key":"C","text":"Seatbelt"},{"key":"D","text":"Spartacus"}],
+    "answer": "B",
+    "explanation": "BloodHound uses SharpHound data and Neo4j graph analysis to identify attack paths to Domain Admin."
+  },
+  {
+    "id": "m06-q20",
+    "module": "M06",
+    "stem": "A hidden USB inline device records typing but endpoint antivirus finds no suspicious process or driver. What best explains this?",
+    "options": [{"key":"A","text":"It is a hardware keylogger"},{"key":"B","text":"It is an API-hooking rootkit"},{"key":"C","text":"It uses a NOP generator"},{"key":"D","text":"It is an ADS payload"}],
+    "answer": "A",
+    "explanation": "Hardware keyloggers operate as physical devices, so software scanners cannot detect a pure hardware keylogger."
+  },
+  {
+    "id": "m06-q21",
+    "module": "M06",
+    "stem": "A malicious component changes SSDT entries and can destabilize the entire operating system. Which rootkit level is it?",
+    "options": [{"key":"A","text":"Hypervisor level, Ring -1"},{"key":"B","text":"Kernel level, Ring 0"},{"key":"C","text":"User/application level, Ring 3"},{"key":"D","text":"Text steganography level"}],
+    "answer": "B",
+    "explanation": "Kernel-level rootkits operate in Ring 0 and can modify drivers and kernel tables such as the SSDT."
+  },
+  {
+    "id": "m06-q22",
+    "module": "M06",
+    "stem": "A threat survives disk formatting and operating-system reinstallation because it resides in BIOS/UEFI storage. What class of rootkit is this?",
+    "options": [{"key":"A","text":"User-mode rootkit"},{"key":"B","text":"Firmware/hardware rootkit"},{"key":"C","text":"DLL hijacker"},{"key":"D","text":"Bootloader-only keylogger"}],
+    "answer": "B",
+    "explanation": "Firmware or hardware rootkits can live in BIOS/UEFI or other permanent hardware storage and survive disk wipes."
+  },
+  {
+    "id": "m06-q23",
+    "module": "M06",
+    "stem": "A secret is embedded by changing the final bit of RGB byte values so image changes are visually imperceptible. Which method is used?",
+    "options": [{"key":"A","text":"Least Significant Bit insertion"},{"key":"B","text":"Phase coding"},{"key":"C","text":"Masking and filtering"},{"key":"D","text":"Cryptographic hashing"}],
+    "answer": "A",
+    "explanation": "LSB insertion replaces the least significant pixel-color bits, creating changes normally invisible to people."
+  },
+  {
+    "id": "m06-q24",
+    "module": "M06",
+    "stem": "Investigators find tabs and spaces appended to the ends of text lines to conceal a message. Which tool most likely created it?",
+    "options": [{"key":"A","text":"Steghide"},{"key":"B","text":"DeepSound"},{"key":"C","text":"Snow"},{"key":"D","text":"OpenStego"}],
+    "answer": "C",
+    "explanation": "Snow hides text by adding invisible whitespace, tabs, and spaces to ends of lines."
+  },
+  {
+    "id": "m06-q25",
+    "module": "M06",
+    "stem": "Which discipline uses statistical analysis, chi-square testing, and comparison with pristine hashes to detect concealed content?",
+    "options": [{"key":"A","text":"Steganalysis"},{"key":"B","text":"Cryptanalysis"},{"key":"C","text":"Fuzzing"},{"key":"D","text":"Pivoting"}],
+    "answer": "A",
+    "explanation": "Steganalysis detects hidden messages using methods such as statistical and chi-square analysis."
+  },
+  {
+    "id": "m06-q26",
+    "module": "M06",
+    "stem": "A Windows examiner sees Event ID 1102 after a log is erased. Which log was cleared?",
+    "options": [{"key":"A","text":"Application log"},{"key":"B","text":"Security log"},{"key":"C","text":"System log"},{"key":"D","text":"Bash history log"}],
+    "answer": "B",
+    "explanation": "Windows Security Event ID 1102 records that the audit log was cleared; System log clearing produces Event ID 104."
+  },
+  {
+    "id": "m06-q27",
+    "module": "M06",
+    "stem": "An administrator needs the built-in Windows command that clears only the System event log. Which command is correct?",
+    "options": [{"key":"A","text":"wevtutil cl System"},{"key":"B","text":"clearev System"},{"key":"C","text":"auditpol /get /category:*"},{"key":"D","text":"dir /R System"}],
+    "answer": "A",
+    "explanation": "wevtutil is the built-in Windows utility; wevtutil cl System clears the System log."
+  },
+  {
+    "id": "m06-q28",
+    "module": "M06",
+    "stem": "A file appears tiny in Explorer, but an analyst suspects an NTFS alternate data stream. Which command reveals attached streams?",
+    "options": [{"key":"A","text":"dir"},{"key":"B","text":"dir /R"},{"key":"C","text":"history -c"},{"key":"D","text":"wevtutil el"}],
+    "answer": "B",
+    "explanation": "dir /R enumerates NTFS alternate data streams, unlike ordinary dir output."
+  },
+  {
+    "id": "m06-q29",
+    "module": "M06",
+    "stem": "Which command prevents the current Bash session from retaining command history by setting its history size to zero?",
+    "options": [{"key":"A","text":"unset HISTFILE"},{"key":"B","text":"export HISTSIZE=0"},{"key":"C","text":"history -w"},{"key":"D","text":"shred -u"}],
+    "answer": "B",
+    "explanation": "export HISTSIZE=0 prevents the current Bash session from recording history; unset HISTFILE is another method."
+  },
+  {
+    "id": "m06-q30",
+    "module": "M06",
+    "stem": "Which shred option performs a final overwrite with zeros to conceal signs of prior shredding?",
+    "options": [{"key":"A","text":"-f"},{"key":"B","text":"-u"},{"key":"C","text":"-z"},{"key":"D","text":"-n"}],
+    "answer": "C",
+    "explanation": "The -z option adds a final zero overwrite; -u deletes afterward and -n sets overwrite passes."
+  }
+]

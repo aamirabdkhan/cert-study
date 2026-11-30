@@ -1,0 +1,242 @@
+[
+  {
+    "id": "m04-q1",
+    "module": "M04",
+    "stem": "An assessor finds TCP 139 and TCP 445 open on a Windows host. Which finding means SMB is running directly over TCP/IP, without NetBIOS session wrappers?",
+    "options": [{"key":"A","text":"TCP 135"},{"key":"B","text":"TCP 139"},{"key":"C","text":"TCP 445"},{"key":"D","text":"UDP 138"}],
+    "answer": "C",
+    "explanation": "TCP 445 carries direct-hosted SMB, while TCP 139 carries SMB over NetBIOS sessions."
+  },
+  {
+    "id": "m04-q2",
+    "module": "M04",
+    "stem": "A NetBIOS table contains the unique suffix <20> for a workstation. What capability does this reveal?",
+    "options": [{"key":"A","text":"Browser service election"},{"key":"B","text":"File and printer Server Service"},{"key":"C","text":"Primary Domain Controller"},{"key":"D","text":"Messenger Service"}],
+    "answer": "B",
+    "explanation": "The unique <20> suffix identifies the NetBIOS Server Service used for file and printer sharing."
+  },
+  {
+    "id": "m04-q3",
+    "module": "M04",
+    "stem": "An analyst knows only a target's IP address, 10.20.30.40, and needs its remote NetBIOS name table. Which command fits?",
+    "options": [{"key":"A","text":"nbtstat -a 10.20.30.40"},{"key":"B","text":"nbtstat -A 10.20.30.40"},{"key":"C","text":"nbtstat -n 10.20.30.40"},{"key":"D","text":"nbtstat -c 10.20.30.40"}],
+    "answer": "B",
+    "explanation": "Uppercase -A queries a remote NetBIOS table by numerical IP address; lowercase -a needs a computer name."
+  },
+  {
+    "id": "m04-q4",
+    "module": "M04",
+    "stem": "Which nbtstat switch clears the local NetBIOS cache and reloads #PRE entries from LMHOSTS?",
+    "options": [{"key":"A","text":"-R"},{"key":"B","text":"-RR"},{"key":"C","text":"-r"},{"key":"D","text":"-c"}],
+    "answer": "A",
+    "explanation": "nbtstat -R purges the cache and reloads preloaded LMHOSTS entries."
+  },
+  {
+    "id": "m04-q5",
+    "module": "M04",
+    "stem": "A tester must reveal FILE01's public shares plus hidden administrative shares such as C$ and ADMIN$. Which command should be used?",
+    "options": [{"key":"A","text":"net view /domain"},{"key":"B","text":"net view \\\\FILE01"},{"key":"C","text":"net view \\\\FILE01 /ALL"},{"key":"D","text":"net use \\\\FILE01 /ALL"}],
+    "answer": "C",
+    "explanation": "net view with /ALL displays normal and hidden administrative shares."
+  },
+  {
+    "id": "m04-q6",
+    "module": "M04",
+    "stem": "Which setting most directly blocks anonymous SMB null-session reconnaissance through IPC$?",
+    "options": [{"key":"A","text":"Disable SMBv3"},{"key":"B","text":"Set RestrictNullSessAccess to 1"},{"key":"C","text":"Enable NSEC3"},{"key":"D","text":"Set community string to private"}],
+    "answer": "B",
+    "explanation": "RestrictNullSessAccess set to 1 blocks anonymous null-session access."
+  },
+  {
+    "id": "m04-q7",
+    "module": "M04",
+    "stem": "Which Nmap script is designed to identify SMB dialects a server accepts?",
+    "options": [{"key":"A","text":"smb-enum-users"},{"key":"B","text":"smb-enum-shares"},{"key":"C","text":"smb-protocols"},{"key":"D","text":"smb-os-discovery"}],
+    "answer": "C",
+    "explanation": "smb-protocols enumerates supported SMB versions or dialects."
+  },
+  {
+    "id": "m04-q8",
+    "module": "M04",
+    "stem": "A monitoring station polls a router for interface counters. Which destination port should the request reach?",
+    "options": [{"key":"A","text":"UDP 53"},{"key":"B","text":"UDP 123"},{"key":"C","text":"UDP 161"},{"key":"D","text":"UDP 162"}],
+    "answer": "C",
+    "explanation": "SNMP agents listen for management queries on UDP 161; UDP 162 receives traps."
+  },
+  {
+    "id": "m04-q9",
+    "module": "M04",
+    "stem": "Which SNMP PDU lets a manager retrieve the next object in the MIB tree without already knowing every object name?",
+    "options": [{"key":"A","text":"GetNextRequest"},{"key":"B","text":"SetRequest"},{"key":"C","text":"Trap"},{"key":"D","text":"Response"}],
+    "answer": "A",
+    "explanation": "GetNextRequest advances through the MIB tree one object at a time."
+  },
+  {
+    "id": "m04-q10",
+    "module": "M04",
+    "stem": "A collector needs a large contiguous SNMP data set with fewer round trips. Which PDU, added in SNMPv2, is best?",
+    "options": [{"key":"A","text":"GetRequest"},{"key":"B","text":"GetBulkRequest"},{"key":"C","text":"InformRequest"},{"key":"D","text":"Trap"}],
+    "answer": "B",
+    "explanation": "GetBulkRequest, introduced in SNMPv2, retrieves large continuous blocks efficiently."
+  },
+  {
+    "id": "m04-q11",
+    "module": "M04",
+    "stem": "What does an SNMP agent send when it wants to report an event without waiting for an acknowledgment?",
+    "options": [{"key":"A","text":"Response"},{"key":"B","text":"InformRequest"},{"key":"C","text":"Trap"},{"key":"D","text":"GetRequest"}],
+    "answer": "C",
+    "explanation": "A Trap is an unconfirmed alert from the agent; InformRequest requires confirmation."
+  },
+  {
+    "id": "m04-q12",
+    "module": "M04",
+    "stem": "Which object should an auditor target with snmpwalk to learn a host's installed software names?",
+    "options": [{"key":"A","text":"hrMemorySize"},{"key":"B","text":"hrSWInstalledName"},{"key":"C","text":"WINS.MIB"},{"key":"D","text":"DHCP.MIB"}],
+    "answer": "B",
+    "explanation": "hrSWInstalledName in HOST-RESOURCES-MIB exposes installed software names."
+  },
+  {
+    "id": "m04-q13",
+    "module": "M04",
+    "stem": "A company changed its SNMPv2c community string but still sends it in cleartext. Which upgrade addresses both authentication and encryption?",
+    "options": [{"key":"A","text":"SNMPv1"},{"key":"B","text":"SNMPv2c"},{"key":"C","text":"SNMPv3"},{"key":"D","text":"SMBv3"}],
+    "answer": "C",
+    "explanation": "SNMPv3 adds strong authentication and cryptographic message protection."
+  },
+  {
+    "id": "m04-q14",
+    "module": "M04",
+    "stem": "Which port provides encrypted LDAP service using SSL/TLS?",
+    "options": [{"key":"A","text":"TCP 389"},{"key":"B","text":"TCP 636"},{"key":"C","text":"TCP 3268"},{"key":"D","text":"UDP 161"}],
+    "answer": "B",
+    "explanation": "LDAPS uses TCP 636; standard LDAP uses port 389."
+  },
+  {
+    "id": "m04-q15",
+    "module": "M04",
+    "stem": "An Active Directory search must span objects across the whole forest, not just one domain. Which service port is relevant?",
+    "options": [{"key":"A","text":"TCP/UDP 3268"},{"key":"B","text":"TCP 636"},{"key":"C","text":"TCP 139"},{"key":"D","text":"UDP 500"}],
+    "answer": "A",
+    "explanation": "The Active Directory Global Catalog uses TCP/UDP 3268 for forest-wide searches."
+  },
+  {
+    "id": "m04-q16",
+    "module": "M04",
+    "stem": "In ldapsearch, which option sets the distinguished-name location where a directory search begins?",
+    "options": [{"key":"A","text":"-h"},{"key":"B","text":"-x"},{"key":"C","text":"-b"},{"key":"D","text":"-s"}],
+    "answer": "C",
+    "explanation": "The -b option supplies the LDAP search base."
+  },
+  {
+    "id": "m04-q17",
+    "module": "M04",
+    "stem": "Which ldapsearch request discovers the directory naming contexts needed to form a later search base?",
+    "options": [{"key":"A","text":"ldapsearch -h target -x -s base namingcontexts"},{"key":"B","text":"ldapsearch -h target -b namingcontexts -l"},{"key":"C","text":"ldapsearch -h target -x --axfr"},{"key":"D","text":"ldapsearch -h target -p 636 hrMemorySize"}],
+    "answer": "A",
+    "explanation": "A base-scope query for namingcontexts reveals the DSA naming contexts."
+  },
+  {
+    "id": "m04-q18",
+    "module": "M04",
+    "stem": "An email team mailing list must be expanded into its actual recipient addresses. Which SMTP command is being abused?",
+    "options": [{"key":"A","text":"VRFY"},{"key":"B","text":"EXPN"},{"key":"C","text":"HELO"},{"key":"D","text":"DATA"}],
+    "answer": "B",
+    "explanation": "EXPN expands a mailing-list alias to its real delivery addresses."
+  },
+  {
+    "id": "m04-q19",
+    "module": "M04",
+    "stem": "A mail server answers 250 to a VRFY request for maria. What does this most likely show?",
+    "options": [{"key":"A","text":"Maria's mailbox exists"},{"key":"B","text":"The server is an open relay"},{"key":"C","text":"TLS is enforced"},{"key":"D","text":"A zone transfer succeeded"}],
+    "answer": "A",
+    "explanation": "VRFY code 250 indicates the queried user or mailbox exists; 550 indicates it does not."
+  },
+  {
+    "id": "m04-q20",
+    "module": "M04",
+    "stem": "Why can a firewall that permits ordinary UDP DNS still block an AXFR attempt?",
+    "options": [{"key":"A","text":"AXFR uses UDP 123"},{"key":"B","text":"AXFR uses TCP 53"},{"key":"C","text":"AXFR uses TCP 389"},{"key":"D","text":"AXFR requires port 111"}],
+    "answer": "B",
+    "explanation": "Full DNS zone transfers use reliable TCP port 53, unlike normal UDP DNS lookups."
+  },
+  {
+    "id": "m04-q21",
+    "module": "M04",
+    "stem": "A non-recursive DNS probe returns root hints but no answer record. What is the cache-snooping conclusion?",
+    "options": [{"key":"A","text":"The queried name was already cached"},{"key":"B","text":"The server completed an AXFR"},{"key":"C","text":"The queried name was not in the server cache"},{"key":"D","text":"DNSSEC validation failed"}],
+    "answer": "C",
+    "explanation": "With +norecurse, root hints and no answer indicate the target record was not cached."
+  },
+  {
+    "id": "m04-q22",
+    "module": "M04",
+    "stem": "Which DNSSEC enhancement makes zone walking harder by replacing readable NSEC names with hashes?",
+    "options": [{"key":"A","text":"AXFR"},{"key":"B","text":"NSEC3"},{"key":"C","text":"WINS"},{"key":"D","text":"SOA"}],
+    "answer": "B",
+    "explanation": "NSEC3 hashes names in the denial-of-existence chain, reducing readable zone-walking data."
+  },
+  {
+    "id": "m04-q23",
+    "module": "M04",
+    "stem": "Which legacy NTP command can reveal the last 600 client IP addresses seen by a time server?",
+    "options": [{"key":"A","text":"ntpq peers"},{"key":"B","text":"ntptrace -n"},{"key":"C","text":"ntpdc monlist"},{"key":"D","text":"ntpdate -q"}],
+    "answer": "C",
+    "explanation": "The legacy ntpdc monlist command returns recent client addresses, up to 600."
+  },
+  {
+    "id": "m04-q24",
+    "module": "M04",
+    "stem": "After confirming RPC services on a Unix host, which command lists its exported NFS directories?",
+    "options": [{"key":"A","text":"rpcinfo -p host"},{"key":"B","text":"showmount -e host"},{"key":"C","text":"ntptrace host"},{"key":"D","text":"finger -l host"}],
+    "answer": "B",
+    "explanation": "showmount -e asks the target to display its NFS export list."
+  },
+  {
+    "id": "m04-q25",
+    "module": "M04",
+    "stem": "Which service provides the RPC directory function that tells NFS clients which dynamic ports are in use?",
+    "options": [{"key":"A","text":"Portmapper on TCP/UDP 111"},{"key":"B","text":"NFS on TCP/UDP 2049"},{"key":"C","text":"LDAP on TCP 636"},{"key":"D","text":"Finger on TCP 79"}],
+    "answer": "A",
+    "explanation": "RPC portmapper listens on TCP and UDP 111 and maps services to their ports."
+  },
+  {
+    "id": "m04-q26",
+    "module": "M04",
+    "stem": "A VPN probe sees IKE Aggressive Mode and captures a pre-shared-key hash. Which tool is named for offline cracking of that hash?",
+    "options": [{"key":"A","text":"ike-scan"},{"key":"B","text":"psk-crack"},{"key":"C","text":"svmap"},{"key":"D","text":"snmp-check"}],
+    "answer": "B",
+    "explanation": "psk-crack can attempt to recover a captured IKE pre-shared secret offline."
+  },
+  {
+    "id": "m04-q27",
+    "module": "M04",
+    "stem": "Which scan most directly checks whether an IPsec/IKE gateway is listening?",
+    "options": [{"key":"A","text":"nmap -sU -p 500 target"},{"key":"B","text":"nmap -sU -p 161 target"},{"key":"C","text":"nmap -p 445 --script smb-protocols target"},{"key":"D","text":"nmap -p 25 --script smtp-commands target"}],
+    "answer": "A",
+    "explanation": "IPsec IKE/ISAKMP gateways listen on UDP 500."
+  },
+  {
+    "id": "m04-q28",
+    "module": "M04",
+    "stem": "A phone system needs encrypted SIP signaling. Which port should be expected?",
+    "options": [{"key":"A","text":"TCP/UDP 5060"},{"key":"B","text":"TCP/UDP 5061"},{"key":"C","text":"TCP 79"},{"key":"D","text":"UDP 123"}],
+    "answer": "B",
+    "explanation": "SIP signaling uses 5060 in cleartext and 5061 when protected with TLS."
+  },
+  {
+    "id": "m04-q29",
+    "module": "M04",
+    "stem": "A Unix administrator wants rwho output to include sessions idle for more than one hour. Which switch is required?",
+    "options": [{"key":"A","text":"-a"},{"key":"B","text":"-l"},{"key":"C","text":"-q"},{"key":"D","text":"-M"}],
+    "answer": "A",
+    "explanation": "rwho normally omits users idle longer than 60 minutes; -a includes them."
+  },
+  {
+    "id": "m04-q30",
+    "module": "M04",
+    "stem": "Which service on TCP port 79 can expose a user's home directory, phone number, and login shell?",
+    "options": [{"key":"A","text":"rusers"},{"key":"B","text":"finger"},{"key":"C","text":"rwho"},{"key":"D","text":"showmount"}],
+    "answer": "B",
+    "explanation": "The Finger service runs on TCP 79 and can disclose user profile details."
+  }
+]

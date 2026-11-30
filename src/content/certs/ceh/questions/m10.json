@@ -1,0 +1,392 @@
+[
+  {
+    "id": "m10-q1",
+    "module": "M10",
+    "stem": "A retailer's public checkout site becomes unreachable after one hostile workstation overwhelms it with traffic. Which attack classification best fits?",
+    "options": [
+      {"key": "A", "text": "Distributed denial-of-service"},
+      {"key": "B", "text": "Denial-of-service"},
+      {"key": "C", "text": "Distributed reflection DoS"},
+      {"key": "D", "text": "Permanent DoS"}
+    ],
+    "answer": "B",
+    "explanation": "A DoS attack originates from one bad computer; a DDoS uses many computers."
+  },
+  {
+    "id": "m10-q2",
+    "module": "M10",
+    "stem": "During a botnet takedown, investigators identify the web service selected to be knocked offline. What is this entity called?",
+    "options": [
+      {"key": "A", "text": "Primary victim"},
+      {"key": "B", "text": "Secondary victim"},
+      {"key": "C", "text": "Handler"},
+      {"key": "D", "text": "Reflector"}
+    ],
+    "answer": "A",
+    "explanation": "The primary victim is the company, server, or service the attacker intends to take offline."
+  },
+  {
+    "id": "m10-q3",
+    "module": "M10",
+    "stem": "Malware on an employee laptop searches only systems on its own private office network. Which scanning method is it using?",
+    "options": [
+      {"key": "A", "text": "Random scanning"},
+      {"key": "B", "text": "Topological scanning"},
+      {"key": "C", "text": "Local subnet scanning"},
+      {"key": "D", "text": "Hit-list scanning"}
+    ],
+    "answer": "C",
+    "explanation": "Local subnet scanning hunts hosts only on the infected system's internal network."
+  },
+  {
+    "id": "m10-q4",
+    "module": "M10",
+    "stem": "Each new infected host receives half of a prebuilt list of vulnerable machines, allowing spread to accelerate. What technique is this?",
+    "options": [
+      {"key": "A", "text": "Permutation scanning"},
+      {"key": "B", "text": "Hit-list scanning"},
+      {"key": "C", "text": "Local subnet scanning"},
+      {"key": "D", "text": "Random scanning"}
+    ],
+    "answer": "B",
+    "explanation": "Hit-list scanning begins with a prepared target list and splits it among newly infected bots."
+  },
+  {
+    "id": "m10-q5",
+    "module": "M10",
+    "stem": "A worm checks saved URLs and related local references on an infected host to choose its next targets. Which scanning approach is shown?",
+    "options": [
+      {"key": "A", "text": "Topological scanning"},
+      {"key": "B", "text": "Permutation scanning"},
+      {"key": "C", "text": "Hit-list scanning"},
+      {"key": "D", "text": "Local subnet scanning"}
+    ],
+    "answer": "A",
+    "explanation": "Topological scanning uses information such as URLs and local network targets found on the compromised machine."
+  },
+  {
+    "id": "m10-q6",
+    "module": "M10",
+    "stem": "A newly compromised machine downloads its payload from a separate repository using HTTP. Which propagation method is this?",
+    "options": [
+      {"key": "A", "text": "Autonomous propagation"},
+      {"key": "B", "text": "Back-chaining propagation"},
+      {"key": "C", "text": "Central source propagation"},
+      {"key": "D", "text": "Permutation propagation"}
+    ],
+    "answer": "C",
+    "explanation": "Central source propagation downloads the toolkit from a central server via channels such as HTTP, FTP, or RPC."
+  },
+  {
+    "id": "m10-q7",
+    "module": "M10",
+    "stem": "After exploitation, a victim opens a TFTP connection back to the attacking host to retrieve malware. Which propagation method occurred?",
+    "options": [
+      {"key": "A", "text": "Central source propagation"},
+      {"key": "B", "text": "Back-chaining propagation"},
+      {"key": "C", "text": "Autonomous propagation"},
+      {"key": "D", "text": "Hit-list propagation"}
+    ],
+    "answer": "B",
+    "explanation": "Back-chaining has the victim download directly from the attacking host, commonly through TFTP."
+  },
+  {
+    "id": "m10-q8",
+    "module": "M10",
+    "stem": "An exploit carries both the compromise code and attack tools in one delivery, so no follow-up download occurs. What propagation type is this?",
+    "options": [
+      {"key": "A", "text": "Autonomous propagation"},
+      {"key": "B", "text": "Central source propagation"},
+      {"key": "C", "text": "Back-chaining propagation"},
+      {"key": "D", "text": "Reflective propagation"}
+    ],
+    "answer": "A",
+    "explanation": "Autonomous propagation delivers the exploit and toolkit together during the intrusion."
+  },
+  {
+    "id": "m10-q9",
+    "module": "M10",
+    "stem": "A campaign repeatedly opens HTTP/2 streams and instantly cancels them with reset flags, consuming server CPU. Which vulnerability is being exploited?",
+    "options": [
+      {"key": "A", "text": "TCP SACK Panic"},
+      {"key": "B", "text": "CVE-2023-44487"},
+      {"key": "C", "text": "Ping of Death"},
+      {"key": "D", "text": "Smurf"}
+    ],
+    "answer": "B",
+    "explanation": "CVE-2023-44487 is the HTTP/2 Rapid Reset vulnerability involving streams and RST flags."
+  },
+  {
+    "id": "m10-q10",
+    "module": "M10",
+    "stem": "A defender reports an attack exhausting the organization’s internet circuit; the metric is gigabits per second. What attack class is being measured?",
+    "options": [
+      {"key": "A", "text": "Application-layer attack"},
+      {"key": "B", "text": "Protocol attack"},
+      {"key": "C", "text": "Volumetric attack"},
+      {"key": "D", "text": "PDoS attack"}
+    ],
+    "answer": "C",
+    "explanation": "Volumetric attacks consume bandwidth and are measured in bits per second."
+  },
+  {
+    "id": "m10-q11",
+    "module": "M10",
+    "stem": "A firewall's connection table is saturated by traffic, and analysts quantify the flood in packets per second. Which category best describes it?",
+    "options": [
+      {"key": "A", "text": "Protocol attack"},
+      {"key": "B", "text": "Volumetric attack"},
+      {"key": "C", "text": "Permanent DoS"},
+      {"key": "D", "text": "Pulse wave DDoS"}
+    ],
+    "answer": "A",
+    "explanation": "Protocol attacks exhaust connection state tables and are measured in pps or connections per second."
+  },
+  {
+    "id": "m10-q12",
+    "module": "M10",
+    "stem": "A host receives UDP packets on many unused ports and spends resources returning ICMP Destination Unreachable messages. Which flood is underway?",
+    "options": [
+      {"key": "A", "text": "ICMP flood"},
+      {"key": "B", "text": "UDP flood"},
+      {"key": "C", "text": "SYN flood"},
+      {"key": "D", "text": "Smurf attack"}
+    ],
+    "answer": "B",
+    "explanation": "A UDP flood targets random ports and can force ICMP Destination Unreachable responses."
+  },
+  {
+    "id": "m10-q13",
+    "module": "M10",
+    "stem": "A legacy system crashes while reassembling an IP packet larger than the allowed maximum. Which RFC defines the 65,535-byte limit?",
+    "options": [
+      {"key": "A", "text": "RFC 3704"},
+      {"key": "B", "text": "RFC 791"},
+      {"key": "C", "text": "RFC 1918"},
+      {"key": "D", "text": "RFC 8200"}
+    ],
+    "answer": "B",
+    "explanation": "RFC 791 sets the maximum IP packet size at 65,535 bytes, the limit abused by Ping of Death."
+  },
+  {
+    "id": "m10-q14",
+    "module": "M10",
+    "stem": "An attacker spoofs a victim address, sends ICMP Echo requests to a broadcast network, and receives many replies at the victim. What is this attack?",
+    "options": [
+      {"key": "A", "text": "Fraggle attack"},
+      {"key": "B", "text": "NTP amplification"},
+      {"key": "C", "text": "Smurf attack"},
+      {"key": "D", "text": "DRDoS"}
+    ],
+    "answer": "C",
+    "explanation": "A Smurf attack uses spoofed-source ICMP Echo requests sent to an IP broadcast address."
+  },
+  {
+    "id": "m10-q15",
+    "module": "M10",
+    "stem": "A time server is abused with monlist requests to amplify traffic toward a spoofed victim. Which UDP port is central to this attack?",
+    "options": [
+      {"key": "A", "text": "53"},
+      {"key": "B", "text": "69"},
+      {"key": "C", "text": "123"},
+      {"key": "D", "text": "161"}
+    ],
+    "answer": "C",
+    "explanation": "NTP amplification abuses NTP on UDP port 123 and can use the monlist command."
+  },
+  {
+    "id": "m10-q16",
+    "module": "M10",
+    "stem": "A server receives many spoofed SYNs, sends SYN/ACKs, and retains unfinished connections in its listen queue. What is the standard mitigation that postpones memory allocation until a valid ACK?",
+    "options": [
+      {"key": "A", "text": "SYN cookies"},
+      {"key": "B", "text": "RTBH routing"},
+      {"key": "C", "text": "IP Source Guard"},
+      {"key": "D", "text": "Wavelet analysis"}
+    ],
+    "answer": "A",
+    "explanation": "SYN cookies avoid allocating listen-queue memory until the client returns a valid ACK."
+  },
+  {
+    "id": "m10-q17",
+    "module": "M10",
+    "stem": "Crafted TCP SACK traffic uses a 48-byte MSS to overrun a Linux SKB retransmission list. How many segments can that linked list hold before the noted overflow condition?",
+    "options": [
+      {"key": "A", "text": "17"},
+      {"key": "B", "text": "30"},
+      {"key": "C", "text": "48"},
+      {"key": "D", "text": "75"}
+    ],
+    "answer": "A",
+    "explanation": "TCP SACK Panic targets an SKB linked list with a maximum of 17 segments."
+  },
+  {
+    "id": "m10-q18",
+    "module": "M10",
+    "stem": "A malicious client transmits HTTP request headers very slowly and never finishes the request, tying up web-server connections. What kind of HTTP attack is this?",
+    "options": [
+      {"key": "A", "text": "HTTP POST attack"},
+      {"key": "B", "text": "HTTP GET attack"},
+      {"key": "C", "text": "SYN-ACK flood"},
+      {"key": "D", "text": "NTP amplification"}
+    ],
+    "answer": "B",
+    "explanation": "An HTTP GET attack delays headers and leaves the server waiting for request completion."
+  },
+  {
+    "id": "m10-q19",
+    "module": "M10",
+    "stem": "An attacker provides a complete HTTP header but trickles only part of the message body. Which application-layer attack is this?",
+    "options": [
+      {"key": "A", "text": "HTTP POST attack"},
+      {"key": "B", "text": "Slowloris attack"},
+      {"key": "C", "text": "Recursive GET flood"},
+      {"key": "D", "text": "UDP flood"}
+    ],
+    "answer": "A",
+    "explanation": "An HTTP POST attack sends complete headers but withholds the rest of the body."
+  },
+  {
+    "id": "m10-q20",
+    "module": "M10",
+    "stem": "A low-bandwidth attack keeps hundreds of HTTP connections alive by periodically sending small partial header updates. Which tool/attack is indicated?",
+    "options": [
+      {"key": "A", "text": "HOIC"},
+      {"key": "B", "text": "HULK"},
+      {"key": "C", "text": "Slowloris"},
+      {"key": "D", "text": "LOIC"}
+    ],
+    "answer": "C",
+    "explanation": "Slowloris holds connection slots with partial valid HTTP requests and slow header updates."
+  },
+  {
+    "id": "m10-q21",
+    "module": "M10",
+    "stem": "A flood relies on randomly generated forum-page requests so that cached content cannot satisfy them. Which variant is this?",
+    "options": [
+      {"key": "A", "text": "Single-session HTTP flood"},
+      {"key": "B", "text": "Random recursive GET flood"},
+      {"key": "C", "text": "Single-request HTTP flood"},
+      {"key": "D", "text": "SYN flood"}
+    ],
+    "answer": "B",
+    "explanation": "Random recursive GET floods request randomly generated page numbers to bypass caches."
+  },
+  {
+    "id": "m10-q22",
+    "module": "M10",
+    "stem": "Thousands of Direct Connect clients are induced to leave their hubs and contact a victim website. Investigators confirm no botnet controls them. What vector is this?",
+    "options": [
+      {"key": "A", "text": "Peer-to-peer attack"},
+      {"key": "B", "text": "DDoS extortion"},
+      {"key": "C", "text": "SYN flood"},
+      {"key": "D", "text": "Smurf attack"}
+    ],
+    "answer": "A",
+    "explanation": "A P2P attack abuses networks such as DC++ to redirect clients without a botnet."
+  },
+  {
+    "id": "m10-q23",
+    "module": "M10",
+    "stem": "A malicious firmware image leaves a network printer unable to boot and needing physical replacement. Which DoS type occurred?",
+    "options": [
+      {"key": "A", "text": "Pulse wave DDoS"},
+      {"key": "B", "text": "Permanent DoS (Phlashing)"},
+      {"key": "C", "text": "Fragmentation attack"},
+      {"key": "D", "text": "DRDoS"}
+    ],
+    "answer": "B",
+    "explanation": "PDoS, or phlashing, bricks hardware through defective firmware and requires physical repair or replacement."
+  },
+  {
+    "id": "m10-q24",
+    "module": "M10",
+    "stem": "Bots send SYN packets with a victim's forged source address to third-party servers, which return SYN/ACKs to the victim. What is this called?",
+    "options": [
+      {"key": "A", "text": "Distributed reflection DoS"},
+      {"key": "B", "text": "SYN flood"},
+      {"key": "C", "text": "Ping of Death"},
+      {"key": "D", "text": "ACK/PUSH ACK flood"}
+    ],
+    "answer": "A",
+    "explanation": "DRDoS uses spoofed requests and third-party reflectors to send replies to the victim."
+  },
+  {
+    "id": "m10-q25",
+    "module": "M10",
+    "stem": "Which GUI toolkit can launch HTTP, UDP, TCP, and ICMP floods and also includes one-click WHOIS, netstat, traceroute, and ping?",
+    "options": [
+      {"key": "A", "text": "UltraDDOS-v2"},
+      {"key": "B", "text": "ISB (I'm So Bored)"},
+      {"key": "C", "text": "UFONet"},
+      {"key": "D", "text": "Slowloris"}
+    ],
+    "answer": "B",
+    "explanation": "ISB is the GUI flood tool listed with HTTP, UDP, TCP, ICMP, and those built-in audit commands."
+  },
+  {
+    "id": "m10-q26",
+    "module": "M10",
+    "stem": "An analyst uses cumulative differences between actual and expected flow rates over time to spot automated worm scanning. Which method is this?",
+    "options": [
+      {"key": "A", "text": "Activity profiling"},
+      {"key": "B", "text": "Wavelet-based signal analysis"},
+      {"key": "C", "text": "Sequential change-point detection using CUSUM"},
+      {"key": "D", "text": "Bogon filtering"}
+    ],
+    "answer": "C",
+    "explanation": "Sequential change-point detection uses CUSUM to identify rate changes associated with automated worm scanning."
+  },
+  {
+    "id": "m10-q27",
+    "module": "M10",
+    "stem": "A detector separates traffic into frequency bands and flags unusual high-frequency energy, while ordinary traffic is low-frequency. What detection approach is it using?",
+    "options": [
+      {"key": "A", "text": "Wavelet-based signal analysis"},
+      {"key": "B", "text": "Cisco TCP Intercept"},
+      {"key": "C", "text": "Egress filtering"},
+      {"key": "D", "text": "SYN cookies"}
+    ],
+    "answer": "A",
+    "explanation": "Wavelet analysis examines frequency energy windows; attacks create anomalous high-frequency spikes."
+  },
+  {
+    "id": "m10-q28",
+    "module": "M10",
+    "stem": "At the company edge, packets leaving the network are checked to ensure their source addresses belong to the internal address range. Which control is this?",
+    "options": [
+      {"key": "A", "text": "Ingress filtering"},
+      {"key": "B", "text": "Egress filtering"},
+      {"key": "C", "text": "RTBH filtering"},
+      {"key": "D", "text": "Honeypotting"}
+    ],
+    "answer": "B",
+    "explanation": "Egress filtering examines outbound packets and helps stop spoofed attacks from internal machines."
+  },
+  {
+    "id": "m10-q29",
+    "module": "M10",
+    "stem": "Cisco TCP Intercept is configured in watch mode. An incomplete handshake persists. After what interval does the router send an RST to clear the server state?",
+    "options": [
+      {"key": "A", "text": "17 seconds"},
+      {"key": "B", "text": "30 seconds"},
+      {"key": "C", "text": "75 seconds"},
+      {"key": "D", "text": "120 seconds"}
+    ],
+    "answer": "B",
+    "explanation": "Passive Watch Mode sends an RST after 30 seconds if the handshake does not complete."
+  },
+  {
+    "id": "m10-q30",
+    "module": "M10",
+    "stem": "During a major flood, an ISP advertises a route that sends victim-bound traffic to null0 before it reaches the customer link. What defense is this?",
+    "options": [
+      {"key": "A", "text": "Remotely Triggered Black Hole filtering"},
+      {"key": "B", "text": "IP Source Guard"},
+      {"key": "C", "text": "Service degradation"},
+      {"key": "D", "text": "High-interaction honeynet"}
+    ],
+    "answer": "A",
+    "explanation": "RTBH uses BGP host routes to redirect victim-bound attack traffic to the null0 interface."
+  }
+]

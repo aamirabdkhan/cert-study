@@ -1,0 +1,242 @@
+[
+  {
+    "id": "m09-q1",
+    "module": "M09",
+    "stem": "Before contacting anyone, an attacker studies an organization's public website and search results for employee details. Which social-engineering phase is this?",
+    "options": [{"key":"A","text":"Relationship building"},{"key":"B","text":"Information gathering"},{"key":"C","text":"Exploitation"},{"key":"D","text":"Target selection"}],
+    "answer": "B",
+    "explanation": "Collecting public company data is the information-gathering phase."
+  },
+  {
+    "id": "m09-q2",
+    "module": "M09",
+    "stem": "A scammer identifies a dissatisfied employee as the person most likely to cooperate. Which attack phase has occurred?",
+    "options": [{"key":"A","text":"Target selection"},{"key":"B","text":"Exploitation"},{"key":"C","text":"Marketing"},{"key":"D","text":"Sabotage"}],
+    "answer": "A",
+    "explanation": "Choosing a particular vulnerable person is target selection."
+  },
+  {
+    "id": "m09-q3",
+    "module": "M09",
+    "stem": "An email claims to be from a regulator and demands credentials immediately because an audit begins today. Which pair of triggers is being abused?",
+    "options": [{"key":"A","text":"Liking and scarcity"},{"key":"B","text":"Greed and trust"},{"key":"C","text":"Authority and urgency"},{"key":"D","text":"Social proof and familiarity"}],
+    "answer": "C",
+    "explanation": "The claimed regulator invokes authority; the immediate deadline creates urgency."
+  },
+  {
+    "id": "m09-q4",
+    "module": "M09",
+    "stem": "A visitor asks an employee to hold a restricted door because the visitor forgot a badge. The employee agrees and lets the visitor in. What is this?",
+    "options": [{"key":"A","text":"Tailgating"},{"key":"B","text":"Piggybacking"},{"key":"C","text":"Shoulder surfing"},{"key":"D","text":"Diversion theft"}],
+    "answer": "B",
+    "explanation": "Piggybacking gains entry with an authorized person's consent."
+  },
+  {
+    "id": "m09-q5",
+    "module": "M09",
+    "stem": "An intruder silently follows a badge holder through a closing secure entrance; the badge holder never notices. What is this?",
+    "options": [{"key":"A","text":"Tailgating"},{"key":"B","text":"Piggybacking"},{"key":"C","text":"Elicitation"},{"key":"D","text":"Impersonation"}],
+    "answer": "A",
+    "explanation": "Tailgating is entry without the authorized person's knowledge or consent."
+  },
+  {
+    "id": "m09-q6",
+    "module": "M09",
+    "stem": "A caller chats warmly with a new hire and casually gets the internal VPN name and help-desk process without making a direct request. Which technique is this?",
+    "options": [{"key":"A","text":"Vishing"},{"key":"B","text":"Elicitation"},{"key":"C","text":"Baiting"},{"key":"D","text":"Whaling"}],
+    "answer": "B",
+    "explanation": "Elicitation extracts sensitive information through seemingly casual conversation."
+  },
+  {
+    "id": "m09-q7",
+    "module": "M09",
+    "stem": "Someone leaves USB drives labeled 'Payroll Raises' in a company lobby, hoping employees will plug them in. What attack is this?",
+    "options": [{"key":"A","text":"Quid pro quo"},{"key":"B","text":"Baiting"},{"key":"C","text":"Scareware"},{"key":"D","text":"Clone phishing"}],
+    "answer": "B",
+    "explanation": "Baiting uses curiosity or greed, such as enticing malware media, without an offered service exchange."
+  },
+  {
+    "id": "m09-q8",
+    "module": "M09",
+    "stem": "A fake IT worker offers to repair a slow laptop only if the employee enters their password into a supplied diagnostic tool. What is the attack?",
+    "options": [{"key":"A","text":"Quid pro quo"},{"key":"B","text":"Dumpster diving"},{"key":"C","text":"Honey trap"},{"key":"D","text":"Pharming"}],
+    "answer": "A",
+    "explanation": "Quid pro quo is an explicit offer of service or value in exchange for access or secrets."
+  },
+  {
+    "id": "m09-q9",
+    "module": "M09",
+    "stem": "An attacker breaks a workstation, posts a card advertising repair help, then waits for the employee to call. Which technique is this?",
+    "options": [{"key":"A","text":"Reverse social engineering"},{"key":"B","text":"Vishing"},{"key":"C","text":"Search engine phishing"},{"key":"D","text":"Spimming"}],
+    "answer": "A",
+    "explanation": "Reverse social engineering follows sabotage, marketing, and support, causing the victim to contact the attacker."
+  },
+  {
+    "id": "m09-q10",
+    "module": "M09",
+    "stem": "An attacker uses a spoofed caller ID while telephoning finance staff to request account details. What human-based vector is used?",
+    "options": [{"key":"A","text":"Vishing"},{"key":"B","text":"SMiShing"},{"key":"C","text":"Spimming"},{"key":"D","text":"Tabnabbing"}],
+    "answer": "A",
+    "explanation": "Vishing is voice phishing over telephone or VoIP, often aided by caller-ID spoofing."
+  },
+  {
+    "id": "m09-q11",
+    "module": "M09",
+    "stem": "A criminal re-sends a genuine invoice email but swaps its original attachment for a malicious file. What is this called?",
+    "options": [{"key":"A","text":"Whaling"},{"key":"B","text":"Clone phishing"},{"key":"C","text":"Pharming"},{"key":"D","text":"Hoax letter"}],
+    "answer": "B",
+    "explanation": "Clone phishing copies a previously delivered legitimate email and replaces its link or attachment."
+  },
+  {
+    "id": "m09-q12",
+    "module": "M09",
+    "stem": "A fraudulent email is tailored with project details for three engineers, rather than sent broadly. What attack type is this?",
+    "options": [{"key":"A","text":"Spear phishing"},{"key":"B","text":"Whaling"},{"key":"C","text":"Pharming"},{"key":"D","text":"Chain letter"}],
+    "answer": "A",
+    "explanation": "Spear phishing is customized for a specific person or small group."
+  },
+  {
+    "id": "m09-q13",
+    "module": "M09",
+    "stem": "A CFO receives a customized credential-stealing message aimed at senior leadership. Which term best fits?",
+    "options": [{"key":"A","text":"Spimming"},{"key":"B","text":"Whaling"},{"key":"C","text":"Baiting"},{"key":"D","text":"Eavesdropping"}],
+    "answer": "B",
+    "explanation": "Whaling is spear phishing directed at high-profile executives or public figures."
+  },
+  {
+    "id": "m09-q14",
+    "module": "M09",
+    "stem": "A user types the correct bank address, but poisoned DNS data sends the browser to a counterfeit bank site. What attack occurred?",
+    "options": [{"key":"A","text":"Tabnabbing"},{"key":"B","text":"Pharming"},{"key":"C","text":"Consent phishing"},{"key":"D","text":"Pop-up window attack"}],
+    "answer": "B",
+    "explanation": "Pharming redirects a valid URL through DNS poisoning or hosts-file changes, without a phishing lure."
+  },
+  {
+    "id": "m09-q15",
+    "module": "M09",
+    "stem": "Malware edits a laptop's local hosts file so a real portal URL resolves to an attacker server. This is which pharming method?",
+    "options": [{"key":"A","text":"DNS cache poisoning"},{"key":"B","text":"Host file modification"},{"key":"C","text":"Keyword stuffing"},{"key":"D","text":"Reverse tabnabbing"}],
+    "answer": "B",
+    "explanation": "Editing the local hosts file is host file modification, a pharming method."
+  },
+  {
+    "id": "m09-q16",
+    "module": "M09",
+    "stem": "A malicious page replaces itself with a fake webmail sign-in screen while the user is viewing another tab. When the user returns, credentials are entered. What attack is this?",
+    "options": [{"key":"A","text":"Tabnabbing"},{"key":"B","text":"Reverse tabnabbing"},{"key":"C","text":"Pharming"},{"key":"D","text":"Angler phishing"}],
+    "answer": "A",
+    "explanation": "Tabnabbing changes an inactive tab into a fake login page."
+  },
+  {
+    "id": "m09-q17",
+    "module": "M09",
+    "stem": "A seemingly legitimate page opens a second tab, then uses it to replace the original page with a credential prompt. What is this?",
+    "options": [{"key":"A","text":"Reverse tabnabbing"},{"key":"B","text":"Tabnabbing"},{"key":"C","text":"Scareware"},{"key":"D","text":"E-wallet phishing"}],
+    "answer": "A",
+    "explanation": "Reverse tabnabbing uses a newly opened tab to alter the original tab."
+  },
+  {
+    "id": "m09-q18",
+    "module": "M09",
+    "stem": "A user signs in normally, clicks Grant Permissions for a rogue OAuth app, and the app reads mail without learning the password. What attack is this?",
+    "options": [{"key":"A","text":"Consent phishing"},{"key":"B","text":"Spear phishing"},{"key":"C","text":"Scareware"},{"key":"D","text":"SMiShing"}],
+    "answer": "A",
+    "explanation": "Consent phishing abuses OAuth permissions instead of stealing a password."
+  },
+  {
+    "id": "m09-q19",
+    "module": "M09",
+    "stem": "Bots flood an instant-messaging service with malicious links. Which term names this activity?",
+    "options": [{"key":"A","text":"Spimming"},{"key":"B","text":"Vishing"},{"key":"C","text":"Dumpster diving"},{"key":"D","text":"Whaling"}],
+    "answer": "A",
+    "explanation": "Spimming, or SPIM, is automated spam sent through instant messaging."
+  },
+  {
+    "id": "m09-q20",
+    "module": "M09",
+    "stem": "A browser pop-up falsely says the computer has severe infections and pressures the user to buy a security product. What is it?",
+    "options": [{"key":"A","text":"Scareware"},{"key":"B","text":"Hoax letter"},{"key":"C","text":"Baiting"},{"key":"D","text":"Search engine phishing"}],
+    "answer": "A",
+    "explanation": "Scareware uses false infection warnings to push rogue tools or purchases."
+  },
+  {
+    "id": "m09-q21",
+    "module": "M09",
+    "stem": "A red-team operator needs a Python-based social-engineering framework with site cloning, credential harvesting, infectious-media generation, and QR-code attack vectors. Which tool matches?",
+    "options": [{"key":"A","text":"SET"},{"key":"B","text":"PhishTank"},{"key":"C","text":"Netcraft Toolbar"},{"key":"D","text":"OhPhish"}],
+    "answer": "A",
+    "explanation": "The Social-Engineer Toolkit (SET) is the Python-based framework described with those attack vectors."
+  },
+  {
+    "id": "m09-q22",
+    "module": "M09",
+    "stem": "An attacker collects a manager's webinar audio, trains models on speech patterns, then generates an urgent transfer request in that manager's voice. Which models does the note identify for voice cloning?",
+    "options": [{"key":"A","text":"CNNs and RNNs"},{"key":"B","text":"DNS and DHCP"},{"key":"C","text":"TLS and SSH"},{"key":"D","text":"SQL and NoSQL"}],
+    "answer": "A",
+    "explanation": "The note names convolutional neural networks and recurrent neural networks for learning vocal details."
+  },
+  {
+    "id": "m09-q23",
+    "module": "M09",
+    "stem": "A fake support account watches for public complaints on a social platform, replies first, and sends a credential-stealing help link. What attack is this?",
+    "options": [{"key":"A","text":"Angler phishing"},{"key":"B","text":"Catfishing"},{"key":"C","text":"Whaling"},{"key":"D","text":"Pharming"}],
+    "answer": "A",
+    "explanation": "Angler phishing impersonates social-media customer support after a public complaint."
+  },
+  {
+    "id": "m09-q24",
+    "module": "M09",
+    "stem": "A fraudster steals photos to build a false online persona, avoids video chats, and eventually requests money and company information. What is this?",
+    "options": [{"key":"A","text":"Catfishing"},{"key":"B","text":"Honey trap"},{"key":"C","text":"Elicitation"},{"key":"D","text":"Diversion theft"}],
+    "answer": "A",
+    "explanation": "Catfishing creates a convincing fake identity to manipulate an online relationship."
+  },
+  {
+    "id": "m09-q25",
+    "module": "M09",
+    "stem": "A text saying 'Your account is suspended—verify now' links to a fraudulent login page. What mobile attack is this?",
+    "options": [{"key":"A","text":"SMiShing"},{"key":"B","text":"Spimming"},{"key":"C","text":"Vishing"},{"key":"D","text":"QRLJacking"}],
+    "answer": "A",
+    "explanation": "SMiShing is phishing delivered through deceptive SMS text messages."
+  },
+  {
+    "id": "m09-q26",
+    "module": "M09",
+    "stem": "An attacker takes a popular genuine mobile game, injects a trojan, recompiles it, and distributes it from an unofficial store. Which attack occurred?",
+    "options": [{"key":"A","text":"Repackaging legitimate apps"},{"key":"B","text":"Publishing malicious apps"},{"key":"C","text":"Fake security applications"},{"key":"D","text":"Consent phishing"}],
+    "answer": "A",
+    "explanation": "Repackaging modifies an existing legitimate app with malware and distributes it through third-party stores."
+  },
+  {
+    "id": "m09-q27",
+    "module": "M09",
+    "stem": "A victim scans a QR code on a phishing page using an already authenticated phone app, thereby authorizing the attacker's browser session. What attack is this?",
+    "options": [{"key":"A","text":"QRLJacking"},{"key":"B","text":"QR code generator attack vector"},{"key":"C","text":"Tabnabbing"},{"key":"D","text":"E-wallet phishing"}],
+    "answer": "A",
+    "explanation": "QRLJacking clones a dynamic QR login code so the victim's scan authenticates the attacker session."
+  },
+  {
+    "id": "m09-q28",
+    "module": "M09",
+    "stem": "A thief uses another person's health information to obtain treatment, leaving incorrect diagnoses and allergies in that person's records. Which identity theft type is this?",
+    "options": [{"key":"A","text":"Medical identity theft"},{"key":"B","text":"Synthetic identity theft"},{"key":"C","text":"Tax identity theft"},{"key":"D","text":"Driver's license identity theft"}],
+    "answer": "A",
+    "explanation": "Medical identity theft is the most dangerous because false records can cause life-threatening care errors."
+  },
+  {
+    "id": "m09-q29",
+    "module": "M09",
+    "stem": "A criminal combines a real SSN with an invented name, date of birth, and address to create a fictional borrower. What is this?",
+    "options": [{"key":"A","text":"Synthetic identity theft"},{"key":"B","text":"Identity cloning and concealment"},{"key":"C","text":"Child identity theft"},{"key":"D","text":"Financial identity theft"}],
+    "answer": "A",
+    "explanation": "Synthetic identity theft combines real and fake data to form a new fictional identity."
+  },
+  {
+    "id": "m09-q30",
+    "module": "M09",
+    "stem": "After simulated phishing tests reveal weak teams, a company compares results with security standards before creating role-based training. What formal defense step is this?",
+    "options": [{"key":"A","text":"Gap analysis"},{"key":"B","text":"Social engineering campaign"},{"key":"C","text":"Remediation strategies"},{"key":"D","text":"Least privilege access"}],
+    "answer": "A",
+    "explanation": "Gap analysis compares test results with security standards to identify human and system weaknesses."
+  }
+]

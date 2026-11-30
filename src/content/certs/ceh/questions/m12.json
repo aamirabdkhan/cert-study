@@ -1,0 +1,242 @@
+[
+  {
+    "id": "m12-q1",
+    "module": "M12",
+    "stem": "A sensor is connected to a mirrored switch port, observes packets, and emails analysts when it finds suspicious traffic. It cannot stop packets. What is it?",
+    "options": [{"key":"A","text":"IPS"},{"key":"B","text":"IDS"},{"key":"C","text":"Application proxy"},{"key":"D","text":"Circuit-level gateway"}],
+    "answer": "B",
+    "explanation": "An IDS passively detects, logs, and alerts; it is not inline to block traffic."
+  },
+  {
+    "id": "m12-q2",
+    "module": "M12",
+    "stem": "A real exploit succeeds against a server, but the monitoring system generates no alert. Which result occurred?",
+    "options": [{"key":"A","text":"True positive"},{"key":"B","text":"False positive"},{"key":"C","text":"False negative"},{"key":"D","text":"True negative"}],
+    "answer": "C",
+    "explanation": "A false negative means an attack happened without an alert and is the most dangerous IDS failure."
+  },
+  {
+    "id": "m12-q3",
+    "module": "M12",
+    "stem": "Which IDS approach builds a normal-behavior baseline and can identify zero-days, but may alarm on ordinary variation?",
+    "options": [{"key":"A","text":"Signature recognition"},{"key":"B","text":"Anomaly detection"},{"key":"C","text":"Packet filtering"},{"key":"D","text":"Banner grabbing"}],
+    "answer": "B",
+    "explanation": "Anomaly detection compares activity against a normal baseline, which can catch unknown attacks but create false alarms."
+  },
+  {
+    "id": "m12-q4",
+    "module": "M12",
+    "stem": "Which system is installed on a database server to audit local logs, user actions, and file changes?",
+    "options": [{"key":"A","text":"NIDS"},{"key":"B","text":"HIDS"},{"key":"C","text":"Honeynet"},{"key":"D","text":"NGFW"}],
+    "answer": "B",
+    "explanation": "A host-based IDS runs on an endpoint and monitors its operating-system events, logs, actions, and files."
+  },
+  {
+    "id": "m12-q5",
+    "module": "M12",
+    "stem": "A firewall checks source and destination addresses, ports, and TCP flags but keeps no session table and does not inspect payloads. Which type is it?",
+    "options": [{"key":"A","text":"Packet-filtering firewall"},{"key":"B","text":"Circuit-level gateway"},{"key":"C","text":"Application-level firewall"},{"key":"D","text":"Stateful multilayer firewall"}],
+    "answer": "A",
+    "explanation": "Packet filtering is stateless Layer 3/4 filtering based on packet-header fields."
+  },
+  {
+    "id": "m12-q6",
+    "module": "M12",
+    "stem": "A security gateway validates the TCP three-way handshake at OSI Layer 5, then passes traffic without reading its contents. What is it?",
+    "options": [{"key":"A","text":"NGFW"},{"key":"B","text":"Packet filter"},{"key":"C","text":"Circuit-level gateway"},{"key":"D","text":"Layer 7 proxy"}],
+    "answer": "C",
+    "explanation": "A circuit-level gateway validates sessions at the Session layer but does not inspect payloads."
+  },
+  {
+    "id": "m12-q7",
+    "module": "M12",
+    "stem": "Where should an organization place its public web and mail servers while keeping internal databases separate?",
+    "options": [{"key":"A","text":"Internal intranet only"},{"key":"B","text":"Screened subnet (DMZ)"},{"key":"C","text":"Inside a HIDS"},{"key":"D","text":"Behind a tar pit"}],
+    "answer": "B",
+    "explanation": "A DMZ hosts public-facing services; sensitive internal database servers must remain on the internal network."
+  },
+  {
+    "id": "m12-q8",
+    "module": "M12",
+    "stem": "In a Snort rule, which direction operator means traffic can match in either direction?",
+    "options": [{"key":"A","text":"<-"},{"key":"B","text":"=>"},{"key":"C","text":"<>"},{"key":"D","text":"!!"}],
+    "answer": "C",
+    "explanation": "Snort uses <> for bidirectional traffic; its directional operator is -> and it does not support <-."
+  },
+  {
+    "id": "m12-q9",
+    "module": "M12",
+    "stem": "Which YARA section contains Boolean logic that decides whether a scanned file matches?",
+    "options": [{"key":"A","text":"meta"},{"key":"B","text":"strings"},{"key":"C","text":"condition"},{"key":"D","text":"content"}],
+    "answer": "C",
+    "explanation": "The YARA condition section uses Boolean logic to decide if the rule evaluates true."
+  },
+  {
+    "id": "m12-q10",
+    "module": "M12",
+    "stem": "A tester first counts hops to a firewall, then sends probes with TTL one hop beyond it to learn which ports pass the ACL. What technique is this?",
+    "options": [{"key":"A","text":"Firewalking"},{"key":"B","text":"Double tagging"},{"key":"C","text":"Ghostwriting"},{"key":"D","text":"Dechaining"}],
+    "answer": "A",
+    "explanation": "Firewalking uses TTL behavior to test gateway ACL filtering and discover hosts or permitted ports behind a firewall."
+  },
+  {
+    "id": "m12-q11",
+    "module": "M12",
+    "stem": "During a successful firewalking probe, what response from the router behind the firewall shows that the tested packet was forwarded?",
+    "options": [{"key":"A","text":"ICMP Echo Reply"},{"key":"B","text":"ICMP TTL exceeded in transit"},{"key":"C","text":"TCP SYN/ACK"},{"key":"D","text":"DNS NXDOMAIN"}],
+    "answer": "B",
+    "explanation": "A forwarded probe expires at the next router, which returns ICMP Type 11 TTL exceeded in transit."
+  },
+  {
+    "id": "m12-q12",
+    "module": "M12",
+    "stem": "An attacker splits a TCP header so the first fragment lacks the flags and ports that a simple filter needs. Which evasion method is this?",
+    "options": [{"key":"A","text":"Tiny fragments"},{"key":"B","text":"Loose source routing"},{"key":"C","text":"ACK tunneling"},{"key":"D","text":"SYN proxy detection"}],
+    "answer": "A",
+    "explanation": "Tiny fragments split the TCP header across fragments so a filtering firewall may miss key fields in the first fragment."
+  },
+  {
+    "id": "m12-q13",
+    "module": "M12",
+    "stem": "A crafted stream includes invalid packets that the IDS accepts but the endpoint discards. The IDS reconstructs a harmless message while the endpoint sees the attack. What is this?",
+    "options": [{"key":"A","text":"Evasion attack"},{"key":"B","text":"Insertion attack"},{"key":"C","text":"Protocol anomaly detection"},{"key":"D","text":"Traffic normalization"}],
+    "answer": "B",
+    "explanation": "In insertion, the IDS accepts more packets than the target, allowing attacker-inserted noise to confuse inspection."
+  },
+  {
+    "id": "m12-q14",
+    "module": "M12",
+    "stem": "Which covert channel hides command data within ICMP Echo packet payloads, commonly using ICMPTX?",
+    "options": [{"key":"A","text":"DNS tunneling"},{"key":"B","text":"SSH tunneling"},{"key":"C","text":"ICMP tunneling"},{"key":"D","text":"HTTP tunneling"}],
+    "answer": "C",
+    "explanation": "ICMP tunneling places commands or data in ICMP Echo payloads; ICMPTX is the noted tool."
+  },
+  {
+    "id": "m12-q15",
+    "module": "M12",
+    "stem": "Why can forged ACK packets sometimes pass a stateless filtering firewall?",
+    "options": [{"key":"A","text":"ACK always encrypts its payload"},{"key":"B","text":"The firewall may assume ACK belongs to an established session"},{"key":"C","text":"ACK uses UDP port 53"},{"key":"D","text":"ACK disables fragmentation"}],
+    "answer": "B",
+    "explanation": "Stateless filters often scrutinize SYN packets but may allow ACK-marked packets they assume are part of an existing connection."
+  },
+  {
+    "id": "m12-q16",
+    "module": "M12",
+    "stem": "A user needs an encrypted channel that turns one SSH connection into an internal SOCKS proxy. Which SSH forwarding mode is required?",
+    "options": [{"key":"A","text":"Local port forwarding"},{"key":"B","text":"Remote port forwarding"},{"key":"C","text":"Dynamic port forwarding"},{"key":"D","text":"Double-tag forwarding"}],
+    "answer": "C",
+    "explanation": "Dynamic SSH port forwarding turns the SSH session into an internal SOCKS proxy."
+  },
+  {
+    "id": "m12-q17",
+    "module": "M12",
+    "stem": "Which statement about DNS tunneling is correct?",
+    "options": [{"key":"A","text":"It sends data in DNS queries and replies over UDP 53"},{"key":"B","text":"DNSSEC always blocks it"},{"key":"C","text":"It requires TCP port 22"},{"key":"D","text":"It works only with ICMP Echo"}],
+    "answer": "A",
+    "explanation": "DNS tunneling hides data in DNS queries and replies over UDP port 53; DNSSEC does not stop this covert use."
+  },
+  {
+    "id": "m12-q18",
+    "module": "M12",
+    "stem": "A rogue laptop pretends to be a switch by negotiating dynamic desirable mode, causing the real switch port to become a trunk. What attack is this?",
+    "options": [{"key":"A","text":"Double tagging"},{"key":"B","text":"DTP spoofing"},{"key":"C","text":"MAC OUI analysis"},{"key":"D","text":"ARP tar pit"}],
+    "answer": "B",
+    "explanation": "DTP spoofing tricks a switch into creating an active trunk port."
+  },
+  {
+    "id": "m12-q19",
+    "module": "M12",
+    "stem": "Which API sequence correctly performs classic process injection into a trusted process?",
+    "options": [{"key":"A","text":"WriteProcessMemory, VirtualAllocEx, CreateRemoteThread"},{"key":"B","text":"VirtualAllocEx, CreateRemoteThread, WriteProcessMemory"},{"key":"C","text":"VirtualAllocEx, WriteProcessMemory, CreateRemoteThread"},{"key":"D","text":"CreateRemoteThread, VirtualAllocEx, WriteProcessMemory"}],
+    "answer": "C",
+    "explanation": "Classic process injection allocates remote memory, writes shellcode into it, then starts it with a remote thread."
+  },
+  {
+    "id": "m12-q20",
+    "module": "M12",
+    "stem": "A malware author adds harmless NOPs and filler assembly instructions, recompiles the program, and changes its signature without changing behavior. What technique is this?",
+    "options": [{"key":"A","text":"Ghostwriting"},{"key":"B","text":"Traffic normalization"},{"key":"C","text":"Firewalking"},{"key":"D","text":"Honeyd fingerprinting"}],
+    "answer": "A",
+    "explanation": "Ghostwriting alters a binary's assembly appearance with harmless junk instructions while retaining its behavior."
+  },
+  {
+    "id": "m12-q21",
+    "module": "M12",
+    "stem": "Which signed Windows binary from the note can register and execute a malicious DLL to bypass application whitelisting?",
+    "options": [{"key":"A","text":"regsvr32.exe"},{"key":"B","text":"traceroute.exe"},{"key":"C","text":"yarGen.exe"},{"key":"D","text":"LaBrea.exe"}],
+    "answer": "A",
+    "explanation": "regsvr32.exe can be abused as a signed proxy tool to register and execute malicious DLLs."
+  },
+  {
+    "id": "m12-q22",
+    "module": "M12",
+    "stem": "Why does running powershell -version 2 bypass AMSI inspection according to the note?",
+    "options": [{"key":"A","text":"Version 2 encrypts every script"},{"key":"B","text":"Version 2 removes Windows Defender"},{"key":"C","text":"The legacy engine predates and lacks AMSI code"},{"key":"D","text":"Version 2 sends scripts to DNS"}],
+    "answer": "C",
+    "explanation": "PowerShell 2.0 predates AMSI, so its legacy runtime has no AMSI scanning hooks."
+  },
+  {
+    "id": "m12-q23",
+    "module": "M12",
+    "stem": "An AMSI bypass hooks AmsiScanBuffer in memory so every scanned script gets AMSI_RESULT_CLEAN. Which bypass category is this?",
+    "options": [{"key":"A","text":"PowerShell downgrade"},{"key":"B","text":"Memory hijacking"},{"key":"C","text":"String concatenation"},{"key":"D","text":"DTP spoofing"}],
+    "answer": "B",
+    "explanation": "Memory hijacking changes AmsiScanBuffer behavior so it always reports a clean result."
+  },
+  {
+    "id": "m12-q24",
+    "module": "M12",
+    "stem": "A decoy exposes only basic service banners and rejects unexpected commands, so an intruder cannot fully compromise it. What interaction level is it?",
+    "options": [{"key":"A","text":"Low-interaction"},{"key":"B","text":"Medium-interaction"},{"key":"C","text":"High-interaction"},{"key":"D","text":"Pure honeynet"}],
+    "answer": "A",
+    "explanation": "Low-interaction honeypots emulate limited services and cannot be fully rooted."
+  },
+  {
+    "id": "m12-q25",
+    "module": "M12",
+    "stem": "What component monitors a high-interaction honeynet and filters outbound traffic so a compromised decoy cannot harm external systems?",
+    "options": [{"key":"A","text":"Honeywall gateway"},{"key":"B","text":"Bastion host"},{"key":"C","text":"SOCKS proxy"},{"key":"D","text":"NAC switch"}],
+    "answer": "A",
+    "explanation": "A honeywall gateway monitors a honeynet and filters outbound traffic to contain attackers."
+  },
+  {
+    "id": "m12-q26",
+    "module": "M12",
+    "stem": "On a local subnet, which clue most directly suggests that a target is a VMware-hosted honeypot?",
+    "options": [{"key":"A","text":"Its DNS name contains test"},{"key":"B","text":"Its MAC address has a virtualization-vendor OUI prefix"},{"key":"C","text":"It answers ICMP Echo"},{"key":"D","text":"It uses TCP port 80"}],
+    "answer": "B",
+    "explanation": "Virtualized honeypots can be identified locally by examining their MAC address OUI prefixes."
+  },
+  {
+    "id": "m12-q27",
+    "module": "M12",
+    "stem": "A defensive device answers ARP requests with MAC address 0:0:f:ff:ff:ff to trap local scanning. At which layer does this tar pit operate?",
+    "options": [{"key":"A","text":"Layer 2"},{"key":"B","text":"Layer 4"},{"key":"C","text":"Layer 5"},{"key":"D","text":"Layer 7"}],
+    "answer": "A",
+    "explanation": "A Layer 2 tar pit responds to ARP using the stated black-hole MAC address."
+  },
+  {
+    "id": "m12-q28",
+    "module": "M12",
+    "stem": "A scanner completes a TCP handshake, then stalls because the defender advertises Window: 0. Which named Layer 4 tar pit demonstrates this?",
+    "options": [{"key":"A","text":"Cowrie"},{"key":"B","text":"Honeytrap"},{"key":"C","text":"LaBrea"},{"key":"D","text":"AmsiTrigger"}],
+    "answer": "C",
+    "explanation": "LaBrea is a Layer 4 tar pit that sends a zero TCP window to hold connections open."
+  },
+  {
+    "id": "m12-q29",
+    "module": "M12",
+    "stem": "Which perimeter control removes packet ambiguity by ordering out-of-sequence packets, handling overlaps, and discarding malformed headers before IDS inspection?",
+    "options": [{"key":"A","text":"Traffic normalization"},{"key":"B","text":"Banner grabbing"},{"key":"C","text":"Source routing"},{"key":"D","text":"CPL side-loading"}],
+    "answer": "A",
+    "explanation": "Traffic normalization ensures the IDS and target see the same cleaned, unambiguous packet stream."
+  },
+  {
+    "id": "m12-q30",
+    "module": "M12",
+    "stem": "A responder injects forged TCP packets to immediately tear down a malicious session. Which packet types can perform this session termination?",
+    "options": [{"key":"A","text":"ARP or DHCP"},{"key":"B","text":"SYN or ACK"},{"key":"C","text":"RST or FIN"},{"key":"D","text":"ICMP Type 11 or DNS"}],
+    "answer": "C",
+    "explanation": "Session termination injects forged TCP RST or FIN packets to end a malicious TCP connection."
+  }
+]

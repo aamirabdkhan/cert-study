@@ -1,0 +1,392 @@
+[
+  {
+    "id": "m08-q1",
+    "module": "M08",
+    "stem": "An analyst configures a NIC to accept every frame that reaches its port, including frames addressed to other hosts. Which NIC mode is enabled?",
+    "options": [
+      {"key": "A", "text": "Monitor mode"},
+      {"key": "B", "text": "Promiscuous mode"},
+      {"key": "C", "text": "Trunk mode"},
+      {"key": "D", "text": "Fail-open mode"}
+    ],
+    "answer": "B",
+    "explanation": "Promiscuous mode lets NIC capture every frame reaching it."
+  },
+  {
+    "id": "m08-q2",
+    "module": "M08",
+    "stem": "At which OSI layer does network sniffing occur?",
+    "options": [
+      {"key": "A", "text": "Physical layer"},
+      {"key": "B", "text": "Data Link layer"},
+      {"key": "C", "text": "Network layer"},
+      {"key": "D", "text": "Application layer"}
+    ],
+    "answer": "B",
+    "explanation": "Sniffing occurs at OSI Layer 2, Data Link."
+  },
+  {
+    "id": "m08-q3",
+    "module": "M08",
+    "stem": "A tester silently captures all traffic on an old hub without sending any packets. What type of sniffing is this?",
+    "options": [
+      {"key": "A", "text": "Passive sniffing"},
+      {"key": "B", "text": "Active sniffing"},
+      {"key": "C", "text": "IRDP spoofing"},
+      {"key": "D", "text": "Port stealing"}
+    ],
+    "answer": "A",
+    "explanation": "Hub broadcasts traffic to all ports, so silent capture is passive sniffing."
+  },
+  {
+    "id": "m08-q4",
+    "module": "M08",
+    "stem": "Why does promiscuous mode alone fail to reveal another pair of hosts' unicast session on a switch?",
+    "options": [
+      {"key": "A", "text": "Switch encrypts all unicast frames"},
+      {"key": "B", "text": "Switch sends unicast using its CAM table only to destination port"},
+      {"key": "C", "text": "NIC cannot capture Ethernet frames"},
+      {"key": "D", "text": "ARP blocks promiscuous mode"}
+    ],
+    "answer": "B",
+    "explanation": "Switch CAM table maps MAC addresses to ports and isolates unicast traffic."
+  },
+  {
+    "id": "m08-q5",
+    "module": "M08",
+    "stem": "A Cisco admin must copy traffic from selected server VLANs to an IDS sensor without interrupting production links. What should be configured?",
+    "options": [
+      {"key": "A", "text": "BPDU Guard"},
+      {"key": "B", "text": "SPAN port mirroring"},
+      {"key": "C", "text": "DHCP starvation"},
+      {"key": "D", "text": "Root Guard"}
+    ],
+    "answer": "B",
+    "explanation": "SPAN mirrors selected ports or VLANs to analysis destination port."
+  },
+  {
+    "id": "m08-q6",
+    "module": "M08",
+    "stem": "A packet capture exposes usernames and commands over TCP port 23. Which replacement best protects this service?",
+    "options": [
+      {"key": "A", "text": "FTP"},
+      {"key": "B", "text": "SSH"},
+      {"key": "C", "text": "SNMPv2"},
+      {"key": "D", "text": "HTTP"}
+    ],
+    "answer": "B",
+    "explanation": "Port 23 is Telnet; SSH encrypts remote terminal sessions."
+  },
+  {
+    "id": "m08-q7",
+    "module": "M08",
+    "stem": "An attacker overloads switch memory with thousands of invented MAC addresses. What occurs when CAM table fills?",
+    "options": [
+      {"key": "A", "text": "Switch enters fail-open and broadcasts traffic"},
+      {"key": "B", "text": "Switch enables DNSSEC"},
+      {"key": "C", "text": "Hosts clear ARP caches"},
+      {"key": "D", "text": "Switch becomes Root Bridge"}
+    ],
+    "answer": "A",
+    "explanation": "CAM flooding forces fail-open behavior, making switch act like hub."
+  },
+  {
+    "id": "m08-q8",
+    "module": "M08",
+    "stem": "Which dsniff-suite tool can send up to 131,000 fake MAC/IP pairs per minute for CAM flooding?",
+    "options": [
+      {"key": "A", "text": "arpspoof"},
+      {"key": "B", "text": "macof"},
+      {"key": "C", "text": "Xplico"},
+      {"key": "D", "text": "PolarDNS"}
+    ],
+    "answer": "B",
+    "explanation": "macof generates fake MAC and IP pairs to flood CAM table."
+  },
+  {
+    "id": "m08-q9",
+    "module": "M08",
+    "stem": "During DHCP starvation, which inner DHCP field must attacker randomize so server sees each request as a new client?",
+    "options": [
+      {"key": "A", "text": "Bridge ID"},
+      {"key": "B", "text": "CHADDR"},
+      {"key": "C", "text": "DNS transaction ID"},
+      {"key": "D", "text": "TCP sequence number"}
+    ],
+    "answer": "B",
+    "explanation": "CHADDR is client hardware address in DHCP payload."
+  },
+  {
+    "id": "m08-q10",
+    "module": "M08",
+    "stem": "Which DHCP DORA message confirms client lease after its DHCPREQUEST?",
+    "options": [
+      {"key": "A", "text": "DHCPDISCOVER"},
+      {"key": "B", "text": "DHCPOFFER"},
+      {"key": "C", "text": "DHCPACK"},
+      {"key": "D", "text": "DHCPNAK"}
+    ],
+    "answer": "C",
+    "explanation": "DHCPACK acknowledges and confirms lease."
+  },
+  {
+    "id": "m08-q11",
+    "module": "M08",
+    "stem": "After exhausting legitimate DHCP pool, attacker assigns clients attacker-controlled gateway and DNS. What attack is now active?",
+    "options": [
+      {"key": "A", "text": "Rogue DHCP server"},
+      {"key": "B", "text": "Double tagging"},
+      {"key": "C", "text": "Passive wiretapping"},
+      {"key": "D", "text": "MAC filtering"}
+    ],
+    "answer": "A",
+    "explanation": "Rogue DHCP server supplies malicious network settings for MITM."
+  },
+  {
+    "id": "m08-q12",
+    "module": "M08",
+    "stem": "Why can unsolicited forged ARP replies poison host caches?",
+    "options": [
+      {"key": "A", "text": "ARP encrypts replies"},
+      {"key": "B", "text": "ARP is stateless and accepts unrequested replies"},
+      {"key": "C", "text": "ARP runs only over TCP"},
+      {"key": "D", "text": "ARP uses DNS cookies"}
+    ],
+    "answer": "B",
+    "explanation": "ARP devices update cache without verifying reply source."
+  },
+  {
+    "id": "m08-q13",
+    "module": "M08",
+    "stem": "Which control blocks DHCPOFFER messages sent from ordinary user-facing switch ports?",
+    "options": [
+      {"key": "A", "text": "DHCP snooping"},
+      {"key": "B", "text": "BPDU Guard"},
+      {"key": "C", "text": "SPAN"},
+      {"key": "D", "text": "DNSSEC"}
+    ],
+    "answer": "A",
+    "explanation": "DHCP snooping permits server replies only on trusted ports."
+  },
+  {
+    "id": "m08-q14",
+    "module": "M08",
+    "stem": "DAI validates ARP traffic against which prerequisite data source?",
+    "options": [
+      {"key": "A", "text": "CAM flooding log"},
+      {"key": "B", "text": "DHCP snooping binding table"},
+      {"key": "C", "text": "STP root table"},
+      {"key": "D", "text": "DNS cache"}
+    ],
+    "answer": "B",
+    "explanation": "Dynamic ARP Inspection compares ARP against DHCP snooping bindings."
+  },
+  {
+    "id": "m08-q15",
+    "module": "M08",
+    "stem": "Which port-security command limits an access port to one learned MAC address?",
+    "options": [
+      {"key": "A", "text": "switchport port-security maximum 1"},
+      {"key": "B", "text": "switchport mode nonegotiate"},
+      {"key": "C", "text": "ip arp inspection vlan 10"},
+      {"key": "D", "text": "spanning-tree guard root"}
+    ],
+    "answer": "A",
+    "explanation": "This command caps permitted MAC addresses on port at one."
+  },
+  {
+    "id": "m08-q16",
+    "module": "M08",
+    "stem": "An intruder copies MAC address of approved workstation to bypass router MAC filtering. What technique is used?",
+    "options": [
+      {"key": "A", "text": "MAC spoofing"},
+      {"key": "B", "text": "DNS cache poisoning"},
+      {"key": "C", "text": "ARP detection"},
+      {"key": "D", "text": "VLAN pruning"}
+    ],
+    "answer": "A",
+    "explanation": "MAC spoofing duplicates authorized hardware address."
+  },
+  {
+    "id": "m08-q17",
+    "module": "M08",
+    "stem": "Fake router advertisements with high preference and long lifetime cause hosts to choose attacker as gateway. What protocol is abused?",
+    "options": [
+      {"key": "A", "text": "IRDP"},
+      {"key": "B", "text": "STP"},
+      {"key": "C", "text": "FTP"},
+      {"key": "D", "text": "SNMPv3"}
+    ],
+    "answer": "A",
+    "explanation": "IRDP spoofing sends fake ICMP Router Discovery advertisements."
+  },
+  {
+    "id": "m08-q18",
+    "module": "M08",
+    "stem": "A laptop impersonates a switch using DTP and successfully negotiates 802.1Q trunk. Which VLAN hopping method succeeded?",
+    "options": [
+      {"key": "A", "text": "Switch spoofing"},
+      {"key": "B", "text": "Double tagging"},
+      {"key": "C", "text": "Port stealing"},
+      {"key": "D", "text": "DHCP starvation"}
+    ],
+    "answer": "A",
+    "explanation": "Switch spoofing emulates switch and negotiates trunk via DTP."
+  },
+  {
+    "id": "m08-q19",
+    "module": "M08",
+    "stem": "Which configuration pair hardens a user access port against DTP-based switch spoofing?",
+    "options": [
+      {"key": "A", "text": "switchport mode access; switchport mode nonegotiate"},
+      {"key": "B", "text": "ip dhcp snooping; ip dhcp snooping trust"},
+      {"key": "C", "text": "spanning-tree guard root; BPDU priority 0"},
+      {"key": "D", "text": "vlan dot1q tag native; tcp.port == 23"}
+    ],
+    "answer": "A",
+    "explanation": "Access mode plus nonegotiate prevents automatic trunk negotiation."
+  },
+  {
+    "id": "m08-q20",
+    "module": "M08",
+    "stem": "Why is VLAN double tagging unable to support normal two-way conversation?",
+    "options": [
+      {"key": "A", "text": "It only creates unidirectional traffic; return packets cannot jump back"},
+      {"key": "B", "text": "It encrypts response frames"},
+      {"key": "C", "text": "It disables all trunk links"},
+      {"key": "D", "text": "It requires DHCPACK"}
+    ],
+    "answer": "A",
+    "explanation": "Double encapsulation sends one-way traffic into target VLAN."
+  },
+  {
+    "id": "m08-q21",
+    "module": "M08",
+    "stem": "A rogue switch advertises STP bridge priority 0. Which role is it trying to win?",
+    "options": [
+      {"key": "A", "text": "DHCP server"},
+      {"key": "B", "text": "Root Bridge"},
+      {"key": "C", "text": "DNS resolver"},
+      {"key": "D", "text": "SPAN destination"}
+    ],
+    "answer": "B",
+    "explanation": "Lowest Bridge ID wins STP Root Bridge election; priority 0 beats default 32769."
+  },
+  {
+    "id": "m08-q22",
+    "module": "M08",
+    "stem": "Which STP defense disables an edge port into errdisable when it receives a BPDU?",
+    "options": [
+      {"key": "A", "text": "Root Guard"},
+      {"key": "B", "text": "BPDU Guard"},
+      {"key": "C", "text": "DAI"},
+      {"key": "D", "text": "Port mirroring"}
+    ],
+    "answer": "B",
+    "explanation": "BPDU Guard shuts edge port into errdisable on received BPDU."
+  },
+  {
+    "id": "m08-q23",
+    "module": "M08",
+    "stem": "A Trojan changes victim primary DNS server to attacker external address. Which DNS attack is this?",
+    "options": [
+      {"key": "A", "text": "Intranet DNS spoofing"},
+      {"key": "B", "text": "Internet DNS spoofing"},
+      {"key": "C", "text": "DNSSEC validation"},
+      {"key": "D", "text": "DNS cookie attack"}
+    ],
+    "answer": "B",
+    "explanation": "Internet DNS spoofing uses Trojan to alter local DNS configuration."
+  },
+  {
+    "id": "m08-q24",
+    "module": "M08",
+    "stem": "Forged domain record inserted into recursive resolver memory affects later users querying same name. What attack occurred?",
+    "options": [
+      {"key": "A", "text": "DNS cache poisoning"},
+      {"key": "B", "text": "MAC flooding"},
+      {"key": "C", "text": "IRDP spoofing"},
+      {"key": "D", "text": "Passive wiretapping"}
+    ],
+    "answer": "A",
+    "explanation": "DNS cache poisoning inserts forged records into recursive server cache."
+  },
+  {
+    "id": "m08-q25",
+    "module": "M08",
+    "stem": "In Wireshark, which feature rebuilds segmented TCP packets into readable application conversation?",
+    "options": [
+      {"key": "A", "text": "Follow TCP Stream"},
+      {"key": "B", "text": "Promiscuous Scanner"},
+      {"key": "C", "text": "Root Guard"},
+      {"key": "D", "text": "MAC sticky"}
+    ],
+    "answer": "A",
+    "explanation": "Follow TCP Stream reassembles TCP session into application-layer conversation."
+  },
+  {
+    "id": "m08-q26",
+    "module": "M08",
+    "stem": "Which Wireshark display filter correctly shows Telnet traffic on port 23?",
+    "options": [
+      {"key": "A", "text": "tcp.port = 23"},
+      {"key": "B", "text": "tcp.port == 23"},
+      {"key": "C", "text": "tcp:23"},
+      {"key": "D", "text": "port tcp 23"}
+    ],
+    "answer": "B",
+    "explanation": "Wireshark display comparison needs double equals."
+  },
+  {
+    "id": "m08-q27",
+    "module": "M08",
+    "stem": "An examiner wants packets whose TCP reset flag is set. Which display filter works?",
+    "options": [
+      {"key": "A", "text": "tcp.flags.reset == 1"},
+      {"key": "B", "text": "tcp.reset = true"},
+      {"key": "C", "text": "ip.reset == 1"},
+      {"key": "D", "text": "tcp.analysis.retransmission"}
+    ],
+    "answer": "A",
+    "explanation": "tcp.flags.reset == 1 isolates TCP reset packets."
+  },
+  {
+    "id": "m08-q28",
+    "module": "M08",
+    "stem": "Which analyzer is known for Google Maps plug-in showing geographic locations of public IPs in capture?",
+    "options": [
+      {"key": "A", "text": "OmniPeek"},
+      {"key": "B", "text": "Wireshark"},
+      {"key": "C", "text": "Yersinia"},
+      {"key": "D", "text": "macof"}
+    ],
+    "answer": "A",
+    "explanation": "OmniPeek includes interactive Google Maps plug-in for public IP locations."
+  },
+  {
+    "id": "m08-q29",
+    "module": "M08",
+    "stem": "A defender sends ICMP Echo Request to target IP but uses wrong destination MAC. Reply arrives. What does this indicate?",
+    "options": [
+      {"key": "A", "text": "Target NIC is in promiscuous mode"},
+      {"key": "B", "text": "Target is a DHCP server"},
+      {"key": "C", "text": "Target is STP Root Bridge"},
+      {"key": "D", "text": "Target has DNSSEC enabled"}
+    ],
+    "answer": "A",
+    "explanation": "Ping Method exposes promiscuous NIC because it processes mismatched-MAC frame."
+  },
+  {
+    "id": "m08-q30",
+    "module": "M08",
+    "stem": "Which Nmap command invokes built-in script for promiscuous-mode sniffer detection?",
+    "options": [
+      {"key": "A", "text": "nmap --script=sniffer-detect [Target IP or Range]"},
+      {"key": "B", "text": "nmap -sS --arp-poison [Target IP or Range]"},
+      {"key": "C", "text": "nmap --macof [Target IP or Range]"},
+      {"key": "D", "text": "nmap --dhcp-starvation [Target IP or Range]"}
+    ],
+    "answer": "A",
+    "explanation": "NSE sniffer-detect script probes for promiscuous adapters."
+  }
+]
