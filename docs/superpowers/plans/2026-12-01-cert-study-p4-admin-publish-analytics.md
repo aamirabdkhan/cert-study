@@ -13,15 +13,15 @@ TDD: `isConfigured()` false when env unset; `getSupabase()` returns null then. R
 
 ### Task 2: Publish manifest + build-time filter
 Files: `src/lib/publish.ts`, test `src/test/publish.test.ts`.
-Produces: `publishedSlugs():Promise<Set<string>|null>` — reads a `published_content` table via Supabase if configured, else returns null (meaning "show all" in dev). `isPublished(slug, set):boolean` (null set → true). Apply in `getStaticPaths` of note/cert routes so unpublished slugs are excluded when a manifest exists. **Safety: default-deny only when a manifest is present; dev with no Supabase shows all local seed content.**
+Produces: `publishedSlugs():Promise<Set<string>|null>` — reads the `cert_study_published` table (namespaced; the app shares a Supabase project with other apps) via Supabase if configured, else returns null (meaning "show all" in dev). `isPublished(slug, set):boolean` (null set → true). Apply in `getStaticPaths` of note/cert routes so unpublished slugs are excluded when a manifest exists. **Safety: default-deny only when a manifest is present; dev with no Supabase shows all local seed content.**
 TDD: `isPublished('x', new Set(['x']))` true; `isPublished('y', new Set(['x']))` false; `isPublished('y', null)` true. RED→GREEN.
 
 ### Task 3: Admin page (Aamir-only, phone-friendly)
 Files: `src/pages/admin/index.astro` + client script; `src/lib/admin.ts`.
-Behavior: Supabase magic-link sign-in; after auth, if email ∈ allow-list (env `ADMIN_EMAIL`), show a mobile-friendly list of all content slugs with publish/unpublish toggles writing to `published_content`; a "Rebuild" button hitting the Vercel deploy hook (`DEPLOY_HOOK_URL` env). If Supabase unconfigured, show a clear "admin not configured — see docs/P4-SETUP.md" message. No secrets in client bundle beyond the public anon key.
+Behavior: Supabase magic-link sign-in; after auth, if email ∈ allow-list (env `ADMIN_EMAIL`), show a mobile-friendly list of all content slugs with publish/unpublish toggles writing to `cert_study_published`; a "Rebuild" button hitting the Vercel deploy hook (`DEPLOY_HOOK_URL` env). If Supabase unconfigured, show a clear "admin not configured — see docs/P4-SETUP.md" message. No secrets in client bundle beyond the public anon key.
 Verify: build succeeds with env unset (shows the not-configured state). Commit.
 
 ### Task 4: Analytics + setup docs
 - Confirm Vercel Web Analytics enabled in `astro.config.mjs` adapter (`webAnalytics:{enabled:true}` — already set in P1); add the `@vercel/analytics` note if needed.
-- Write `docs/P4-SETUP.md`: exact steps for Aamir — create Supabase project, run the `published_content` table DDL (include the SQL), set env vars in Vercel (`SUPABASE_URL`, `SUPABASE_ANON_KEY`, `ADMIN_EMAIL`, `DEPLOY_HOOK_URL`), create the Vercel deploy hook, run `npm install` (for `@supabase/supabase-js`). 
+- `docs/P4-SETUP.md` ALREADY EXISTS and is correct (reuse an existing Supabase project — Aamir is at the 2-project limit; table is the namespaced `cert_study_published`). Do NOT overwrite it; only append if a step is genuinely missing.
 Commit.
