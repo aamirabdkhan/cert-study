@@ -73,3 +73,9 @@ no cookies, no per-user tracking.
 With no Supabase env set, the publish filter returns "show all" so local dev isn't blocked. The
 default-deny (only published slugs ship) applies **only when the Supabase manifest exists** — i.e. in
 production once the env vars above are set.
+
+
+## Additional Notes
+- **No `@vercel/analytics` package needed:** `@astrojs/vercel` with `webAnalytics: { enabled: true }` in `astro.config.mjs` automatically injects `/_vercel/insights/script.js` into every page at build time. Only install `@vercel/analytics` if you later add custom client-side `track()` events.
+- **Magic-link redirect URL:** In step 4, include `https://<your-vercel-domain>/admin` (or `https://<your-vercel-domain>/**`) in Supabase Redirect URLs, since `/admin` sets `emailRedirectTo` to `<origin>/admin`.
+- **First production deploy:** When `cert_study_published` exists with zero published rows, all `/certs/*` routes are excluded by default-deny until you sign in at `/admin`, publish the desired slugs, and click **Rebuild**.
