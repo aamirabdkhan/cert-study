@@ -6,10 +6,12 @@ const EMOJI_CLUSTER =
   /\s*(?:[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}]️?‍?)+\s*/gu;
 
 export function stripEmoji(s: string): string {
-  return s.replace(EMOJI_CLUSTER, (m) => {
-    const lead = /^\s/.test(m);
-    const trail = /\s$/.test(m);
-    return lead && trail ? ' ' : '';
+  return s.replace(EMOJI_CLUSTER, (m: string, offset: number, full: string) => {
+    // At the string ends: drop the cluster and its space cleanly.
+    if (offset === 0 || offset + m.length === full.length) return '';
+    // Mid-text: if the cluster touched a space on either side, leave one space
+    // so neighbouring words don't glue together ("doors🎯 fast" -> "doors fast").
+    return /^\s/.test(m) || /\s$/.test(m) ? ' ' : '';
   });
 }
 
