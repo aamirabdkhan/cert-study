@@ -5,11 +5,13 @@ export interface Card {
   back: string;
 }
 
-const deckFiles = import.meta.glob?.<string>('../content/certs/*/decks/*.tsv', {
-  eager: true,
-  query: '?raw',
-  import: 'default',
-}) ?? {};
+const deckFiles = import.meta.env
+  ? import.meta.glob<string>('../content/certs/*/decks/*.tsv', {
+      eager: true,
+      query: '?raw',
+      import: 'default',
+    })
+  : {};
 
 export function parseTsvDeck(tsv: string): Card[] {
   return tsv.split(/\r?\n/).flatMap((line) => {

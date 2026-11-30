@@ -4,7 +4,9 @@ import Base from '../../../layouts/Base.astro';
 import Nav from '../../../components/Nav.astro';
 import CertHub from '../../../components/CertHub.astro';
 import { loadCert } from '../../../lib/certs.ts';
+import { loadDecks } from '../../../lib/flashcards.ts';
 import { buildHubData } from '../../../lib/hub.ts';
+import { loadQuizzes } from '../../../lib/quizzes.ts';
 
 export async function getStaticPaths() {
   const all = await getCollection('certs');
@@ -18,8 +20,11 @@ const notes = all
   .filter((e) => e.id.split('/')[0] === cert)
   .map((e) => ({ slug: e.id.split('/').pop()! }));
 const manifest = loadCert(cert!);
-const quizzes = notes.filter((n) => n.slug.includes('quiz')).length;
-const hub = buildHubData(manifest, notes, { flashcards: 0, quizzes, exams: 0 });
+const hub = buildHubData(manifest, notes, {
+  flashcards: loadDecks(cert!),
+  quizzes: loadQuizzes(cert!),
+  exams: 0,
+});
 ---
 <Base title={`${manifest.title} — study`} description={manifest.subtitle}>
   <Nav slot="nav" />

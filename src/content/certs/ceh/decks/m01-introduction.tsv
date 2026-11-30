@@ -1,0 +1,15 @@
+MAC address spoofing — attack category?	Authentication attack (not a confidentiality attack).
+Bit-flipping — CIA property attacked?	Integrity: flip ciphertext bits for a predictable plaintext change without decrypting.
+Smurf attack vs. Fraggle attack	Smurf uses ICMP echo to a broadcast address with a spoofed victim source; Fraggle uses UDP echo (port 7) to broadcast.
+SYN flood mechanism	Send many TCP SYN packets without completing the handshake to exhaust the target's connection table.
+Teardrop attack	Overlapping or malformed IP fragments that crash packet reassembly.
+Session splicing (IDS evasion)	Splitting a payload across many tiny packets so IDS signatures fail to match.
+Alternate Data Streams (ADS)	NTFS feature used to hide data or malware behind a file's secondary stream.
+Banner grabbing	Reading a service's version banner from an open port to fingerprint the OS or service.
+Crossover Error Rate (CER)	Biometric point where FAR equals FRR; lower CER means higher accuracy.
+5 hacking phases (in order)	Reconnaissance → Scanning → Gaining Access → Maintaining Access → Clearing Tracks.
+MITRE ATT&CK vs. Cyber Kill Chain	Cyber Kill Chain models 7 perimeter/delivery stages; MITRE ATT&CK maps post-compromise tactics and techniques.
+COBIT	ISACA's IT governance and management framework (not a technical control).
+18 U.S.C. § 1029 vs. § 1030 (CFAA)	§ 1029 covers fraud with access devices (cards, passwords, codes); § 1030 (CFAA) covers unauthorized computer access.
+SLE and ALE formulas	SLE = AV × EF; ALE = SLE × ARO.
+XOR (⊕) truth rule	Outputs 1 only when inputs differ; basis of stream ciphers, one-time pads, and bit-flipping.

@@ -3,10 +3,12 @@ import type { CertManifest } from '../lib/notes.ts';
 import type { HubData } from '../lib/hub.ts';
 interface Props { cert: CertManifest; hub: HubData; }
 const { cert, hub } = Astro.props;
+const plural = (n: number, one: string, many = `${one}s`) =>
+  `${n.toLocaleString()} ${n === 1 ? one : many}`;
 const launch = [
-  { k: 'Flashcards', s: `${hub.launch.flashcards.toLocaleString()} cards`, href: `/certs/${cert.id}/flashcards`, live: false },
-  { k: 'Quizzes', s: `${hub.launch.quizzes} sets`, href: `/certs/${cert.id}/quizzes`, live: false },
-  { k: 'Practice Exam', s: `${hub.launch.exams} sets · 125 Q · 4:00:00`, href: `/certs/${cert.id}/exam`, live: true },
+  { k: 'Flashcards', s: plural(hub.launch.flashcards, 'card'), href: hub.launch.routes.flashcards, live: false },
+  { k: 'Quizzes', s: plural(hub.launch.quizzes, 'set'), href: hub.launch.routes.quizzes, live: false },
+  { k: 'Practice Exam', s: `${plural(hub.launch.exams, 'set')} · 125 Q · 4:00:00`, href: hub.launch.routes.exam, live: true },
 ];
 ---
 <section class="hub-head">
@@ -52,7 +54,7 @@ const launch = [
   .count { font-size: 0.8rem; color: var(--mut); }
 
   .launch { margin: var(--s4) 0; }
-  .launch .row { display: flex; align-items: center; gap: var(--s3); padding: var(--s4) 0;
+  .launch .row { min-height: 44px; display: flex; align-items: center; gap: var(--s3); padding: var(--s4) 0;
     border-bottom: 1px solid var(--line); text-decoration: none; }
   .launch .row:first-child { border-top: 1px solid var(--line); }
   .launch .k { font-family: var(--font-display); font-weight: 650; font-size: 1.05rem; display: inline-flex; align-items: center; gap: var(--s2); }
