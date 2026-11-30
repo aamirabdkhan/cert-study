@@ -1,0 +1,668 @@
+---
+import type { RecallSheet } from '../lib/recall.ts';
+
+interface Props {
+  sheets: RecallSheet[];
+  certId: string;
+  certCode: string;
+  certTitle: string;
+  storageKey?: string;
+}
+
+const {
+  sheets,
+  certId,
+  certCode,
+  certTitle,
+  storageKey = `cert-study:recall:${certId}`,
+} = Astro.props;
+
+const firstSheet = sheets[0] ?? null;
+const hasPrompts = Boolean(firstSheet && firstSheet.prompts.length > 0);
+---
+
+<section
+  class="recall"
+  data-recall-drill
+  data-sheets={JSON.stringify(sheets)}
+  data-storage-key={storageKey}
+>
+  <header class="head">
+    <div class="head-left">
+      <a class="back lbl" href={`/certs/${certId}`}>← {certCode}</a>
+      <p class="lbl kind">Study · Recall Drill</p>
+      <h1 data-sheet-title>{firstSheet ? firstSheet.title : `${certTitle} Recall`}</h1>
+      {firstSheet?.day !== undefined && (
+        <p class="day mono" data-sheet-day>Day {firstSheet.day}</p>
+      )}
+    </div>
+    {hasPrompts && (
+      <p class="progress mono" data-progress aria-live="polite">
+        1/{firstSheet!.prompts.length}
+      </p>
+    )}
+  </header>
+
+  {!hasPrompts ? (
+    <div class="empty">
+      <p>No recall sheets available yet.</p>
+      <a class="back-link mono" href={`/certs/${certId}`}>← Back to {certCode}</a>
+    </div>
+  ) : (
+    <>
+      {sheets.length > 1 && (
+        <nav class="sheet-tabs" aria-label="Recall sheets" data-sheet-tabs>
+          {sheets.map((sheet, idx) => (
+            <button
+              type="button"
+              class:list={['tab mono', { 'is-active': idx === 0 }]}
+              data-sheet-index={idx}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+            >
+              {sheet.day !== undefined ? `Day ${sheet.day}` : sheet.id.replace(/-/g, ' ')}
+            </button>
+          ))}
+        </nav>
+      )}
+
+      <div class="stage">
+        <div class="prompt-head">
+          <span class="mono prompt-num" data-prompt-num>#{firstSheet!.prompts[0].n}</span>
+          <button
+            type="button"
+            class="recalled-btn mono"
+            data-recalled-btn
+            aria-pressed="false"
+          >
+            Mark recalled
+          </button>
+        </div>
+
+        <p class="prompt-text" data-prompt-text>{firstSheet!.prompts[0].prompt}</p>
+
+        <label class="scratch-wrap">
+          <span class="lbl">Blank-page recall (local only)</span>
+          <textarea
+            class="scratch"
+            rows="3"
+            placeholder="Write what you remember before revealing…"
+            data-scratch
+          ></textarea>
+        </label>
+
+        <details class="reveal" data-reveal>
+          <summary class="reveal-toggle mono" data-reveal-summary>Reveal answer</summary>
+          <div class="reveal-body" data-reveal-body></div>
+        </details>
+      </div>
+
+      <div class="jump-strip" aria-label="Prompt navigator" data-jump-strip></div>
+
+      <div class="controls" aria-label="Recall drill controls">
+        <button type="button" data-prev aria-label="Previous prompt">← <span>Prev</span></button>
+        <button type="button" data-next aria-label="Next prompt"><span>Next</span> →</button>
+      </div>
+
+      <p class="keys mono" aria-hidden="true">←/B prev · R reveal · →/N next</p>
+
+      <details class="traps" data-traps hidden={firstSheet!.trapWarnings.length === 0}>
+        <summary class="mono" data-traps-summary>
+          Trap warnings ({firstSheet!.trapWarnings.length})
+        </summary>
+        <ul data-traps-list>
+          {firstSheet!.trapWarnings.map((warning) => (
+            <li>{warning}</li>
+          ))}
+        </ul>
+      </details>
+    </>
+  )}
+</section>
+
+<script>
+  import type { RecallSheet } from '../lib/recall.ts';
+
+  interface RecallProgress {
+    sheetIndex?: number;
+    promptIndex?: number;
+    recalled?: Record<string, boolean>;
+    notes?: Record<string, string>;
+  }
+
+  const isTypingTarget = (target: EventTarget | null): boolean =>
+    target instanceof HTMLElement &&
+    (target.isContentEditable ||
+      ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName));
+
+  const isInteractiveTarget = (target: EventTarget | null): boolean =>
+    target instanceof HTMLElement &&
+    Boolean(target.closest('button, summary, a, input, textarea, select'));
+
+  document.querySelectorAll<HTMLElement>('[data-recall-drill]').forEach((root) => {
+    const sheets = JSON.parse(root.dataset.sheets ?? '[]') as RecallSheet[];
+    if (!sheets.length || !sheets.some((s) => s.prompts.length > 0)) return;
+
+    const storageKey = root.dataset.storageKey ?? 'cert-study:recall';
+    const titleEl = root.querySelector<HTMLElement>('[data-sheet-title]')!;
+    const dayEl = root.querySelector<HTMLElement>('[data-sheet-day]');
+    const progressEl = root.querySelector<HTMLElement>('[data-progress]')!;
+    const tabBtns = root.querySelectorAll<HTMLButtonElement>('[data-sheet-index]');
+    const promptNumEl = root.querySelector<HTMLElement>('[data-prompt-num]')!;
+    const recalledBtn = root.querySelector<HTMLButtonElement>('[data-recalled-btn]')!;
+    const promptTextEl = root.querySelector<HTMLElement>('[data-prompt-text]')!;
+    const scratchEl = root.querySelector<HTMLTextAreaElement>('[data-scratch]')!;
+    const revealEl = root.querySelector<HTMLDetailsElement>('[data-reveal]')!;
+    const revealSummaryEl = root.querySelector<HTMLElement>('[data-reveal-summary]')!;
+    const revealBodyEl = root.querySelector<HTMLElement>('[data-reveal-body]')!;
+    const jumpStripEl = root.querySelector<HTMLElement>('[data-jump-strip]')!;
+    const prevBtn = root.querySelector<HTMLButtonElement>('[data-prev]')!;
+    const nextBtn = root.querySelector<HTMLButtonElement>('[data-next]')!;
+    const trapsEl = root.querySelector<HTMLDetailsElement>('[data-traps]')!;
+    const trapsSummaryEl = root.querySelector<HTMLElement>('[data-traps-summary]')!;
+    const trapsListEl = root.querySelector<HTMLUListElement>('[data-traps-list]')!;
+
+    const readProgress = (): RecallProgress => {
+      try {
+        const raw = localStorage.getItem(storageKey);
+        if (raw) return JSON.parse(raw) as RecallProgress;
+      } catch (_) {}
+      return {};
+    };
+
+    const persisted = readProgress();
+    let sheetIndex = Math.min(
+      Math.max(0, Number(persisted.sheetIndex ?? 0)),
+      sheets.length - 1,
+    );
+    let promptIndex = Math.min(
+      Math.max(0, Number(persisted.promptIndex ?? 0)),
+      Math.max(0, sheets[sheetIndex].prompts.length - 1),
+    );
+    const recalled: Record<string, boolean> =
+      persisted.recalled && typeof persisted.recalled === 'object'
+        ? persisted.recalled
+        : {};
+    const notes: Record<string, string> =
+      persisted.notes && typeof persisted.notes === 'object'
+        ? persisted.notes
+        : {};
+
+    const saveProgress = () => {
+      try {
+        localStorage.setItem(
+          storageKey,
+          JSON.stringify({ sheetIndex, promptIndex, recalled, notes }),
+        );
+      } catch (_) {}
+    };
+
+    const itemKey = (sheet: RecallSheet, n: number) => `${sheet.id}:${n}`;
+
+    const renderTraps = (sheet: RecallSheet) => {
+      trapsEl.open = false;
+      if (sheet.trapWarnings.length === 0) {
+        trapsEl.hidden = true;
+        trapsListEl.replaceChildren();
+        return;
+      }
+      trapsEl.hidden = false;
+      trapsSummaryEl.textContent = `Trap warnings (${sheet.trapWarnings.length})`;
+      trapsListEl.replaceChildren();
+      for (const warning of sheet.trapWarnings) {
+        const li = document.createElement('li');
+        li.textContent = warning;
+        trapsListEl.appendChild(li);
+      }
+    };
+
+    const renderJumpStrip = (sheet: RecallSheet) => {
+      jumpStripEl.replaceChildren();
+      sheet.prompts.forEach((p, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'jump-cell mono';
+        btn.textContent = String(p.n);
+        const key = itemKey(sheet, p.n);
+        if (idx === promptIndex) {
+          btn.classList.add('is-current');
+          btn.setAttribute('aria-current', 'step');
+        }
+        if (recalled[key]) btn.classList.add('is-recalled');
+        btn.setAttribute(
+          'aria-label',
+          `Prompt ${p.n}${idx === promptIndex ? ', current' : ''}${recalled[key] ? ', recalled' : ''}`,
+        );
+        btn.addEventListener('click', () => {
+          promptIndex = idx;
+          revealEl.open = false;
+          saveProgress();
+          render();
+        });
+        jumpStripEl.appendChild(btn);
+      });
+    };
+
+    const render = () => {
+      const sheet = sheets[sheetIndex];
+      const total = sheet.prompts.length;
+      if (promptIndex >= total) promptIndex = Math.max(0, total - 1);
+      const current = sheet.prompts[promptIndex];
+      const key = itemKey(sheet, current.n);
+      const isRecalled = Boolean(recalled[key]);
+      const recalledCount = sheet.prompts.filter((p) =>
+        Boolean(recalled[itemKey(sheet, p.n)]),
+      ).length;
+
+      titleEl.textContent = sheet.title;
+      if (dayEl) {
+        dayEl.hidden = sheet.day === undefined;
+        if (sheet.day !== undefined) dayEl.textContent = `Day ${sheet.day}`;
+      }
+
+      tabBtns.forEach((btn, idx) => {
+        const active = idx === sheetIndex;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+
+      progressEl.textContent = `${promptIndex + 1}/${total} · ${recalledCount} done`;
+      promptNumEl.textContent = `#${current.n}`;
+      promptTextEl.textContent = current.prompt;
+
+      recalledBtn.setAttribute('aria-pressed', String(isRecalled));
+      recalledBtn.classList.toggle('is-recalled', isRecalled);
+      recalledBtn.textContent = isRecalled ? 'Recalled ✓' : 'Mark recalled';
+
+      scratchEl.value = notes[key] ?? '';
+
+      revealSummaryEl.textContent = current.answer ? 'Reveal answer' : 'Self-check note';
+      revealBodyEl.replaceChildren();
+      const bodyP = document.createElement('p');
+      if (current.answer) {
+        bodyP.className = 'answer-text';
+        bodyP.textContent = current.answer;
+      } else {
+        bodyP.className = 'answer-missing mono';
+        bodyP.textContent =
+          'No model answer embedded in this sheet — compare against your module notes after writing blind.';
+      }
+      revealBodyEl.appendChild(bodyP);
+
+      prevBtn.disabled = total <= 1;
+      nextBtn.disabled = total <= 1;
+
+      renderJumpStrip(sheet);
+      renderTraps(sheet);
+    };
+
+    const move = (delta: number) => {
+      const total = sheets[sheetIndex].prompts.length;
+      if (total <= 1) return;
+      promptIndex = (promptIndex + delta + total) % total;
+      revealEl.open = false;
+      saveProgress();
+      render();
+    };
+
+    tabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nextSheet = Number(btn.dataset.sheetIndex ?? 0);
+        if (nextSheet === sheetIndex) return;
+        sheetIndex = nextSheet;
+        promptIndex = 0;
+        revealEl.open = false;
+        saveProgress();
+        render();
+      });
+    });
+
+    recalledBtn.addEventListener('click', () => {
+      const sheet = sheets[sheetIndex];
+      const current = sheet.prompts[promptIndex];
+      const key = itemKey(sheet, current.n);
+      recalled[key] = !recalled[key];
+      saveProgress();
+      render();
+    });
+
+    scratchEl.addEventListener('input', () => {
+      const sheet = sheets[sheetIndex];
+      const current = sheet.prompts[promptIndex];
+      const key = itemKey(sheet, current.n);
+      if (scratchEl.value) {
+        notes[key] = scratchEl.value;
+      } else {
+        delete notes[key];
+      }
+      saveProgress();
+    });
+
+    prevBtn.addEventListener('click', () => move(-1));
+    nextBtn.addEventListener('click', () => move(1));
+
+    document.addEventListener('keydown', (event) => {
+      if (isTypingTarget(event.target)) return;
+      if (event.key === 'ArrowLeft' || event.key.toLowerCase() === 'b') {
+        event.preventDefault();
+        move(-1);
+      } else if (event.key === 'ArrowRight' || event.key.toLowerCase() === 'n') {
+        event.preventDefault();
+        move(1);
+      } else if (event.key.toLowerCase() === 'r') {
+        event.preventDefault();
+        revealEl.open = !revealEl.open;
+      } else if (
+        (event.key === ' ' || event.code === 'Space') &&
+        !isInteractiveTarget(event.target)
+      ) {
+        event.preventDefault();
+        revealEl.open = !revealEl.open;
+      }
+    });
+
+    render();
+  });
+</script>
+
+<style>
+  .recall {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .head {
+    display: flex;
+    gap: var(--s4);
+    align-items: start;
+    justify-content: space-between;
+    padding-bottom: var(--s4);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .head-left {
+    min-width: 0;
+  }
+
+  .back {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+  }
+
+  .kind {
+    margin: var(--s1) 0 0;
+  }
+
+  h1 {
+    margin: var(--s2) 0 0;
+    font-size: clamp(1.5rem, 4vw, 2.1rem);
+  }
+
+  .day {
+    margin: var(--s2) 0 0;
+    color: var(--mut);
+    font-size: 0.78rem;
+  }
+
+  .progress {
+    margin: var(--s2) 0 0;
+    color: var(--mut);
+    font-size: 0.78rem;
+    white-space: nowrap;
+  }
+
+  .sheet-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    margin-top: var(--s4);
+  }
+
+  .tab {
+    min-height: 44px;
+    padding: 0 var(--s3);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--mut);
+    font-size: 0.78rem;
+    text-transform: capitalize;
+    cursor: pointer;
+  }
+
+  .tab.is-active {
+    color: var(--fg);
+    border-color: var(--fg);
+    background: var(--surface);
+  }
+
+  .stage {
+    margin: var(--s5) 0 var(--s4);
+    padding: var(--s5);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+
+  .prompt-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s3);
+  }
+
+  .prompt-num {
+    font-size: 0.82rem;
+    color: var(--mut);
+  }
+
+  .recalled-btn {
+    min-height: 44px;
+    padding: 0 var(--s3);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--bg);
+    color: var(--mut);
+    font-size: 0.76rem;
+    cursor: pointer;
+  }
+
+  .recalled-btn.is-recalled {
+    color: var(--fg);
+    border-color: var(--fg);
+  }
+
+  .prompt-text {
+    margin: var(--s4) 0 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.15rem, 3.6vw, 1.65rem);
+    font-weight: 650;
+    line-height: 1.35;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .scratch-wrap {
+    display: block;
+    margin-top: var(--s5);
+  }
+
+  .scratch-wrap .lbl {
+    display: block;
+    margin-bottom: var(--s2);
+  }
+
+  .scratch {
+    width: 100%;
+    padding: var(--s3);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    resize: vertical;
+  }
+
+  .reveal {
+    margin-top: var(--s4);
+    border-top: 1px solid var(--line);
+    padding-top: var(--s3);
+  }
+
+  .reveal-toggle {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    padding: 0 var(--s3);
+    border: 1px solid var(--fg);
+    border-radius: var(--radius);
+    font-size: 0.8rem;
+    color: var(--fg);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .reveal-toggle::-webkit-details-marker {
+    display: none;
+  }
+
+  .reveal-body {
+    margin-top: var(--s3);
+    padding: var(--s3) var(--s4);
+    border-left: 3px solid var(--accent-2);
+    background: var(--bg);
+    border-radius: 0 var(--radius) var(--radius) 0;
+  }
+
+  .reveal-body :global(.answer-text) {
+    margin: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.6;
+  }
+
+  .reveal-body :global(.answer-missing) {
+    margin: 0;
+    color: var(--mut);
+    font-size: 0.8rem;
+    line-height: 1.5;
+  }
+
+  .jump-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    margin-bottom: var(--s4);
+  }
+
+  .jump-strip :global(.jump-cell) {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 var(--s2);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--mut);
+    font-size: 0.78rem;
+    cursor: pointer;
+  }
+
+  .jump-strip :global(.jump-cell.is-recalled) {
+    background: var(--surface);
+    color: var(--fg);
+  }
+
+  .jump-strip :global(.jump-cell.is-current) {
+    border-color: var(--fg);
+    color: var(--fg);
+    font-weight: 700;
+  }
+
+  .controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s3);
+  }
+
+  .controls button {
+    min-height: 44px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    color: var(--fg);
+    background: transparent;
+    font: 600 0.9rem var(--font-sans);
+    cursor: pointer;
+  }
+
+  .controls button:hover:not(:disabled) {
+    background: var(--surface);
+  }
+
+  .controls button:disabled {
+    color: var(--mut);
+    cursor: default;
+  }
+
+  .keys {
+    color: var(--mut);
+    font-size: 0.68rem;
+    text-align: center;
+  }
+
+  .traps {
+    margin-top: var(--s5);
+    padding: var(--s3) var(--s4);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+
+  .traps summary {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    font-size: 0.78rem;
+    color: var(--mut);
+    cursor: pointer;
+  }
+
+  .traps ul {
+    margin: var(--s2) 0 0;
+    padding-left: 1.25em;
+    color: var(--mut);
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+
+  .traps li + li {
+    margin-top: var(--s2);
+  }
+
+  .empty {
+    margin: var(--s5) 0;
+    padding: var(--s5);
+    color: var(--mut);
+    border: 1px dashed var(--line);
+    background-image: radial-gradient(var(--line) 1px, transparent 1px);
+    background-size: 14px 14px;
+  }
+
+  .empty p {
+    margin: 0 0 var(--s3);
+  }
+
+  .back-link {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.82rem;
+  }
+
+  @media (max-width: 480px) {
+    .stage {
+      padding: var(--s4);
+    }
+  }
+</style>

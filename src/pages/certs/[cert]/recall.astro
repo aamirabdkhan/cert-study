@@ -1,0 +1,27 @@
+---
+import Base from '../../../layouts/Base.astro';
+import RecallDrill from '../../../components/RecallDrill.astro';
+import { allCertIds, loadCert } from '../../../lib/certs.ts';
+import { loadRecallSheets } from '../../../lib/recall.ts';
+
+export function getStaticPaths() {
+  return allCertIds().map((cert) => ({ params: { cert } }));
+}
+
+const { cert } = Astro.params;
+const manifest = loadCert(cert!);
+const sheets = loadRecallSheets(cert!);
+---
+
+<Base
+  title={`${manifest.code} recall drill`}
+  description={`Active recall prompts for ${manifest.title}.`}
+>
+  <RecallDrill
+    sheets={sheets}
+    certId={cert!}
+    certCode={manifest.code}
+    certTitle={manifest.title}
+    storageKey={`cert-study:recall:${cert}`}
+  />
+</Base>
