@@ -1,0 +1,39 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import { allCertIds, loadCert } from '../../../../lib/certs.ts';
+import { loadQuizzes } from '../../../../lib/quizzes.ts';
+
+export function getStaticPaths() {
+  return allCertIds().map((cert) => ({ params: { cert } }));
+}
+
+const { cert } = Astro.params;
+const manifest = loadCert(cert!);
+const quizzes = loadQuizzes(cert!);
+---
+
+<Base title={`${manifest.code} quizzes`} description={`Choose a ${manifest.title} quiz.`}>
+  <section class="quizzes">
+    <p class="lbl">Study · Quizzes</p>
+    <h1>{manifest.title}</h1>
+    {Object.entries(quizzes).length === 0 ? (
+      <p class="empty">No quizzes available yet.</p>
+    ) : (
+      <nav aria-label="Quizzes">
+        {Object.entries(quizzes).map(([quiz, data]) => (
+          <a href={`/certs/${cert}/quizzes/${quiz}`}>
+            <span>{quiz.replace(/-/g, ' ')}</span><span class="mono">{data.questions.length} questions →</span>
+          </a>
+        ))}
+      </nav>
+    )}
+  </section>
+</Base>
+
+<style>
+  h1 { margin: var(--s2) 0 var(--s5); }
+  nav { border-top: 1px solid var(--line); }
+  nav a { min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: var(--s4); border-bottom: 1px solid var(--line); text-decoration: none; font-family: var(--font-display); font-weight: 650; text-transform: capitalize; }
+  nav a span:last-child { color: var(--mut); font: .72rem var(--font-mono); text-transform: none; white-space: nowrap; }
+  .empty { padding: var(--s5); color: var(--mut); border: 1px dashed var(--line); background-image: radial-gradient(var(--line) 1px, transparent 1px); background-size: 14px 14px; }
+</style>

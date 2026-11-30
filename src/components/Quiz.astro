@@ -1,0 +1,107 @@
+---
+import type { Question } from '../lib/mcq.ts';
+
+interface Props {
+  questions: Question[];
+  title?: string;
+  quiz?: string;
+  storageKey?: string;
+}
+
+const { questions, title = 'Quiz', quiz, storageKey = 'cert-study:quiz' } = Astro.props;
+---
+
+<section class="quiz" data-quiz data-questions={JSON.stringify(questions)} data-storage-key={storageKey}>
+  <header class="head">
+    <div>
+      <p class="lbl">Study · Quiz</p>
+      <h1>{title}</h1>
+      {quiz && <p class="name mono">{quiz}</p>}
+    </div>
+    {questions.length > 0 && <p class="count mono">{questions.length} questions</p>}
+  </header>
+
+  {questions.length === 0 ? (
+    <p class="empty">No quiz questions available yet.</p>
+  ) : (
+    <form data-form>
+      {questions.map((question) => (
+        <fieldset data-question={question.n}>
+          <legend><span class="mono">{question.n}.</span> {question.stem}</legend>
+          <div class="options">
+            {question.options.map((option) => (
+              <label>
+                <input type="radio" name={`q-${question.n}`} value={option} />
+                <span>{option}</span>
+              </label>
+            ))}
+          </div>
+          <p class="feedback" data-feedback hidden></p>
+        </fieldset>
+      ))}
+      <button class="submit" type="submit">Finish quiz</button>
+      <p class="result mono" data-result aria-live="polite"></p>
+    </form>
+  )}
+</section>
+
+<script>
+  type ClientQuestion = { n: number; answer: string | null; keyConcept: string };
+
+  document.querySelectorAll<HTMLElement>('[data-quiz]').forEach((viewer) => {
+    const form = viewer.querySelector<HTMLFormElement>('[data-form]');
+    if (!form) return;
+
+    const questions = JSON.parse(viewer.dataset.questions ?? '[]') as ClientQuestion[];
+    const result = viewer.querySelector<HTMLElement>('[data-result]')!;
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      let correct = 0;
+      let total = 0;
+      let unscored = 0;
+
+      questions.forEach((question) => {
+        const selected = form.querySelector<HTMLInputElement>(`input[name="q-${question.n}"]:checked`)?.value;
+        const feedback = viewer.querySelector<HTMLElement>(`[data-question="${question.n}"] [data-feedback]`)!;
+        feedback.hidden = false;
+        if (!question.answer) {
+          unscored += 1;
+          feedback.textContent = 'Answer key unavailable. This question is excluded from your score.';
+          return;
+        }
+        total += 1;
+        const isCorrect = selected === question.answer;
+        correct += Number(isCorrect);
+        feedback.textContent = `${isCorrect ? 'Correct.' : `Correct answer: ${question.answer}.`} ${question.keyConcept}`;
+      });
+
+      result.textContent = `Score: ${correct}/${total}${unscored ? ` · ${unscored} excluded (missing answer key)` : ''}`;
+      form.querySelectorAll<HTMLInputElement>('input').forEach((input) => { input.disabled = true; });
+      form.querySelector<HTMLButtonElement>('[type="submit"]')!.disabled = true;
+      try {
+        localStorage.setItem(viewer.dataset.storageKey ?? 'cert-study:quiz', JSON.stringify({ correct, total, unscored }));
+      } catch (_) {}
+    }, { once: true });
+  });
+</script>
+
+<style>
+  .quiz { max-width: 760px; margin: 0 auto; }
+  .head { display: flex; gap: var(--s4); align-items: start; justify-content: space-between; padding-bottom: var(--s4); border-bottom: 1px solid var(--line); }
+  h1 { margin: var(--s2) 0 0; }
+  .name, .count { margin: var(--s2) 0 0; color: var(--mut); font-size: .78rem; }
+  .count { white-space: nowrap; }
+  form { margin-top: var(--s5); }
+  fieldset { min-width: 0; margin: 0; padding: var(--s5) 0; border: 0; border-bottom: 1px solid var(--line); }
+  legend { max-width: 100%; padding: 0; font-family: var(--font-display); font-weight: 650; line-height: 1.35; overflow-wrap: anywhere; }
+  legend .mono { color: var(--mut); font-size: .78rem; }
+  .options { display: grid; gap: var(--s2); margin-top: var(--s4); }
+  label { min-height: 44px; display: flex; align-items: center; gap: var(--s3); padding: var(--s2) var(--s3); border: 1px solid var(--line); border-radius: var(--radius); cursor: pointer; overflow-wrap: anywhere; }
+  label:has(input:checked) { border-color: var(--accent-2); background: var(--surface); }
+  input { width: 1.1rem; height: 1.1rem; flex: 0 0 auto; accent-color: var(--accent-2); }
+  .feedback { margin: var(--s3) 0 0; padding: var(--s3); color: var(--mut); border-left: 3px solid var(--accent-2); background: var(--surface); overflow-wrap: anywhere; }
+  .submit { min-height: 44px; margin-top: var(--s5); padding: var(--s2) var(--s4); color: var(--fg); background: transparent; border: 1px solid var(--fg); border-radius: var(--radius); font: 600 .9rem var(--font-sans); cursor: pointer; }
+  .submit:disabled { color: var(--mut); border-color: var(--line); cursor: default; }
+  .result { margin: var(--s4) 0 0; color: var(--fg); font-size: .85rem; }
+  .empty { margin: var(--s5) 0; padding: var(--s5); color: var(--mut); border: 1px dashed var(--line); background-image: radial-gradient(var(--line) 1px, transparent 1px); background-size: 14px 14px; }
+</style>

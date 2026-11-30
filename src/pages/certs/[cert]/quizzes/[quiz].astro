@@ -1,0 +1,19 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import { allCertIds, loadCert } from '../../../../lib/certs.ts';
+import { selectQuiz } from '../../../../lib/quiz.ts';
+import { loadQuizzes } from '../../../../lib/quizzes.ts';
+
+export function getStaticPaths() {
+  return allCertIds().flatMap((cert) => Object.keys(loadQuizzes(cert)).map((quiz) => ({ params: { cert, quiz } })));
+}
+
+const { cert, quiz } = Astro.params;
+const manifest = loadCert(cert!);
+const selectedQuiz = selectQuiz(loadQuizzes(cert!), quiz!);
+---
+
+<Base title={`${manifest.code} quiz`} description={`Practice ${manifest.title} quiz questions.`}>
+  <Quiz questions={selectedQuiz.questions} quiz={quiz} storageKey={`cert-study:quiz:${cert}:${quiz}`} />
+</Base>
