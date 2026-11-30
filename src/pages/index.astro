@@ -1,14 +1,14 @@
 ---
-// Placeholder home — replaced in Task 6 (IA + cert hub).
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
 ---
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Cert Study</title>
-  </head>
-  <body>
-    <main><p>Cert-study app — scaffold.</p></main>
-  </body>
-</html>
+<Base title="Aamir's Vault — cert study" description="Cybersecurity study notes, flashcards, quizzes and timed practice exams.">
+  <Nav slot="nav" />
+  <section>
+    <div class="lbl">Study system</div>
+    <h1>Learn it once. Keep it.</h1>
+    <p>Cybersecurity notes, interactive flashcards, quizzes, and timed practice exams — published
+      straight from my Obsidian vault. Start with a certification below.</p>
+    <p><a href="/certs">Browse certifications &rarr;</a></p>
+  </section>
+</Base>

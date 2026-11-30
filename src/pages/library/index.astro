@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import { noteToRoute } from '../../lib/notes.ts';
+
+const all = await getCollection('certs');
+const notes = all
+  .map((e) => {
+    const cert = e.id.split('/')[0];
+    const slug = e.id.split('/').pop()!;
+    const title = (e.data as any)?.title
+      ?? slug.replace(/[-_]+/g, ' ').replace(/\b\w/g, (c: string) => c.toUpperCase());
+    return { cert, slug, title, href: noteToRoute(cert, slug) };
+  })
+  .sort((a, b) => a.title.localeCompare(b.title));
+---
+<Base title="Library" description="All published notes.">
+  <Nav slot="nav" />
+  <div class="lbl">Library</div>
+  <h1>All notes</h1>
+  <ul class="notes">
+    {notes.map((n) => (
+      <li><a href={n.href}>{n.title}</a> <span class="lbl">{n.cert}</span></li>
+    ))}
+  </ul>
+</Base>
+<style>
+  .notes { list-style: none; padding: 0; margin-top: var(--s4); }
+  .notes li { display: flex; align-items: baseline; gap: var(--s3); padding: var(--s3) 0; border-bottom: 1px solid var(--line-soft); }
+  .notes li a { text-decoration: none; }
+  .notes li .lbl { margin-left: auto; }
+</style>

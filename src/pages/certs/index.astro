@@ -1,0 +1,32 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import { loadCert } from '../../lib/certs.ts';
+
+const all = await getCollection('certs');
+const certIds = [...new Set(all.map((e) => e.id.split('/')[0]))];
+const certs = certIds.map((id) => loadCert(id));
+---
+<Base title="Certifications" description="Certifications with study notes, flashcards, quizzes and exams.">
+  <Nav slot="nav" />
+  <div class="lbl">Certifications</div>
+  <h1>Certs</h1>
+  <nav class="cert-list">
+    {certs.map((c) => (
+      <a class="row" href={`/certs/${c.id}`}>
+        <span class="mono code">{c.code}</span>
+        <span class="t">{c.title}{c.subtitle && <span class="sub"> — {c.subtitle}</span>}</span>
+        <span class="arr" aria-hidden="true">&rarr;</span>
+      </a>
+    ))}
+  </nav>
+</Base>
+<style>
+  .cert-list { margin-top: var(--s4); }
+  .cert-list .row { display: flex; align-items: center; gap: var(--s3); padding: var(--s4) 0; border-top: 1px solid var(--line); text-decoration: none; }
+  .cert-list .row:last-child { border-bottom: 1px solid var(--line); }
+  .cert-list .code { color: var(--fg); }
+  .cert-list .sub { color: var(--mut); }
+  .cert-list .arr { margin-left: auto; color: var(--dim); }
+</style>

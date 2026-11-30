@@ -1,6 +1,4 @@
-import { readFileSync } from 'node:fs';
-import { basename, extname, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { basename, extname } from 'node:path';
 import { z } from 'zod';
 
 export type CertManifest = {
@@ -51,13 +49,4 @@ export function slugify(path: string): string {
 
 export function noteToRoute(certId: string, slug: string): string {
   return `/certs/${certId}/${slug}`;
-}
-
-export function loadCert(id: string): CertManifest {
-  const certPath = resolve(
-    fileURLToPath(new URL('../content/certs/', import.meta.url)),
-    id,
-    'cert.json',
-  );
-  return JSON.parse(readFileSync(certPath, 'utf8')) as CertManifest;
 }

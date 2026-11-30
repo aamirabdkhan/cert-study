@@ -1,0 +1,24 @@
+---
+const path = Astro.url.pathname;
+const links = [
+  { href: '/certs', label: 'Certs' },
+  { href: '/library', label: 'Library' },
+  { href: '/about', label: 'About' },
+];
+---
+<header class="nav">
+  <a href="/" class="brand">Aamir&rsquo;s&nbsp;Vault</a>
+  <nav>
+    {links.map((l) => (
+      <a href={l.href} class:list={['lbl', { active: path.startsWith(l.href) }]}>{l.label}</a>
+    ))}
+  </nav>
+</header>
+<style>
+  .nav { display: flex; align-items: center; justify-content: space-between; gap: var(--s4);
+    max-width: var(--maxw); margin: 0 auto; padding: var(--s4); border-bottom: 1px solid var(--line); }
+  .brand { font-family: var(--font-display); font-weight: 700; text-decoration: none; letter-spacing: -0.01em; }
+  .nav nav { display: flex; gap: var(--s4); }
+  .nav nav a { text-decoration: none; padding: var(--s2) 0; }
+  .nav nav a.active { color: var(--fg); border-bottom: 2px solid var(--accent); }
+</style>
