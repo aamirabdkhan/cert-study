@@ -1,0 +1,28 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import ExamRunner from '../../../../components/ExamRunner.astro';
+import { allCertIds, loadCert } from '../../../../lib/certs.ts';
+import { loadExam, loadExams } from '../../../../lib/exams.ts';
+
+export function getStaticPaths() {
+  return allCertIds().flatMap((cert) =>
+    loadExams(cert).map((exam) => ({ params: { cert, exam: exam.id } })),
+  );
+}
+
+const { cert, exam } = Astro.params;
+const manifest = loadCert(cert!);
+const selectedExam = loadExam(cert!, exam!);
+---
+
+<Base
+  title={selectedExam ? `${manifest.code} · ${selectedExam.title}` : `${manifest.code} practice exam`}
+  description={`Timed practice exam for ${manifest.title}.`}
+>
+  <ExamRunner
+    exam={selectedExam}
+    certId={cert!}
+    certCode={manifest.code}
+    storageKey={`cert-study:exam:${cert}:${exam}`}
+  />
+</Base>

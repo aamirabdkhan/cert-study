@@ -1,0 +1,93 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import { allCertIds, loadCert } from '../../../../lib/certs.ts';
+import { loadExams } from '../../../../lib/exams.ts';
+
+export function getStaticPaths() {
+  return allCertIds().map((cert) => ({ params: { cert } }));
+}
+
+const { cert } = Astro.params;
+const manifest = loadCert(cert!);
+const exams = loadExams(cert!);
+---
+
+<Base title={`${manifest.code} practice exams`} description={`Choose a ${manifest.title} practice exam.`}>
+  <section class="exams">
+    <a class="lbl back" href={`/certs/${cert}`}>← {manifest.code}</a>
+    <h1>{manifest.title}</h1>
+    {exams.length === 0 ? (
+      <p class="empty">No practice exams available yet.</p>
+    ) : (
+      <nav aria-label="Practice exams">
+        {exams.map((exam) => (
+          <a href={`/certs/${cert}/exam/${exam.id}`}>
+            <span class="title-col">
+              <span class="title">{exam.title}</span>
+              {exam.dayLabel && <span class="day mono">{exam.dayLabel}</span>}
+            </span>
+            <span class="meta mono">{exam.questions.length} Q · 4:00:00 →</span>
+          </a>
+        ))}
+      </nav>
+    )}
+  </section>
+</Base>
+
+<style>
+  .back {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+  }
+
+  h1 {
+    margin: var(--s2) 0 var(--s5);
+  }
+
+  nav {
+    border-top: 1px solid var(--line);
+  }
+
+  nav a {
+    min-height: 56px;
+    padding: var(--s3) 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s4);
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+  }
+
+  .title-col {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .title {
+    font-family: var(--font-display);
+    font-weight: 650;
+  }
+
+  .day {
+    color: var(--mut);
+    font-size: 0.72rem;
+  }
+
+  .meta {
+    color: var(--mut);
+    font-size: 0.72rem;
+    white-space: nowrap;
+  }
+
+  .empty {
+    padding: var(--s5);
+    color: var(--mut);
+    border: 1px dashed var(--line);
+    background-image: radial-gradient(var(--line) 1px, transparent 1px);
+    background-size: 14px 14px;
+  }
+</style>

@@ -1,0 +1,1058 @@
+---
+import type { ExamDef } from '../lib/exams.ts';
+
+interface Props {
+  exam: ExamDef | null;
+  certId: string;
+  certCode: string;
+  storageKey?: string;
+}
+
+const { exam, certId, certCode, storageKey } = Astro.props;
+const resolvedKey = storageKey ?? (exam ? `cert-study:exam:${certId}:${exam.id}` : '');
+const hasQuestions = Boolean(exam && exam.questions.length > 0);
+---
+
+<section
+  class="exam-runner"
+  data-exam-runner
+  data-exam={hasQuestions ? JSON.stringify(exam) : ''}
+  data-storage-key={resolvedKey}
+>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="back mono" href={`/certs/${certId}/exam`} aria-label="Back to practice exams">←</a>
+      <div class="exam-meta">
+        <span class="lbl">{certCode} · {exam ? exam.title : 'Practice Exam'}</span>
+        {exam?.dayLabel && <span class="day mono">{exam.dayLabel}</span>}
+      </div>
+    </div>
+
+    {hasQuestions && (
+      <div class="topbar-right">
+        <button class="pause-btn mono" type="button" data-pause aria-pressed="false">Pause</button>
+        <div class="timer mono" data-timer aria-label="Remaining time">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span data-timer-text>4:00:00</span>
+        </div>
+      </div>
+    )}
+  </header>
+
+  {!hasQuestions ? (
+    <div class="empty">
+      <p>No practice exam questions available yet.</p>
+      <a class="back-link mono" href={`/certs/${certId}/exam`}>← Back to exams</a>
+    </div>
+  ) : (
+    <>
+      <div class="runner-body" data-runner-active>
+        <div class="q-head">
+          <div class="q-meta">
+            <span class="mono q-progress" data-q-progress>Q 1 / {exam!.questions.length}</span>
+            <span class="chip mono" data-q-module>{exam!.questions[0].module}</span>
+          </div>
+          <button class="flag-btn mono" type="button" data-flag aria-pressed="false">
+            <span aria-hidden="true">⚑</span> <span data-flag-label>flag</span>
+          </button>
+        </div>
+
+        <div class="paused-banner" data-paused-banner hidden>
+          <p class="mono">Exam paused — timer stopped.</p>
+          <button class="btn" type="button" data-resume-inline>Resume</button>
+        </div>
+
+        <h1 class="stem" data-stem></h1>
+
+        <div class="options" role="radiogroup" aria-label="Answer options" data-options></div>
+
+        <div class="confirm-bar" data-confirm-bar hidden role="alert">
+          <p class="mono" data-confirm-text></p>
+          <div class="confirm-actions">
+            <button class="btn pri" type="button" data-confirm-submit>Confirm submit</button>
+            <button class="btn" type="button" data-cancel-submit>Keep working</button>
+          </div>
+        </div>
+
+        <section class="navigator" aria-label="Question navigator">
+          <div class="nav-head">
+            <span class="lbl">Navigator</span>
+            <span class="mono nav-summary" data-nav-summary></span>
+          </div>
+          <div class="nav-grid" data-nav-grid></div>
+        </section>
+
+        <footer class="exfoot">
+          <button class="btn" type="button" data-prev>‹ Prev</button>
+          <button class="btn" type="button" data-next>Next ›</button>
+          <button class="btn pri" type="button" data-submit>Submit</button>
+        </footer>
+
+        <p class="keys mono" aria-hidden="true">←/→ nav · F flag · 1–4 select</p>
+      </div>
+
+      <section class="results" data-results hidden aria-live="polite">
+        <div class="results-head">
+          <div>
+            <p class="lbl">Exam Complete</p>
+            <h2 class="score-line mono" data-score-line></h2>
+            <p class="unscored mono" data-unscored hidden></p>
+          </div>
+          <div class="results-actions">
+            <button class="btn" type="button" data-retake>Retake</button>
+            <a class="btn pri" href={`/certs/${certId}/exam`}>All exams</a>
+          </div>
+        </div>
+
+        <div class="breakdown-block">
+          <p class="lbl">Module Breakdown</p>
+          <div class="module-list" data-module-breakdown></div>
+        </div>
+
+        <div class="review-block">
+          <div class="review-head">
+            <p class="lbl">Review Wrong Answers</p>
+            <span class="mono review-count" data-review-count></span>
+          </div>
+          <div class="wrong-list" data-wrong-review></div>
+        </div>
+      </section>
+    </>
+  )}
+</section>
+
+<script>
+  import { scoreExam, type ExamDef } from '../lib/exams.ts';
+  import {
+    EXAM_DURATION_MS,
+    buildNavCells,
+    buildWrongReview,
+    createInitialRunnerState,
+    formatRemainingTime,
+    getRemainingMs,
+    restoreRunnerState,
+    selectAnswer,
+    summarizeExamProgress,
+    toggleFlag,
+    togglePauseState,
+    type ExamRunnerState,
+  } from '../lib/exam-runner.ts';
+
+  const isTextInput = (target: EventTarget | null): boolean =>
+    target instanceof HTMLElement &&
+    (target.isContentEditable || ['TEXTAREA', 'SELECT'].includes(target.tagName) ||
+      (target.tagName === 'INPUT' && (target as HTMLInputElement).type !== 'radio'));
+
+  document.querySelectorAll<HTMLElement>('[data-exam-runner]').forEach((root) => {
+    const rawExam = root.dataset.exam;
+    if (!rawExam) return;
+
+    const exam = JSON.parse(rawExam) as ExamDef;
+    if (!exam.questions.length) return;
+
+    const storageKey = root.dataset.storageKey || `cert-study:exam:${exam.id}`;
+    const activeView = root.querySelector<HTMLElement>('[data-runner-active]')!;
+    const resultsView = root.querySelector<HTMLElement>('[data-results]')!;
+    const timerEl = root.querySelector<HTMLElement>('[data-timer]')!;
+    const timerText = root.querySelector<HTMLElement>('[data-timer-text]')!;
+    const pauseBtn = root.querySelector<HTMLButtonElement>('[data-pause]')!;
+    const resumeInlineBtn = root.querySelector<HTMLButtonElement>('[data-resume-inline]')!;
+    const pausedBanner = root.querySelector<HTMLElement>('[data-paused-banner]')!;
+    const qProgress = root.querySelector<HTMLElement>('[data-q-progress]')!;
+    const qModule = root.querySelector<HTMLElement>('[data-q-module]')!;
+    const flagBtn = root.querySelector<HTMLButtonElement>('[data-flag]')!;
+    const flagLabel = root.querySelector<HTMLElement>('[data-flag-label]')!;
+    const stemEl = root.querySelector<HTMLElement>('[data-stem]')!;
+    const optionsEl = root.querySelector<HTMLElement>('[data-options]')!;
+    const navSummary = root.querySelector<HTMLElement>('[data-nav-summary]')!;
+    const navGrid = root.querySelector<HTMLElement>('[data-nav-grid]')!;
+    const prevBtn = root.querySelector<HTMLButtonElement>('[data-prev]')!;
+    const nextBtn = root.querySelector<HTMLButtonElement>('[data-next]')!;
+    const submitBtn = root.querySelector<HTMLButtonElement>('[data-submit]')!;
+    const confirmBar = root.querySelector<HTMLElement>('[data-confirm-bar]')!;
+    const confirmText = root.querySelector<HTMLElement>('[data-confirm-text]')!;
+    const confirmSubmitBtn = root.querySelector<HTMLButtonElement>('[data-confirm-submit]')!;
+    const cancelSubmitBtn = root.querySelector<HTMLButtonElement>('[data-cancel-submit]')!;
+    const scoreLine = root.querySelector<HTMLElement>('[data-score-line]')!;
+    const unscoredEl = root.querySelector<HTMLElement>('[data-unscored]')!;
+    const moduleBreakdown = root.querySelector<HTMLElement>('[data-module-breakdown]')!;
+    const reviewCount = root.querySelector<HTMLElement>('[data-review-count]')!;
+    const wrongReview = root.querySelector<HTMLElement>('[data-wrong-review]')!;
+    const retakeBtn = root.querySelector<HTMLButtonElement>('[data-retake]')!;
+
+    const readPersisted = (): ExamRunnerState => {
+      try {
+        const raw = localStorage.getItem(storageKey);
+        if (raw) return restoreRunnerState(JSON.parse(raw), exam.questions.length, Date.now(), EXAM_DURATION_MS);
+      } catch (_) {}
+      return createInitialRunnerState(Date.now(), EXAM_DURATION_MS);
+    };
+
+    const persist = (nextState: ExamRunnerState) => {
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(nextState));
+      } catch (_) {}
+    };
+
+    let state = readPersisted();
+    let timerId: number | null = null;
+    persist(state);
+
+    const stopTimer = () => {
+      if (timerId !== null) {
+        window.clearInterval(timerId);
+        timerId = null;
+      }
+    };
+
+    const updateTimerDisplay = () => {
+      const remaining = getRemainingMs(state, Date.now());
+      timerText.textContent = formatRemainingTime(remaining);
+      timerEl.classList.toggle('is-paused', state.paused || state.submitted);
+      timerEl.classList.toggle('is-low', !state.paused && !state.submitted && remaining <= 5 * 60 * 1000);
+      if (!state.submitted && !state.paused && remaining <= 0) {
+        submitExamNow();
+      }
+    };
+
+    const startTimer = () => {
+      stopTimer();
+      updateTimerDisplay();
+      if (!state.submitted && !state.paused) {
+        timerId = window.setInterval(updateTimerDisplay, 500);
+      }
+    };
+
+    const renderNavigator = () => {
+      const cells = buildNavCells(exam.questions, state);
+      const summary = summarizeExamProgress(exam.questions, state);
+      navSummary.textContent = `${summary.answered}/${summary.total} answered · ${summary.flagged} flagged`;
+
+      navGrid.replaceChildren();
+      for (const cell of cells) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'nav-cell mono';
+        btn.textContent = String(cell.number);
+        btn.dataset.navIndex = String(cell.index);
+        if (cell.current) {
+          btn.classList.add('is-current');
+          btn.setAttribute('aria-current', 'step');
+        }
+        if (cell.answered) btn.classList.add('is-answered');
+        if (cell.flagged) btn.classList.add('is-flagged');
+
+        const labels = [`Question ${cell.number}`];
+        if (cell.current) labels.push('current');
+        if (cell.answered) labels.push('answered');
+        if (cell.flagged) labels.push('flagged');
+        btn.setAttribute('aria-label', labels.join(', '));
+
+        btn.addEventListener('click', () => {
+          confirmBar.hidden = true;
+          state = { ...state, currentIndex: cell.index };
+          persist(state);
+          renderQuestion();
+          renderNavigator();
+        });
+        navGrid.appendChild(btn);
+      }
+    };
+
+    const renderQuestion = () => {
+      const question = exam.questions[state.currentIndex];
+      const total = exam.questions.length;
+      const isFlagged = state.flagged.includes(question.id);
+      const selected = state.answers[question.id] ?? '';
+
+      qProgress.textContent = `Q ${state.currentIndex + 1} / ${total}`;
+      qModule.textContent = question.module;
+      flagBtn.setAttribute('aria-pressed', String(isFlagged));
+      flagBtn.classList.toggle('is-flagged', isFlagged);
+      flagLabel.textContent = isFlagged ? 'flagged' : 'flag';
+
+      pauseBtn.textContent = state.paused ? 'Resume' : 'Pause';
+      pauseBtn.setAttribute('aria-pressed', String(state.paused));
+      pausedBanner.hidden = !state.paused;
+
+      stemEl.textContent = question.stem;
+
+      optionsEl.replaceChildren();
+      question.options.forEach((opt) => {
+        const label = document.createElement('label');
+        label.className = 'opt';
+        if (selected === opt.key) label.classList.add('is-selected');
+        if (state.paused) label.classList.add('is-disabled');
+
+        const input = document.createElement('input');
+        input.type = 'radio';
+        input.name = 'exam-option';
+        input.value = opt.key;
+        input.checked = selected === opt.key;
+        input.disabled = state.paused;
+
+        input.addEventListener('change', () => {
+          state = selectAnswer(state, question.id, opt.key);
+          confirmBar.hidden = true;
+          persist(state);
+          renderQuestion();
+          renderNavigator();
+        });
+
+        const keySpan = document.createElement('span');
+        keySpan.className = 'opt-key mono';
+        keySpan.textContent = `${opt.key}.`;
+
+        const textSpan = document.createElement('span');
+        textSpan.className = 'opt-text';
+        textSpan.textContent = opt.text;
+
+        label.append(input, keySpan, textSpan);
+        optionsEl.appendChild(label);
+      });
+
+      prevBtn.disabled = state.currentIndex === 0;
+      nextBtn.disabled = state.currentIndex >= total - 1;
+    };
+
+    const renderResults = () => {
+      activeView.hidden = true;
+      resultsView.hidden = false;
+      pauseBtn.hidden = true;
+
+      const score = scoreExam(state.answers, exam);
+      const unscoredCount = exam.questions.filter((q) => !q.answer?.trim()).length;
+      scoreLine.textContent = `${score.correct} / ${score.total} (${score.pct}%)`;
+      if (unscoredCount > 0) {
+        unscoredEl.hidden = false;
+        unscoredEl.textContent = `${unscoredCount} question${unscoredCount === 1 ? '' : 's'} excluded (missing answer key)`;
+      } else {
+        unscoredEl.hidden = true;
+      }
+
+      moduleBreakdown.replaceChildren();
+      const sortedModules = Object.entries(score.perModule).sort(([a], [b]) =>
+        a.localeCompare(b, undefined, { numeric: true }),
+      );
+      for (const [mod, modScore] of sortedModules) {
+        const modPct = modScore.total ? Math.round((modScore.correct / modScore.total) * 100) : 0;
+        const row = document.createElement('div');
+        row.className = 'module-row';
+
+        const code = document.createElement('span');
+        code.className = 'mono mod-code';
+        code.textContent = mod;
+
+        const bar = document.createElement('div');
+        bar.className = 'mod-bar';
+        const fill = document.createElement('i');
+        fill.style.width = `${modPct}%`;
+        bar.appendChild(fill);
+
+        const stat = document.createElement('span');
+        stat.className = 'mono mod-stat';
+        stat.textContent = `${modScore.correct}/${modScore.total} (${modPct}%)`;
+
+        row.append(code, bar, stat);
+        moduleBreakdown.appendChild(row);
+      }
+
+      const wrong = buildWrongReview(exam, state.answers);
+      reviewCount.textContent = `${wrong.length} missed`;
+      wrongReview.replaceChildren();
+
+      if (wrong.length === 0) {
+        const ok = document.createElement('p');
+        ok.className = 'all-correct mono';
+        ok.textContent = 'All keyed questions answered correctly.';
+        wrongReview.appendChild(ok);
+        return;
+      }
+
+      for (const item of wrong) {
+        const card = document.createElement('article');
+        card.className = 'wrong-item';
+
+        const meta = document.createElement('p');
+        meta.className = 'wrong-meta mono';
+        meta.textContent = `Q${item.number} · ${item.module}`;
+
+        const stem = document.createElement('p');
+        stem.className = 'wrong-stem';
+        stem.textContent = item.stem;
+
+        const yours = document.createElement('p');
+        yours.className = 'wrong-yours';
+        yours.textContent = item.selectedKey
+          ? `Your answer: ${item.selectedKey}. ${item.selectedText ?? ''}`
+          : 'Your answer: Unanswered';
+
+        const correct = document.createElement('p');
+        correct.className = 'wrong-correct';
+        correct.textContent = `Correct answer: ${item.correctKey}. ${item.correctText}`;
+
+        card.append(meta, stem, yours, correct);
+
+        if (item.explanation) {
+          const exp = document.createElement('p');
+          exp.className = 'wrong-exp';
+          exp.textContent = item.explanation;
+          card.appendChild(exp);
+        }
+
+        wrongReview.appendChild(card);
+      }
+    };
+
+    const submitExamNow = () => {
+      const remainingMs = getRemainingMs(state, Date.now());
+      state = {
+        ...state,
+        submitted: true,
+        paused: false,
+        deadline: null,
+        remainingMs,
+      };
+      confirmBar.hidden = true;
+      stopTimer();
+      persist(state);
+      updateTimerDisplay();
+      renderResults();
+    };
+
+    const move = (delta: number) => {
+      const nextIndex = Math.min(Math.max(0, state.currentIndex + delta), exam.questions.length - 1);
+      if (nextIndex === state.currentIndex) return;
+      confirmBar.hidden = true;
+      state = { ...state, currentIndex: nextIndex };
+      persist(state);
+      renderQuestion();
+      renderNavigator();
+    };
+
+    const handleTogglePause = () => {
+      confirmBar.hidden = true;
+      state = togglePauseState(state, Date.now());
+      persist(state);
+      renderQuestion();
+      startTimer();
+    };
+
+    const handleToggleFlag = () => {
+      const currentQ = exam.questions[state.currentIndex];
+      state = toggleFlag(state, currentQ.id);
+      persist(state);
+      renderQuestion();
+      renderNavigator();
+    };
+
+    pauseBtn.addEventListener('click', handleTogglePause);
+    resumeInlineBtn.addEventListener('click', handleTogglePause);
+    flagBtn.addEventListener('click', handleToggleFlag);
+    prevBtn.addEventListener('click', () => move(-1));
+    nextBtn.addEventListener('click', () => move(1));
+
+    submitBtn.addEventListener('click', () => {
+      const summary = summarizeExamProgress(exam.questions, state);
+      const unanswered = summary.total - summary.answered;
+      if (unanswered > 0 && confirmBar.hidden) {
+        confirmText.textContent = `${unanswered} unanswered question${unanswered === 1 ? '' : 's'} — submit anyway?`;
+        confirmBar.hidden = false;
+        confirmSubmitBtn.focus();
+        return;
+      }
+      submitExamNow();
+    });
+
+    confirmSubmitBtn.addEventListener('click', submitExamNow);
+    cancelSubmitBtn.addEventListener('click', () => {
+      confirmBar.hidden = true;
+    });
+
+    retakeBtn.addEventListener('click', () => {
+      try {
+        localStorage.removeItem(storageKey);
+      } catch (_) {}
+      state = createInitialRunnerState(Date.now(), EXAM_DURATION_MS);
+      persist(state);
+      pauseBtn.hidden = false;
+      resultsView.hidden = true;
+      activeView.hidden = false;
+      renderQuestion();
+      renderNavigator();
+      startTimer();
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (state.submitted || isTextInput(event.target)) return;
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        move(-1);
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        move(1);
+      } else if (event.key.toLowerCase() === 'f') {
+        event.preventDefault();
+        handleToggleFlag();
+      } else if (/^[1-9]$/.test(event.key) && !state.paused) {
+        const q = exam.questions[state.currentIndex];
+        const opt = q.options[Number(event.key) - 1];
+        if (opt) {
+          event.preventDefault();
+          state = selectAnswer(state, q.id, opt.key);
+          confirmBar.hidden = true;
+          persist(state);
+          renderQuestion();
+          renderNavigator();
+        }
+      }
+    });
+
+    if (state.submitted) {
+      updateTimerDisplay();
+      renderResults();
+    } else {
+      renderQuestion();
+      renderNavigator();
+      startTimer();
+    }
+  });
+</script>
+
+<style>
+  .exam-runner {
+    max-width: var(--maxw);
+    margin: 0 auto;
+  }
+
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s3);
+    padding-bottom: var(--s4);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .topbar-left {
+    display: flex;
+    align-items: center;
+    gap: var(--s3);
+    min-width: 0;
+  }
+
+  .back {
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    text-decoration: none;
+    color: var(--mut);
+    flex: 0 0 auto;
+  }
+
+  .back:hover {
+    color: var(--fg);
+    border-color: var(--dim);
+  }
+
+  .exam-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .day {
+    font-size: 0.72rem;
+    color: var(--dim);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: var(--s3);
+    flex: 0 0 auto;
+  }
+
+  .pause-btn {
+    min-height: 44px;
+    padding: 0 var(--s3);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--mut);
+    font-size: 0.76rem;
+    cursor: pointer;
+  }
+
+  .pause-btn:hover {
+    color: var(--fg);
+    background: var(--surface);
+  }
+
+  .timer {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s2);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--fg);
+    white-space: nowrap;
+  }
+
+  .timer.is-paused .live-dot {
+    background: var(--dim);
+    box-shadow: none;
+  }
+
+  .timer.is-low {
+    color: var(--accent);
+  }
+
+  .q-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s3);
+    margin-top: var(--s5);
+  }
+
+  .q-meta {
+    display: flex;
+    align-items: center;
+    gap: var(--s2);
+  }
+
+  .q-progress {
+    font-size: 0.85rem;
+    color: var(--mut);
+  }
+
+  .chip {
+    font-size: 0.72rem;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 2px 6px;
+    color: var(--mut);
+  }
+
+  .flag-btn {
+    min-height: 44px;
+    padding: 0 var(--s3);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--mut);
+    font-size: 0.78rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s1);
+  }
+
+  .flag-btn.is-flagged {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .paused-banner {
+    margin-top: var(--s4);
+    padding: var(--s3) var(--s4);
+    border: 1px dashed var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s3);
+  }
+
+  .paused-banner p {
+    margin: 0;
+    font-size: 0.82rem;
+    color: var(--mut);
+  }
+
+  .stem {
+    margin: var(--s4) 0 0;
+    font-size: clamp(1.1rem, 2.8vw, 1.35rem);
+    line-height: 1.45;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+  }
+
+  .options {
+    display: grid;
+    gap: var(--s2);
+    margin-top: var(--s4);
+  }
+
+  .options :global(.opt) {
+    min-height: 44px;
+    display: flex;
+    align-items: flex-start;
+    gap: var(--s3);
+    padding: var(--s3);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    cursor: pointer;
+    overflow-wrap: anywhere;
+  }
+
+  .options :global(.opt:hover) {
+    border-color: var(--dim);
+  }
+
+  .options :global(.opt.is-selected) {
+    border-color: var(--fg);
+    background: var(--surface);
+  }
+
+  .options :global(.opt.is-disabled) {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .options :global(.opt input) {
+    width: 1.1rem;
+    height: 1.1rem;
+    margin-top: 2px;
+    flex: 0 0 auto;
+    accent-color: var(--fg);
+  }
+
+  .options :global(.opt-key) {
+    color: var(--mut);
+    font-size: 0.82rem;
+    margin-top: 2px;
+    flex: 0 0 auto;
+  }
+
+  .confirm-bar {
+    margin-top: var(--s4);
+    padding: var(--s3) var(--s4);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--accent);
+    border-radius: var(--radius);
+    background: var(--surface);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s3);
+  }
+
+  .confirm-bar p {
+    margin: 0;
+    font-size: 0.82rem;
+    color: var(--fg);
+  }
+
+  .confirm-actions {
+    display: flex;
+    gap: var(--s2);
+  }
+
+  .navigator {
+    margin-top: var(--s5);
+    padding-top: var(--s4);
+    border-top: 1px solid var(--line);
+  }
+
+  .nav-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s3);
+    margin-bottom: var(--s3);
+  }
+
+  .nav-summary {
+    font-size: 0.74rem;
+    color: var(--mut);
+  }
+
+  .nav-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+    gap: var(--s2);
+    max-height: 210px;
+    overflow-y: auto;
+    padding: 2px;
+  }
+
+  .nav-grid :global(.nav-cell) {
+    position: relative;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--mut);
+    font-size: 0.76rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nav-grid :global(.nav-cell.is-answered) {
+    background: var(--surface);
+    color: var(--fg);
+    border-color: var(--dim);
+  }
+
+  .nav-grid :global(.nav-cell.is-flagged) {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .nav-grid :global(.nav-cell.is-flagged::after) {
+    content: '';
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .nav-grid :global(.nav-cell.is-current) {
+    background: var(--fg);
+    color: var(--bg);
+    border-color: var(--fg);
+    font-weight: 700;
+  }
+
+  .exfoot {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.2fr;
+    gap: var(--s2);
+    margin-top: var(--s5);
+    padding-top: var(--s4);
+    border-top: 1px solid var(--line);
+  }
+
+  .btn {
+    min-height: 44px;
+    padding: var(--s2) var(--s3);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--fg);
+    font: 600 0.88rem var(--font-sans);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  .btn:hover:not(:disabled) {
+    border-color: var(--dim);
+    background: var(--surface);
+  }
+
+  .btn:disabled {
+    color: var(--dim);
+    cursor: default;
+  }
+
+  .btn.pri {
+    background: var(--fg);
+    color: var(--bg);
+    border-color: var(--fg);
+  }
+
+  .btn.pri:hover:not(:disabled) {
+    opacity: 0.92;
+    background: var(--fg);
+  }
+
+  .keys {
+    margin: var(--s3) 0 0;
+    text-align: center;
+    font-size: 0.68rem;
+    color: var(--dim);
+  }
+
+  .results {
+    margin-top: var(--s5);
+  }
+
+  .results-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+    justify-content: space-between;
+    gap: var(--s4);
+    padding-bottom: var(--s4);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .score-line {
+    margin: var(--s2) 0 0;
+    font-size: clamp(1.5rem, 4vw, 2rem);
+  }
+
+  .unscored {
+    margin: var(--s2) 0 0;
+    color: var(--mut);
+    font-size: 0.78rem;
+  }
+
+  .results-actions {
+    display: flex;
+    gap: var(--s2);
+  }
+
+  .breakdown-block,
+  .review-block {
+    margin-top: var(--s6);
+  }
+
+  .module-list {
+    margin-top: var(--s3);
+    border-top: 1px solid var(--line);
+  }
+
+  .module-list :global(.module-row) {
+    display: grid;
+    grid-template-columns: 4.5ch 1fr auto;
+    align-items: center;
+    gap: var(--s3);
+    padding: var(--s3) 0;
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .module-list :global(.mod-code) {
+    font-size: 0.82rem;
+  }
+
+  .module-list :global(.mod-bar) {
+    height: 6px;
+    background: var(--line-soft);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .module-list :global(.mod-bar i) {
+    display: block;
+    height: 100%;
+    background: var(--fg);
+  }
+
+  .module-list :global(.mod-stat) {
+    font-size: 0.78rem;
+    color: var(--mut);
+  }
+
+  .review-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s3);
+  }
+
+  .review-count {
+    font-size: 0.78rem;
+    color: var(--mut);
+  }
+
+  .wrong-list {
+    margin-top: var(--s3);
+    display: grid;
+    gap: var(--s4);
+  }
+
+  .wrong-list :global(.wrong-item) {
+    padding: var(--s4);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--accent);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  .wrong-list :global(.wrong-meta) {
+    margin: 0;
+    font-size: 0.74rem;
+    color: var(--mut);
+  }
+
+  .wrong-list :global(.wrong-stem) {
+    margin: var(--s2) 0 0;
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .wrong-list :global(.wrong-yours) {
+    margin: var(--s3) 0 0;
+    font-size: 0.88rem;
+    color: var(--accent);
+  }
+
+  .wrong-list :global(.wrong-correct) {
+    margin: var(--s1) 0 0;
+    font-size: 0.88rem;
+    color: var(--fg);
+    font-weight: 600;
+  }
+
+  .wrong-list :global(.wrong-exp) {
+    margin: var(--s2) 0 0;
+    font-size: 0.86rem;
+    color: var(--mut);
+  }
+
+  .wrong-list :global(.all-correct) {
+    padding: var(--s4);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    color: var(--mut);
+  }
+
+  .empty {
+    margin: var(--s5) 0;
+    padding: var(--s5);
+    color: var(--mut);
+    border: 1px dashed var(--line);
+    border-radius: var(--radius);
+    background-image: radial-gradient(var(--line) 1px, transparent 1px);
+    background-size: 14px 14px;
+  }
+
+  .empty p {
+    margin: 0 0 var(--s3);
+  }
+
+  .back-link {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.82rem;
+  }
+
+  @media (max-width: 480px) {
+    .topbar {
+      flex-wrap: wrap;
+    }
+
+    .exfoot {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .exfoot [data-submit] {
+      grid-column: 1 / -1;
+    }
+  }
+</style>
