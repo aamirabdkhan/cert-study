@@ -1,6 +1,7 @@
 ---
 import '../styles/tokens.css';
 import '../styles/base.css';
+import 'katex/dist/katex.min.css';
 import ThemeToggle from '../components/ThemeToggle.astro';
 
 interface Props {
@@ -29,5 +30,24 @@ const { title, description } = Astro.props;
     <slot name="nav" />
     <main class="wrap"><slot /></main>
     <ThemeToggle />
+    <script is:inline>
+      // Copy buttons on code blocks + image lightbox (per-viewer, progressive).
+      document.querySelectorAll('main pre').forEach((pre) => {
+        const btn = document.createElement('button');
+        btn.className = 'copy-btn'; btn.type = 'button'; btn.textContent = 'copy';
+        btn.addEventListener('click', async () => {
+          try { await navigator.clipboard.writeText(pre.innerText); btn.textContent = 'copied'; setTimeout(() => (btn.textContent = 'copy'), 1200); } catch (_) {}
+        });
+        pre.appendChild(btn);
+      });
+      document.querySelectorAll('main article img, main .wrap img').forEach((img) => {
+        img.addEventListener('click', () => {
+          const o = document.createElement('div'); o.className = 'lightbox-overlay';
+          const big = document.createElement('img'); big.src = img.currentSrc || img.src; big.alt = img.alt || '';
+          o.appendChild(big); o.addEventListener('click', () => o.remove());
+          document.body.appendChild(o);
+        });
+      });
+    </script>
   </body>
 </html>
