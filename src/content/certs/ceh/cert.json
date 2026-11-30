@@ -1,0 +1,39 @@
+{
+  "id": "ceh",
+  "code": "312-50",
+  "title": "CEH v13",
+  "subtitle": "Certified Ethical Hacker",
+  "modules": [
+    { "code": "M01", "title": "Introduction to Ethical Hacking", "slug": "m01-introduction" },
+    { "code": "M02", "title": "Footprinting and Reconnaissance", "slug": "m02-footprinting" },
+    { "code": "M03", "title": "Scanning Networks" },
+    { "code": "M04", "title": "Enumeration" },
+    { "code": "M05", "title": "Vulnerability Analysis" },
+    { "code": "M06", "title": "System Hacking" },
+    { "code": "M07", "title": "Malware Threats" },
+    { "code": "M08", "title": "Sniffing" },
+    { "code": "M09", "title": "Social Engineering" },
+    { "code": "M10", "title": "Denial-of-Service" },
+    { "code": "M11", "title": "Session Hijacking" },
+    { "code": "M12", "title": "Evading IDS, Firewalls and Honeypots" },
+    { "code": "M13", "title": "Hacking Web Servers" },
+    { "code": "M14", "title": "Hacking Web Applications" },
+    { "code": "M15", "title": "SQL Injection" },
+    { "code": "M16", "title": "Hacking Wireless Networks" },
+    { "code": "M17", "title": "Hacking Mobile Platforms" },
+    { "code": "M18", "title": "IoT and OT Hacking" },
+    { "code": "M19", "title": "Cloud Computing" },
+    { "code": "M20", "title": "Cryptography" }
+  ],
+  "blueprint": [
+    { "domain": "Information Security and Ethical Hacking Overview", "weight": 6 },
+    { "domain": "Reconnaissance Techniques", "weight": 21 },
+    { "domain": "System Hacking Phases and Attack Techniques", "weight": 17 },
+    { "domain": "Network and Perimeter Hacking", "weight": 14 },
+    { "domain": "Web Application Hacking", "weight": 16 },
+    { "domain": "Wireless Network Hacking", "weight": 6 },
+    { "domain": "Mobile, IoT, and OT Hacking", "weight": 8 },
+    { "domain": "Cloud Computing", "weight": 6 },
+    { "domain": "Cryptography", "weight": 6 }
+  ]
+}
