@@ -1,0 +1,696 @@
+---
+interface Props {
+  configured: boolean;
+  supabaseUrl: string;
+  supabaseAnonKey: string;
+}
+
+const { configured, supabaseUrl, supabaseAnonKey } = Astro.props;
+---
+
+<section
+  class="admin"
+  data-admin
+  data-configured={configured ? 'true' : 'false'}
+  data-supabase-url={configured ? supabaseUrl : ''}
+  data-supabase-anon-key={configured ? supabaseAnonKey : ''}
+>
+  <header class="head">
+    <p class="lbl">Admin · Publish Control</p>
+    <h1>Publish manifest</h1>
+    <p class="sub">
+      Toggle which certifications and notes ship in production, then trigger a site rebuild.
+    </p>
+  </header>
+
+  {!configured ? (
+    <div class="unconfigured" data-unconfigured>
+      <p class="unconfigured-title">Admin not configured — see <code>docs/P4-SETUP.md</code>.</p>
+      <p class="unconfigured-body">
+        Set these environment variables in Vercel (or local <code>.env</code>), then redeploy:
+      </p>
+      <ul class="env-list mono">
+        <li>SUPABASE_URL</li>
+        <li>SUPABASE_ANON_KEY</li>
+        <li>ADMIN_EMAIL</li>
+        <li>DEPLOY_HOOK_URL</li>
+      </ul>
+    </div>
+  ) : (
+    <>
+      <div class="panel" data-view="loading">
+        <p class="mono status-msg">Checking session…</p>
+      </div>
+
+      <div class="panel" data-view="signin" hidden>
+        <p class="lbl">Magic-link sign-in</p>
+        <p class="hint">Enter your admin email to receive a one-time sign-in link.</p>
+        <form class="login-form" data-login-form>
+          <label class="field">
+            <span class="lbl">Email</span>
+            <input
+              type="email"
+              name="email"
+              required
+              autocomplete="email"
+              inputmode="email"
+              placeholder="you@example.com"
+              data-email-input
+            />
+          </label>
+          <button class="btn pri" type="submit" data-login-submit>Send magic link</button>
+        </form>
+        <p class="mono status-msg" data-login-status aria-live="polite"></p>
+      </div>
+
+      <div class="panel" data-view="unauthorized" hidden>
+        <p class="lbl">Access restricted</p>
+        <p class="unauth-msg" data-unauth-message></p>
+        <button class="btn" type="button" data-signout-unauth>Sign out</button>
+      </div>
+
+      <div class="dashboard" data-view="dashboard" hidden>
+        <div class="toolbar">
+          <div class="session-meta">
+            <span class="mono email" data-admin-email></span>
+            <span class="mono summary" data-summary></span>
+          </div>
+          <div class="toolbar-actions">
+            <button class="btn pri" type="button" data-rebuild>Rebuild</button>
+            <button class="btn" type="button" data-signout>Sign out</button>
+          </div>
+        </div>
+
+        <p class="mono status-msg" data-action-status aria-live="polite"></p>
+
+        <div class="filters">
+          <div class="tabs" role="group" aria-label="Filter content type">
+            <button type="button" class="tab mono is-active" data-kind-filter="all" aria-pressed="true">
+              All
+            </button>
+            <button type="button" class="tab mono" data-kind-filter="cert" aria-pressed="false">
+              Certs
+            </button>
+            <button type="button" class="tab mono" data-kind-filter="note" aria-pressed="false">
+              Notes
+            </button>
+          </div>
+          <input
+            type="search"
+            class="search"
+            placeholder="Filter slugs or titles…"
+            aria-label="Filter slugs or titles"
+            data-search
+          />
+        </div>
+
+        <ul class="slug-list" data-slug-list></ul>
+      </div>
+    </>
+  )}
+</section>
+
+<script>
+  import { createClient, type Session } from '@supabase/supabase-js';
+  import {
+    fetchPublishedMap,
+    mergePublishState,
+    setSlugPublished,
+    type ContentSlugItem,
+  } from '../lib/admin.ts';
+
+  type KindFilter = 'all' | 'cert' | 'note';
+
+  interface SessionResponse {
+    authorized: boolean;
+    email?: string;
+    deployHookConfigured?: boolean;
+    catalog?: ContentSlugItem[];
+    code?: string;
+    error?: string;
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-admin]').forEach((root) => {
+    if (root.dataset.configured !== 'true') return;
+
+    const supabaseUrl = root.dataset.supabaseUrl ?? '';
+    const supabaseAnonKey = root.dataset.supabaseAnonKey ?? '';
+    if (!supabaseUrl || !supabaseAnonKey) return;
+
+    const supabase = createClient(supabaseUrl, supabaseAnonKey);
+
+    const loadingView = root.querySelector<HTMLElement>('[data-view="loading"]')!;
+    const signinView = root.querySelector<HTMLElement>('[data-view="signin"]')!;
+    const unauthView = root.querySelector<HTMLElement>('[data-view="unauthorized"]')!;
+    const dashboardView = root.querySelector<HTMLElement>('[data-view="dashboard"]')!;
+
+    const loginForm = root.querySelector<HTMLFormElement>('[data-login-form]')!;
+    const emailInput = root.querySelector<HTMLInputElement>('[data-email-input]')!;
+    const loginSubmit = root.querySelector<HTMLButtonElement>('[data-login-submit]')!;
+    const loginStatus = root.querySelector<HTMLElement>('[data-login-status]')!;
+
+    const unauthMessage = root.querySelector<HTMLElement>('[data-unauth-message]')!;
+    const signoutUnauthBtn = root.querySelector<HTMLButtonElement>('[data-signout-unauth]')!;
+
+    const adminEmailEl = root.querySelector<HTMLElement>('[data-admin-email]')!;
+    const summaryEl = root.querySelector<HTMLElement>('[data-summary]')!;
+    const rebuildBtn = root.querySelector<HTMLButtonElement>('[data-rebuild]')!;
+    const signoutBtn = root.querySelector<HTMLButtonElement>('[data-signout]')!;
+    const actionStatus = root.querySelector<HTMLElement>('[data-action-status]')!;
+    const searchInput = root.querySelector<HTMLInputElement>('[data-search]')!;
+    const kindButtons = [...root.querySelectorAll<HTMLButtonElement>('[data-kind-filter]')];
+    const slugList = root.querySelector<HTMLUListElement>('[data-slug-list]')!;
+
+    let currentSession: Session | null = null;
+    let currentItems: ContentSlugItem[] = [];
+    let deployHookConfigured = false;
+    let kindFilter: KindFilter = 'all';
+    let searchQuery = '';
+    let verifySeq = 0;
+
+    const showView = (target: 'loading' | 'signin' | 'unauthorized' | 'dashboard') => {
+      loadingView.hidden = target !== 'loading';
+      signinView.hidden = target !== 'signin';
+      unauthView.hidden = target !== 'unauthorized';
+      dashboardView.hidden = target !== 'dashboard';
+    };
+
+    const setStatus = (el: HTMLElement, message: string, isError = false) => {
+      el.textContent = message;
+      el.classList.toggle('is-error', isError);
+    };
+
+    const renderList = () => {
+      const certPublishedMap = new Map<string, boolean>();
+      for (const item of currentItems) {
+        if (item.kind === 'cert') certPublishedMap.set(item.certId, item.published);
+      }
+
+      const publishedCount = currentItems.filter((item) => item.published).length;
+      summaryEl.textContent = `${publishedCount} published · ${currentItems.length} total`;
+
+      const query = searchQuery.trim().toLowerCase();
+      const visible = currentItems.filter((item) => {
+        if (kindFilter !== 'all' && item.kind !== kindFilter) return false;
+        if (!query) return true;
+        return (
+          item.slug.toLowerCase().includes(query) ||
+          item.title.toLowerCase().includes(query) ||
+          (item.subtitle?.toLowerCase().includes(query) ?? false)
+        );
+      });
+
+      slugList.replaceChildren();
+
+      if (visible.length === 0) {
+        const empty = document.createElement('li');
+        empty.className = 'empty-row mono';
+        empty.textContent = 'No matching slugs.';
+        slugList.appendChild(empty);
+        return;
+      }
+
+      for (const item of visible) {
+        const li = document.createElement('li');
+        li.className = 'slug-row';
+        if (item.kind === 'cert') li.classList.add('is-cert');
+
+        const info = document.createElement('div');
+        info.className = 'slug-info';
+
+        const top = document.createElement('div');
+        top.className = 'slug-top';
+
+        const kind = document.createElement('span');
+        kind.className = 'lbl kind-tag';
+        kind.textContent = item.kind;
+
+        const title = document.createElement('span');
+        title.className = 'slug-title';
+        title.textContent = item.title;
+
+        top.append(kind, title);
+
+        const meta = document.createElement('div');
+        meta.className = 'slug-meta mono';
+        meta.textContent = item.slug;
+
+        if (item.kind === 'note' && item.published && certPublishedMap.get(item.certId) === false) {
+          const warn = document.createElement('span');
+          warn.className = 'parent-warn';
+          warn.textContent = ' · cert unpublished';
+          meta.appendChild(warn);
+        }
+
+        info.append(top, meta);
+
+        const toggle = document.createElement('button');
+        toggle.type = 'button';
+        toggle.className = 'toggle mono';
+        toggle.setAttribute('role', 'switch');
+        toggle.setAttribute('aria-checked', item.published ? 'true' : 'false');
+        toggle.setAttribute('aria-label', `${item.published ? 'Unpublish' : 'Publish'} ${item.slug}`);
+        toggle.classList.toggle('is-published', item.published);
+        toggle.textContent = item.published ? 'Published' : 'Draft';
+
+        toggle.addEventListener('click', async () => {
+          const nextPublished = !item.published;
+          toggle.disabled = true;
+          item.published = nextPublished;
+          renderList();
+          setStatus(actionStatus, `Saving ${item.slug}…`);
+
+          try {
+            await setSlugPublished(supabase, item.slug, nextPublished);
+            setStatus(
+              actionStatus,
+              `${item.slug} → ${nextPublished ? 'published' : 'draft'}. Click Rebuild to ship.`,
+            );
+          } catch (err) {
+            item.published = !nextPublished;
+            renderList();
+            setStatus(
+              actionStatus,
+              err instanceof Error ? err.message : `Failed to update ${item.slug}.`,
+              true,
+            );
+          }
+        });
+
+        li.append(info, toggle);
+        slugList.appendChild(li);
+      }
+    };
+
+    const loadAdminSession = async (session: Session | null) => {
+      const seq = ++verifySeq;
+      currentSession = session;
+
+      if (!session) {
+        currentItems = [];
+        showView('signin');
+        return;
+      }
+
+      showView('loading');
+      try {
+        const res = await fetch('/api/admin/session', {
+          headers: { Authorization: `Bearer ${session.access_token}` },
+        });
+        const payload = (await res.json()) as SessionResponse;
+        if (seq !== verifySeq) return;
+
+        if (res.status === 401) {
+          await supabase.auth.signOut();
+          showView('signin');
+          setStatus(loginStatus, payload.error ?? 'Session expired. Sign in again.', true);
+          return;
+        }
+
+        if (!res.ok || !payload.authorized) {
+          unauthMessage.textContent = payload.error ?? 'Not authorized.';
+          showView('unauthorized');
+          return;
+        }
+
+        deployHookConfigured = Boolean(payload.deployHookConfigured);
+        adminEmailEl.textContent = payload.email ?? session.user.email ?? '';
+
+        const publishedMap = await fetchPublishedMap(supabase);
+        if (seq !== verifySeq) return;
+
+        const rows = [...publishedMap.entries()].map(([slug, published]) => ({ slug, published }));
+        currentItems = mergePublishState(payload.catalog ?? [], rows);
+        setStatus(
+          actionStatus,
+          deployHookConfigured
+            ? 'Ready.'
+            : 'DEPLOY_HOOK_URL is not configured — Rebuild disabled until set.',
+        );
+        renderList();
+        showView('dashboard');
+      } catch (err) {
+        if (seq !== verifySeq) return;
+        unauthMessage.textContent =
+          err instanceof Error ? err.message : 'Unable to verify admin session.';
+        showView('unauthorized');
+      }
+    };
+
+    loginForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const email = emailInput.value.trim();
+      if (!email) return;
+
+      loginSubmit.disabled = true;
+      setStatus(loginStatus, 'Sending magic link…');
+      try {
+        const { error } = await supabase.auth.signInWithOtp({
+          email,
+          options: { emailRedirectTo: `${window.location.origin}/admin` },
+        });
+        if (error) {
+          setStatus(loginStatus, error.message, true);
+        } else {
+          setStatus(loginStatus, `Magic link sent to ${email}. Open it on this device.`);
+        }
+      } catch (err) {
+        setStatus(
+          loginStatus,
+          err instanceof Error ? err.message : 'Failed to send magic link.',
+          true,
+        );
+      } finally {
+        loginSubmit.disabled = false;
+      }
+    });
+
+    const handleSignOut = async () => {
+      await supabase.auth.signOut();
+      setStatus(loginStatus, 'Signed out.');
+      showView('signin');
+    };
+
+    signoutBtn.addEventListener('click', handleSignOut);
+    signoutUnauthBtn.addEventListener('click', handleSignOut);
+
+    rebuildBtn.addEventListener('click', async () => {
+      if (!currentSession) return;
+      if (!deployHookConfigured) {
+        setStatus(actionStatus, 'DEPLOY_HOOK_URL is not configured — see docs/P4-SETUP.md.', true);
+        return;
+      }
+
+      rebuildBtn.disabled = true;
+      setStatus(actionStatus, 'Triggering Vercel rebuild…');
+      try {
+        const res = await fetch('/api/admin/rebuild', {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${currentSession.access_token}` },
+        });
+        const payload = (await res.json()) as { ok?: boolean; status?: number; error?: string };
+        if (!res.ok || !payload.ok) {
+          setStatus(actionStatus, payload.error ?? 'Rebuild request failed.', true);
+        } else {
+          setStatus(actionStatus, `Rebuild triggered (HTTP ${payload.status ?? 200}).`);
+        }
+      } catch (err) {
+        setStatus(
+          actionStatus,
+          err instanceof Error ? err.message : 'Network error triggering rebuild.',
+          true,
+        );
+      } finally {
+        rebuildBtn.disabled = false;
+      }
+    });
+
+    kindButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        kindFilter = (btn.dataset.kindFilter as KindFilter) ?? 'all';
+        kindButtons.forEach((other) => {
+          const active = other === btn;
+          other.classList.toggle('is-active', active);
+          other.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        renderList();
+      });
+    });
+
+    searchInput.addEventListener('input', () => {
+      searchQuery = searchInput.value;
+      renderList();
+    });
+
+    supabase.auth.onAuthStateChange((_event, session) => {
+      void loadAdminSession(session);
+    });
+
+    void supabase.auth.getSession().then(({ data }) => loadAdminSession(data.session));
+  });
+</script>
+
+<style>
+  .admin {
+    display: grid;
+    gap: var(--s5);
+  }
+
+  .head {
+    padding-bottom: var(--s4);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .head h1 {
+    margin: var(--s2) 0 var(--s2);
+  }
+
+  .sub {
+    margin: 0;
+    color: var(--mut);
+  }
+
+  .unconfigured,
+  .panel {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: var(--s5) var(--s4);
+    background: var(--surface);
+  }
+
+  .unconfigured-title {
+    margin: 0 0 var(--s2);
+    font-family: var(--font-display);
+    font-weight: 650;
+  }
+
+  .unconfigured-body {
+    margin: 0 0 var(--s3);
+    color: var(--mut);
+  }
+
+  .env-list {
+    margin: 0;
+    padding-left: 1.25rem;
+    font-size: 0.85rem;
+    display: grid;
+    gap: var(--s1);
+  }
+
+  .hint,
+  .unauth-msg {
+    margin: var(--s2) 0 var(--s4);
+    color: var(--mut);
+    overflow-wrap: anywhere;
+  }
+
+  .login-form {
+    display: grid;
+    gap: var(--s3);
+  }
+
+  .field {
+    display: grid;
+    gap: var(--s2);
+  }
+
+  input[type='email'],
+  .search {
+    width: 100%;
+    min-height: 44px;
+    padding: var(--s2) var(--s3);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--bg);
+    color: var(--fg);
+    font: inherit;
+  }
+
+  .btn {
+    min-height: 44px;
+    padding: var(--s2) var(--s4);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--fg);
+    font: 600 0.9rem var(--font-sans);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .btn.pri {
+    border-color: var(--fg);
+  }
+
+  .btn:disabled {
+    opacity: 0.55;
+    cursor: default;
+  }
+
+  .status-msg {
+    margin: var(--s3) 0 0;
+    font-size: 0.8rem;
+    color: var(--mut);
+    min-height: 1.2em;
+    overflow-wrap: anywhere;
+  }
+
+  .status-msg.is-error {
+    color: var(--accent);
+  }
+
+  .dashboard {
+    display: grid;
+    gap: var(--s4);
+  }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s3);
+    padding-bottom: var(--s3);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .session-meta {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .email {
+    font-size: 0.82rem;
+    overflow-wrap: anywhere;
+  }
+
+  .summary {
+    font-size: 0.76rem;
+    color: var(--mut);
+  }
+
+  .toolbar-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+  }
+
+  .filters {
+    display: grid;
+    gap: var(--s3);
+  }
+
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+  }
+
+  .tab {
+    min-height: 44px;
+    padding: var(--s2) var(--s3);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--mut);
+    font-size: 0.78rem;
+    cursor: pointer;
+  }
+
+  .tab.is-active {
+    border-color: var(--accent-2);
+    background: var(--surface);
+    color: var(--fg);
+  }
+
+  .slug-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .slug-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s3);
+    padding: var(--s3) 0;
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .slug-row.is-cert {
+    border-bottom-color: var(--line);
+  }
+
+  .slug-info {
+    min-width: 0;
+    display: grid;
+    gap: 4px;
+  }
+
+  .slug-top {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: var(--s2);
+  }
+
+  .kind-tag {
+    flex: 0 0 auto;
+  }
+
+  .slug-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  .slug-meta {
+    font-size: 0.76rem;
+    color: var(--mut);
+    overflow-wrap: anywhere;
+  }
+
+  .parent-warn {
+    color: var(--accent);
+  }
+
+  .toggle {
+    flex: 0 0 auto;
+    min-height: 44px;
+    min-width: 96px;
+    padding: var(--s2) var(--s3);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--mut);
+    font-size: 0.78rem;
+    cursor: pointer;
+  }
+
+  .toggle.is-published {
+    border-color: var(--accent-2);
+    background: var(--surface);
+    color: var(--fg);
+  }
+
+  .toggle:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+
+  .empty-row {
+    padding: var(--s5) 0;
+    color: var(--mut);
+    font-size: 0.85rem;
+  }
+
+  @media (min-width: 600px) {
+    .filters {
+      grid-template-columns: auto 1fr;
+      align-items: center;
+    }
+  }
+</style>

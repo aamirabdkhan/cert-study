@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import AdminPanel from '../../components/AdminPanel.astro';
+import { getPublicSupabaseConfig } from '../../lib/admin.ts';
+
+const publicConfig = getPublicSupabaseConfig();
+---
+
+<Base title="Admin" description="Manage published certifications and notes.">
+  <Nav slot="nav" />
+  <AdminPanel
+    configured={publicConfig !== null}
+    supabaseUrl={publicConfig?.url ?? ''}
+    supabaseAnonKey={publicConfig?.anonKey ?? ''}
+  />
+</Base>
