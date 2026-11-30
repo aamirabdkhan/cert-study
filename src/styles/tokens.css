@@ -7,6 +7,8 @@
 :root {
   /* accent — defined once, same in both themes (punctuation, not a surface) */
   --accent: #e2362f;
+  /* secondary accent — technical/annotation tint for sub-heading hierarchy only */
+  --accent-2: #2b6a8a;
 
   /* light (warm paper) */
   --bg: #f3efe6;
@@ -38,6 +40,7 @@
     --dim: #5e6b7d;
     --line: #273040;
     --line-soft: #1c2430;
+    --accent-2: #7fb6d6;
   }
 }
 
@@ -50,4 +53,5 @@
   --dim: #5e6b7d;
   --line: #273040;
   --line-soft: #1c2430;
+  --accent-2: #7fb6d6;
 }

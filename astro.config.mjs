@@ -38,7 +38,7 @@ const wikilinkIndex = buildWikilinkIndex();
 
 // https://astro.build/config
 export default defineConfig({
-  site: process.env.SITE_URL || 'https://cert-study.vercel.app',
+  site: process.env.SITE_URL || 'https://cert-study-plum.vercel.app',
   output: 'static',
   adapter: vercel({ webAnalytics: { enabled: true } }),
   integrations: [sitemap()],

@@ -44,7 +44,8 @@ hr, .rule { border: 0; height: 1px; background: var(--line); margin: var(--s5) 0
 .callout { border: 1px solid var(--line); border-left: 3px solid var(--mut); border-radius: var(--radius); padding: var(--s3) var(--s4); margin: var(--s4) 0; background: var(--surface); }
 .callout-warning, .callout-caution, .callout-important, .callout-danger, .callout-error, .callout-bug, .callout-fail, .callout-failure { border-left-color: var(--accent); }
 
-pre.astro-code, pre[class*="shiki"] { position: relative; overflow-x: auto; padding: var(--s4); border: 1px solid var(--line); border-radius: var(--radius); font-size: 0.86rem; }
+pre.astro-code, pre[class*="shiki"] { position: relative; padding: var(--s5) var(--s4) var(--s4); border: 1px solid var(--line); border-radius: var(--radius); font-size: 0.86rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+pre.astro-code code, pre[class*="shiki"] code { white-space: pre-wrap; }
 :root[data-theme="dark"] .astro-code, :root[data-theme="dark"] .astro-code span { color: var(--shiki-dark) !important; background-color: var(--shiki-dark-bg) !important; }
 .copy-btn { position: absolute; top: var(--s2); right: var(--s2); font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mut); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 2px 7px; cursor: pointer; min-height: 28px; }
 
@@ -55,9 +56,10 @@ article img { max-width: 100%; height: auto; border-radius: var(--radius); curso
 /* --- note reading (mobile-first legibility) --- */
 article { font-size: 1.02rem; line-height: 1.72; }
 article > * + * { margin-top: var(--s4); }
-article h2 { font-size: 1.35rem; margin-top: var(--s6); }
-article h3 { font-size: 1.12rem; margin-top: var(--s5); }
-article h4 { font-size: 1rem; margin-top: var(--s5); color: var(--mut); font-family: var(--font-mono); letter-spacing: 0.02em; }
+/* color-coded heading hierarchy: fg major → accent-2 subsection → mono-muted label */
+article h2 { font-size: 1.5rem; margin-top: var(--s7); padding-bottom: var(--s2); border-bottom: 1px solid var(--line); color: var(--fg); }
+article h3 { font-size: 1.2rem; margin-top: var(--s6); color: var(--accent-2); }
+article h4 { font-size: 0.82rem; margin-top: var(--s5); color: var(--mut); font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; }
 article p { margin: 0; overflow-wrap: break-word; }
 article ul, article ol { margin: 0; padding-left: 1.3em; }
 article li + li { margin-top: var(--s2); }
