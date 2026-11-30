@@ -1,0 +1,33 @@
+---
+// Per-viewer light/dark toggle. localStorage is a convenience; wrapped in try/catch.
+---
+<button id="theme-toggle" class="lbl" aria-label="Toggle light/dark theme" type="button">
+  <span class="live-dot" aria-hidden="true"></span> theme
+</button>
+
+<style>
+  #theme-toggle {
+    position: fixed; bottom: var(--s4); right: var(--s4);
+    display: inline-flex; align-items: center; gap: var(--s2);
+    background: var(--surface); color: var(--mut);
+    border: 1px solid var(--line); border-radius: 999px;
+    padding: var(--s2) var(--s3); cursor: pointer; min-height: 44px;
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const btn = document.getElementById('theme-toggle');
+    if (!btn) return;
+    const current = () => {
+      const t = document.documentElement.dataset.theme;
+      if (t) return t;
+      return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    };
+    btn.addEventListener('click', () => {
+      const next = current() === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem('theme', next); } catch (_) {}
+    });
+  })();
+</script>

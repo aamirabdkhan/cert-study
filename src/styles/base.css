@@ -1,0 +1,37 @@
+/* Base typography & primitives for The Annotated Notebook. */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
+h1 { font-size: clamp(1.9rem, 5vw, 2.6rem); }
+h2 { font-size: 1.5rem; margin-top: var(--s7); }
+h3 { font-size: 1.2rem; margin-top: var(--s6); }
+
+a { color: inherit; text-decoration: underline; text-underline-offset: 2px; text-decoration-color: var(--dim); }
+a:hover { text-decoration-color: var(--fg); }
+
+.mono { font-family: var(--font-mono); }
+.lbl { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--mut); }
+
+/* hairline rules, not cards */
+hr, .rule { border: 0; height: 1px; background: var(--line); margin: var(--s5) 0; }
+
+/* the one accent — punctuation only */
+.live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); display: inline-block; box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 16%, transparent); }
+.broken-link { color: var(--accent); text-decoration: line-through; text-decoration-thickness: 1px; cursor: not-allowed; }
+
+/* layout */
+.wrap { max-width: var(--maxw); margin: 0 auto; padding: var(--s5) var(--s4); }
+
+/* accessibility */
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
