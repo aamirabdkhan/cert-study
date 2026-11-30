@@ -1,0 +1,26 @@
+---
+import Base from '../../../layouts/Base.astro';
+import MissReview from '../../../components/MissReview.astro';
+import { allCertIds, loadCert } from '../../../lib/certs.ts';
+import { loadMissLog } from '../../../lib/misslog.ts';
+
+export function getStaticPaths() {
+  return allCertIds().map((cert) => ({ params: { cert } }));
+}
+
+const { cert } = Astro.params;
+const manifest = loadCert(cert!);
+const cards = loadMissLog(cert!);
+---
+
+<Base
+  title={`${manifest.code} miss-log review`}
+  description={`Review weak areas and miss-log cards for ${manifest.title}.`}
+>
+  <MissReview
+    cards={cards}
+    certId={cert!}
+    certCode={manifest.code}
+    certTitle={manifest.title}
+  />
+</Base>
