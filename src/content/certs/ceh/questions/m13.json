@@ -1,0 +1,242 @@
+[
+  {
+    "id": "m13-q1",
+    "module": "M13",
+    "stem": "A web host needs a location for public HTML, images, and videos served to visitors. Which directory role fits?",
+    "options": [{"key":"A","text":"Server Root"},{"key":"B","text":"Document Root"},{"key":"C","text":"conf"},{"key":"D","text":"cgi-bin"}],
+    "answer": "B",
+    "explanation": "Document Root holds public website files served to visitors."
+  },
+  {
+    "id": "m13-q2",
+    "module": "M13",
+    "stem": "During an incident review, analyst needs server traffic histories and error alerts. Which Server Root subfolder should be checked?",
+    "options": [{"key":"A","text":"logs"},{"key":"B","text":"conf"},{"key":"C","text":"cgi-bin"},{"key":"D","text":"Document Root"}],
+    "answer": "A",
+    "explanation": "logs stores traffic histories and error alerts."
+  },
+  {
+    "id": "m13-q3",
+    "module": "M13",
+    "stem": "Two domains resolve to same server IP, yet each displays different site content. Which virtual-hosting method is used?",
+    "options": [{"key":"A","text":"IP-based hosting"},{"key":"B","text":"Port-based hosting"},{"key":"C","text":"Name-based hosting"},{"key":"D","text":"Virtual Document Tree"}],
+    "answer": "C",
+    "explanation": "Name-based hosting uses different domain names pointing to same IP."
+  },
+  {
+    "id": "m13-q4",
+    "module": "M13",
+    "stem": "Storage capacity is extended by linking files on another disk or machine after primary drive fills. What is this called?",
+    "options": [{"key":"A","text":"Virtual Hosting"},{"key":"B","text":"Application Pool"},{"key":"C","text":"Proxy Cache"},{"key":"D","text":"Virtual Document Tree"}],
+    "answer": "D",
+    "explanation": "Virtual Document Tree adds storage across separate disks or machines."
+  },
+  {
+    "id": "m13-q5",
+    "module": "M13",
+    "stem": "Apache must enforce username/password access to `/finance/`. Which module performs this function?",
+    "options": [{"key":"A","text":"mod_auth"},{"key":"B","text":"mod_ssl"},{"key":"C","text":"mod_proxy"},{"key":"D","text":"mod_rewrite"}],
+    "answer": "A",
+    "explanation": "mod_auth handles authentication using usernames and passwords."
+  },
+  {
+    "id": "m13-q6",
+    "module": "M13",
+    "stem": "An Apache administrator needs incoming URLs converted into clean custom paths. Which module should be enabled?",
+    "options": [{"key":"A","text":"mod_proxy"},{"key":"B","text":"mod_rewrite"},{"key":"C","text":"mod_auth"},{"key":"D","text":"mod_ssl"}],
+    "answer": "B",
+    "explanation": "mod_rewrite rewrites incoming URLs into custom or clean URLs."
+  },
+  {
+    "id": "m13-q7",
+    "module": "M13",
+    "stem": "Which IIS component alone operates in Kernel Mode and receives web requests first?",
+    "options": [{"key":"A","text":"WAS"},{"key":"B","text":"WWW Service"},{"key":"C","text":"HTTP.sys"},{"key":"D","text":"w3wp.exe"}],
+    "answer": "C",
+    "explanation": "HTTP.sys is IIS kernel-mode protocol listener."
+  },
+  {
+    "id": "m13-q8",
+    "module": "M13",
+    "stem": "IIS must start isolated page-rendering process within a site Application Pool. Which service launches it?",
+    "options": [{"key":"A","text":"HTTP.sys"},{"key":"B","text":"WAS"},{"key":"C","text":"inetinfo.exe"},{"key":"D","text":"ApplicationHost.config"}],
+    "answer": "B",
+    "explanation": "WAS starts w3wp.exe inside designated Application Pool."
+  },
+  {
+    "id": "m13-q9",
+    "module": "M13",
+    "stem": "After Nginx restart, which cache component runs once to load stored cache details into memory?",
+    "options": [{"key":"A","text":"Cache Loader"},{"key":"B","text":"Cache Manager"},{"key":"C","text":"Proxy Cache"},{"key":"D","text":"Worker Process"}],
+    "answer": "A",
+    "explanation": "Cache Loader runs once at startup to prime cache metadata in memory."
+  },
+  {
+    "id": "m13-q10",
+    "module": "M13",
+    "stem": "On an Nginx host, which process reads configuration, binds ports, and controls worker startup or shutdown?",
+    "options": [{"key":"A","text":"Cache Manager"},{"key":"B","text":"Proxy Cache"},{"key":"C","text":"Master Process"},{"key":"D","text":"Cache Loader"}],
+    "answer": "C",
+    "explanation": "Nginx Master Process reads configuration, binds ports, and manages workers."
+  },
+  {
+    "id": "m13-q11",
+    "module": "M13",
+    "stem": "Attacker changes authoritative DNS mappings so bank visitors receive attacker IP and phishing page. What attack is this?",
+    "options": [{"key":"A","text":"DNS amplification"},{"key":"B","text":"DNS server hijacking"},{"key":"C","text":"Frontjacking"},{"key":"D","text":"Directory traversal"}],
+    "answer": "B",
+    "explanation": "DNS server hijacking changes DNS records to redirect visitors."
+  },
+  {
+    "id": "m13-q12",
+    "module": "M13",
+    "stem": "Bots spoof victim IP in small recursive requests to open resolvers, causing large replies to hit victim. What attack?",
+    "options": [{"key":"A","text":"DNS amplification"},{"key":"B","text":"DNS server hijacking"},{"key":"C","text":"HTTP response-splitting"},{"key":"D","text":"Session hijacking"}],
+    "answer": "A",
+    "explanation": "DNS amplification uses spoofed source IPs and amplified resolver responses for DDoS."
+  },
+  {
+    "id": "m13-q13",
+    "module": "M13",
+    "stem": "A URL parameter containing `%5c..%5c` lets user climb from public folder into protected OS paths. Which attack?",
+    "options": [{"key":"A","text":"Frontjacking"},{"key":"B","text":"Cache poisoning"},{"key":"C","text":"Directory traversal"},{"key":"D","text":"HTTP/2 continuation flood"}],
+    "answer": "C",
+    "explanation": "Directory traversal uses ../ or encoded backslashes to escape Document Root."
+  },
+  {
+    "id": "m13-q14",
+    "module": "M13",
+    "stem": "Tester finds Nginx `location /i` alias setup exploitable via `/i../`. Which configuration mistake caused it?",
+    "options": [{"key":"A","text":"Missing `END_HEADERS` flag"},{"key":"B","text":"Missing trailing slash in alias location configuration"},{"key":"C","text":"Disabled mod_auth"},{"key":"D","text":"Unpatched HTTP.sys"}],
+    "answer": "B",
+    "explanation": "Nginx Alias Misconfiguration occurs when trailing slash is missing on alias location block."
+  },
+  {
+    "id": "m13-q15",
+    "module": "M13",
+    "stem": "What injected characters make server interpret one request as two HTTP responses?",
+    "options": [{"key":"A","text":"CRLF (`\\r\\n` or `%0d%0a`)"},{"key":"B","text":"`END_HEADERS`"},{"key":"C","text":"`../`"},{"key":"D","text":"`Host:` only"}],
+    "answer": "A",
+    "explanation": "CRLF injection enables HTTP response-splitting."
+  },
+  {
+    "id": "m13-q16",
+    "module": "M13",
+    "stem": "A forged second response becomes stored under popular cached URL, so later users receive malicious page. What result?",
+    "options": [{"key":"A","text":"Session hijacking"},{"key":"B","text":"Frontjacking"},{"key":"C","text":"Web cache poisoning"},{"key":"D","text":"DNS amplification"}],
+    "answer": "C",
+    "explanation": "Web cache poisoning stores rogue response in intermediate cache for future visitors."
+  },
+  {
+    "id": "m13-q17",
+    "module": "M13",
+    "stem": "Single HTTP/2 connection sends HEADERS then endless CONTINUATION frames, never declaring header sequence complete. Which flag is withheld?",
+    "options": [{"key":"A","text":"SYN"},{"key":"B","text":"END_HEADERS"},{"key":"C","text":"FIN"},{"key":"D","text":"ACK"}],
+    "answer": "B",
+    "explanation": "Withholding END_HEADERS makes server retain resources awaiting header completion."
+  },
+  {
+    "id": "m13-q18",
+    "module": "M13",
+    "stem": "Which Hydra flag loads target usernames from file during FTP credential testing?",
+    "options": [{"key":"A","text":"-P"},{"key":"B","text":"-h"},{"key":"C","text":"-L"},{"key":"D","text":"-w"}],
+    "answer": "C",
+    "explanation": "Hydra -L loads username list; -P loads password list."
+  },
+  {
+    "id": "m13-q19",
+    "module": "M13",
+    "stem": "Which attack-methodology phase downloads complete target-site copy for offline review of links and directory layout?",
+    "options": [{"key":"A","text":"Website Mirroring"},{"key":"B","text":"Information Gathering"},{"key":"C","text":"Vulnerability Scanning"},{"key":"D","text":"Web Server Passwords Hacking"}],
+    "answer": "A",
+    "explanation": "Website Mirroring is phase 3 and copies site locally for offline inspection."
+  },
+  {
+    "id": "m13-q20",
+    "module": "M13",
+    "stem": "Analyst uses `nc -vv host 80` and sends `HEAD / HTTP/1.1` to read Server header. What is being performed?",
+    "options": [{"key":"A","text":"Directory brute-forcing"},{"key":"B","text":"Manual banner grabbing"},{"key":"C","text":"Session token analysis"},{"key":"D","text":"WAF fingerprinting"}],
+    "answer": "B",
+    "explanation": "Netcat with HTTP request manually grabs server banner from response headers."
+  },
+  {
+    "id": "m13-q21",
+    "module": "M13",
+    "stem": "Which Nmap NSE script identifies whether server supports HTTP TRACE?",
+    "options": [{"key":"A","text":"http-enum"},{"key":"B","text":"http-robots.txt"},{"key":"C","text":"http-trace"},{"key":"D","text":"http-userdir-enum"}],
+    "answer": "C",
+    "explanation": "http-trace identifies HTTP debugging TRACE method."
+  },
+  {
+    "id": "m13-q22",
+    "module": "M13",
+    "stem": "Tester wants exact WAF product name, not merely proof that WAF exists. Which NSE script is right?",
+    "options": [{"key":"A","text":"http-waf-fingerprint"},{"key":"B","text":"http-waf-detect"},{"key":"C","text":"http-brute"},{"key":"D","text":"http-robots.txt"}],
+    "answer": "A",
+    "explanation": "http-waf-fingerprint fingerprints exact WAF brand; http-waf-detect only detects a WAF."
+  },
+  {
+    "id": "m13-q23",
+    "module": "M13",
+    "stem": "Which Gobuster option supplies wordlist in directory/file brute-force mode?",
+    "options": [{"key":"A","text":"-u"},{"key":"B","text":"-L"},{"key":"C","text":"-P"},{"key":"D","text":"-w"}],
+    "answer": "D",
+    "explanation": "Gobuster -w designates wordlist path; -u sets target URL."
+  },
+  {
+    "id": "m13-q24",
+    "module": "M13",
+    "stem": "Which Burp Suite feature evaluates session-ID randomness and cryptographic strength?",
+    "options": [{"key":"A","text":"Repeater"},{"key":"B","text":"Sequencer"},{"key":"C","text":"Intruder"},{"key":"D","text":"Proxy Cache"}],
+    "answer": "B",
+    "explanation": "Burp Suite Sequencer analyzes session token randomness and predictability."
+  },
+  {
+    "id": "m13-q25",
+    "module": "M13",
+    "stem": "Where should public web and FTP servers sit in three-segment deployment?",
+    "options": [{"key":"A","text":"Internal Network"},{"key":"B","text":"On Domain Controller"},{"key":"C","text":"DMZ"},{"key":"D","text":"Behind no firewall"}],
+    "answer": "C",
+    "explanation": "DMZ houses public-facing web, FTP, and mail servers."
+  },
+  {
+    "id": "m13-q26",
+    "module": "M13",
+    "stem": "Before production hotfix deployment, what action most directly reduces risk of failed update?",
+    "options": [{"key":"A","text":"Test it in isolated non-production environment"},{"key":"B","text":"Install it first on every domain controller"},{"key":"C","text":"Disable rollback plan"},{"key":"D","text":"Expose server directly to internet"}],
+    "answer": "A",
+    "explanation": "Patch process requires testing service packs and hotfixes in non-production before live deployment."
+  },
+  {
+    "id": "m13-q27",
+    "module": "M13",
+    "stem": "Company must protect traffic for legacy Telnet service when it cannot yet be removed. Which control note recommends?",
+    "options": [{"key":"A","text":"Move it into Document Root"},{"key":"B","text":"Wrap traffic in IPsec tunnel"},{"key":"C","text":"Enable directory browsing"},{"key":"D","text":"Store passwords with MD5"}],
+    "answer": "B",
+    "explanation": "Required legacy Telnet, SMTP, or FTP traffic should be wrapped in IPsec tunnels."
+  },
+  {
+    "id": "m13-q28",
+    "module": "M13",
+    "stem": "In ASP.NET `machine.config`, what handler should map sensitive internal resources to reject outside requests?",
+    "options": [{"key":"A","text":"HttpForbiddenHandler"},{"key":"B","text":"HTTP.sys"},{"key":"C","text":"mod_auth"},{"key":"D","text":"w3wp.exe"}],
+    "answer": "A",
+    "explanation": "HttpForbiddenHandler actively refuses requests for restricted files."
+  },
+  {
+    "id": "m13-q29",
+    "module": "M13",
+    "stem": "Which exact setting suppresses ASP.NET tracing that may expose diagnostic details?",
+    "options": [{"key":"A","text":"`<trace enable=\"true\" />`"},{"key":"B","text":"`<debug enable=\"true\" />`"},{"key":"C","text":"`<trace enable=\"false\" />`"},{"key":"D","text":"`<errors enable=\"true\" />`"}],
+    "answer": "C",
+    "explanation": "`<trace enable=\"false\" />` disables built-in tracing and helps stop sensitive leaks."
+  },
+  {
+    "id": "m13-q30",
+    "module": "M13",
+    "stem": "Defender baselines web-file hashes, then emails alert when PHP file changes or new script appears. What defense category is this?",
+    "options": [{"key":"A","text":"Web Application Firewall"},{"key":"B","text":"Website Change Detection System"},{"key":"C","text":"DNS amplification filter"},{"key":"D","text":"Virtual Hosting"}],
+    "answer": "B",
+    "explanation": "Website Change Detection System compares current hashes and file characteristics against master baseline."
+  }
+]

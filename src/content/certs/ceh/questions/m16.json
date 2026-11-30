@@ -1,0 +1,392 @@
+[
+  {
+    "id": "m16-q1",
+    "module": "M16",
+    "stem": "A site inventory lists a Wi-Fi name as \"LabNet\". Which statement best describes this identifier?",
+    "options": [
+      {"key": "A", "text": "It is the AP's unique 48-bit MAC address"},
+      {"key": "B", "text": "It is a case-sensitive network name of up to 32 alphanumeric characters"},
+      {"key": "C", "text": "It is the shared WPA2 passphrase"},
+      {"key": "D", "text": "It is the client association token"}
+    ],
+    "answer": "B",
+    "explanation": "SSID is human-readable network name. It is case-sensitive and can contain up to 32 alphanumeric characters."
+  },
+  {
+    "id": "m16-q2",
+    "module": "M16",
+    "stem": "An analyst needs identifier for one specific AP radio, not its broadcast network name. What should analyst record?",
+    "options": [
+      {"key": "A", "text": "BSSID, AP's unique 48-bit MAC address"},
+      {"key": "B", "text": "SSID, client-selected service name"},
+      {"key": "C", "text": "GTK, broadcast encryption key"},
+      {"key": "D", "text": "SNonce, client random number"}
+    ],
+    "answer": "A",
+    "explanation": "BSSID identifies access point hardware with its unique 48-bit MAC address."
+  },
+  {
+    "id": "m16-q3",
+    "module": "M16",
+    "stem": "A laptop completes formal process of linking to an AP. What is this process called?",
+    "options": [
+      {"key": "A", "text": "Attenuation"},
+      {"key": "B", "text": "Association"},
+      {"key": "C", "text": "Containment"},
+      {"key": "D", "text": "Fingerprinting"}
+    ],
+    "answer": "B",
+    "explanation": "Association is formal client-to-access-point connection process."
+  },
+  {
+    "id": "m16-q4",
+    "module": "M16",
+    "stem": "A legacy warehouse WLAN must use 5 GHz, OFDM, and a maximum 54 Mbps. Which standard matches?",
+    "options": [
+      {"key": "A", "text": "802.11b"},
+      {"key": "B", "text": "802.11g"},
+      {"key": "C", "text": "802.11a"},
+      {"key": "D", "text": "802.11n"}
+    ],
+    "answer": "C",
+    "explanation": "802.11a uses 5 GHz, OFDM, and reaches 54 Mbps."
+  },
+  {
+    "id": "m16-q5",
+    "module": "M16",
+    "stem": "A WLAN upgrade needs 2.4 GHz and 5 GHz operation, multiple antenna spatial streams, and up to 600 Mbps. Which choice fits?",
+    "options": [
+      {"key": "A", "text": "802.11n with MIMO-OFDM"},
+      {"key": "B", "text": "802.11g with DSSS"},
+      {"key": "C", "text": "802.11ac with FHSS"},
+      {"key": "D", "text": "802.11a with MIMO-OFDM"}
+    ],
+    "answer": "A",
+    "explanation": "802.11n spans 2.4 and 5 GHz, uses MIMO-OFDM, and supports up to 600 Mbps."
+  },
+  {
+    "id": "m16-q6",
+    "module": "M16",
+    "stem": "Which Wi-Fi generation uses OFDMA plus BSS Coloring and Target Wake Time?",
+    "options": [
+      {"key": "A", "text": "802.11ac (Wi-Fi 5)"},
+      {"key": "B", "text": "802.11ax (Wi-Fi 6)"},
+      {"key": "C", "text": "802.11be (Wi-Fi 7)"},
+      {"key": "D", "text": "802.11b"}
+    ],
+    "answer": "B",
+    "explanation": "802.11ax uses OFDMA, BSS Coloring, and Target Wake Time."
+  },
+  {
+    "id": "m16-q7",
+    "module": "M16",
+    "stem": "A campus wants Wi-Fi 7 low latency through Multilink Operation across 2.4, 5, and 6 GHz. Which standard is required?",
+    "options": [
+      {"key": "A", "text": "802.11n"},
+      {"key": "B", "text": "802.11ac"},
+      {"key": "C", "text": "802.11ax"},
+      {"key": "D", "text": "802.11be"}
+    ],
+    "answer": "D",
+    "explanation": "802.11be (Wi-Fi 7) uses 2.4, 5, and 6 GHz and adds Multilink Operation."
+  },
+  {
+    "id": "m16-q8",
+    "module": "M16",
+    "stem": "An AP must cover an indoor floor evenly around itself in a horizontal 360-degree pattern. Which antenna suits it?",
+    "options": [
+      {"key": "A", "text": "Parabolic grid"},
+      {"key": "B", "text": "Yagi-Uda"},
+      {"key": "C", "text": "Omnidirectional"},
+      {"key": "D", "text": "Dipole only for end-fire focus"}
+    ],
+    "answer": "C",
+    "explanation": "Omnidirectional antennas radiate across a 360-degree horizontal circle."
+  },
+  {
+    "id": "m16-q9",
+    "module": "M16",
+    "stem": "During a long-range assessment, tester needs curved wire-dish antenna for focused eavesdropping several miles away. Which antenna is described?",
+    "options": [
+      {"key": "A", "text": "Parabolic grid"},
+      {"key": "B", "text": "Omnidirectional"},
+      {"key": "C", "text": "Dipole"},
+      {"key": "D", "text": "MIMO array"}
+    ],
+    "answer": "A",
+    "explanation": "Parabolic grid antennas are curved wire dishes for focused long-distance work, up to 10 miles."
+  },
+  {
+    "id": "m16-q10",
+    "module": "M16",
+    "stem": "A WEP audit finds repeated IVs. Which design choice causes this weakness?",
+    "options": [
+      {"key": "A", "text": "AES block encryption"},
+      {"key": "B", "text": "24-bit IV sent in cleartext"},
+      {"key": "C", "text": "48-bit packet number"},
+      {"key": "D", "text": "SAE key exchange"}
+    ],
+    "answer": "B",
+    "explanation": "WEP uses short 24-bit IVs sent unencrypted, so busy networks rapidly reuse them."
+  },
+  {
+    "id": "m16-q11",
+    "module": "M16",
+    "stem": "Which attack uses captured WEP traffic statistically to recover secret key after weak IV collection?",
+    "options": [
+      {"key": "A", "text": "KRACK"},
+      {"key": "B", "text": "Dragonblood"},
+      {"key": "C", "text": "FMS"},
+      {"key": "D", "text": "aLTEr"}
+    ],
+    "answer": "C",
+    "explanation": "FMS (Fluhrer-Mantin-Shamir) statistical cryptanalysis recovers WEP key from weak-IV traffic."
+  },
+  {
+    "id": "m16-q12",
+    "module": "M16",
+    "stem": "A security review says attacker can modify a WEP packet because its integrity check is not cryptographic. Which check is at fault?",
+    "options": [
+      {"key": "A", "text": "CRC-32"},
+      {"key": "B", "text": "Michael"},
+      {"key": "C", "text": "CBC-MAC"},
+      {"key": "D", "text": "BIP-GMAC-256"}
+    ],
+    "answer": "A",
+    "explanation": "WEP's CRC-32 is not cryptographic and permits bit-flipping packet tampering."
+  },
+  {
+    "id": "m16-q13",
+    "module": "M16",
+    "stem": "A legacy WPA deployment still uses RC4 but avoids WEP's short-IV problem with a 48-bit IV and changing temporal keys. What protocol provides this wrapper?",
+    "options": [
+      {"key": "A", "text": "CCMP"},
+      {"key": "B", "text": "TKIP"},
+      {"key": "C", "text": "SAE"},
+      {"key": "D", "text": "OWE"}
+    ],
+    "answer": "B",
+    "explanation": "WPA's TKIP wraps RC4, uses 48-bit IVs, and changes temporal keys."
+  },
+  {
+    "id": "m16-q14",
+    "module": "M16",
+    "stem": "Which WPA2 protection combines AES with CCMP and a 48-bit packet number to resist replay?",
+    "options": [
+      {"key": "A", "text": "WEP"},
+      {"key": "B", "text": "WPA with TKIP"},
+      {"key": "C", "text": "WPA2"},
+      {"key": "D", "text": "WPA3 SAE"}
+    ],
+    "answer": "C",
+    "explanation": "WPA2 uses AES-CCMP and 48-bit packet numbers to block replay attacks."
+  },
+  {
+    "id": "m16-q15",
+    "module": "M16",
+    "stem": "In WPA2 Enterprise, which system verifies individual user credentials after AP forwards request?",
+    "options": [
+      {"key": "A", "text": "RADIUS server using 802.1X"},
+      {"key": "B", "text": "Shared PSK stored in AP"},
+      {"key": "C", "text": "WPS registrar"},
+      {"key": "D", "text": "Aircrack-ng server"}
+    ],
+    "answer": "A",
+    "explanation": "WPA2 Enterprise uses 802.1X with RADIUS for individual credentials."
+  },
+  {
+    "id": "m16-q16",
+    "module": "M16",
+    "stem": "During WPA2 key installation, what does AP deliver in final step after receiving client SNonce and MIC?",
+    "options": [
+      {"key": "A", "text": "ANonce"},
+      {"key": "B", "text": "GTK"},
+      {"key": "C", "text": "SSID"},
+      {"key": "D", "text": "WPS PIN"}
+    ],
+    "answer": "B",
+    "explanation": "AP delivers Group Temporal Key (GTK) in final installation step."
+  },
+  {
+    "id": "m16-q17",
+    "module": "M16",
+    "stem": "A guest hotspot needs encryption without asking visitors for shared password. Which WPA3 feature supplies this?",
+    "options": [
+      {"key": "A", "text": "PMF"},
+      {"key": "B", "text": "DPP"},
+      {"key": "C", "text": "OWE"},
+      {"key": "D", "text": "TKIP"}
+    ],
+    "answer": "C",
+    "explanation": "Opportunistic Wireless Encryption encrypts open hotspot connections without shared password."
+  },
+  {
+    "id": "m16-q18",
+    "module": "M16",
+    "stem": "Which WPA3 mechanism prevents passive capture from enabling offline dictionary attacks and provides forward secrecy?",
+    "options": [
+      {"key": "A", "text": "SAE (Dragonfly)"},
+      {"key": "B", "text": "WEP RC4"},
+      {"key": "C", "text": "CRC-32"},
+      {"key": "D", "text": "MAC filtering"}
+    ],
+    "answer": "A",
+    "explanation": "WPA3 SAE, also called Dragonfly, resists passive capture and offline dictionaries while adding forward secrecy."
+  },
+  {
+    "id": "m16-q19",
+    "module": "M16",
+    "stem": "A tester must enable monitor mode on wlan0 after stopping conflicting network processes. Which command does that?",
+    "options": [
+      {"key": "A", "text": "airmon-ng start wlan0"},
+      {"key": "B", "text": "wash -i wlan0"},
+      {"key": "C", "text": "aircrack-ng -a2 wlan0"},
+      {"key": "D", "text": "reaver -b wlan0"}
+    ],
+    "answer": "A",
+    "explanation": "airmon-ng start wlan0 enables monitor mode; airmon-ng check kill handles conflicting processes."
+  },
+  {
+    "id": "m16-q20",
+    "module": "M16",
+    "stem": "An assessor wants to restrict WPS discovery scan to 5 GHz channels. Which wash option is relevant?",
+    "options": [
+      {"key": "A", "text": "-s"},
+      {"key": "B", "text": "-5"},
+      {"key": "C", "text": "-w"},
+      {"key": "D", "text": "-0"}
+    ],
+    "answer": "B",
+    "explanation": "wash -5 scans 5 GHz 802.11 channels."
+  },
+  {
+    "id": "m16-q21",
+    "module": "M16",
+    "stem": "Someone plugs unauthorized AP into an unused internal Ethernet jack, giving wireless path into company network. What is it?",
+    "options": [
+      {"key": "A", "text": "Evil twin"},
+      {"key": "B", "text": "Honeypot AP"},
+      {"key": "C", "text": "Rogue AP"},
+      {"key": "D", "text": "WIPS sensor"}
+    ],
+    "answer": "C",
+    "explanation": "Rogue AP is unauthorized AP connected to internal network."
+  },
+  {
+    "id": "m16-q22",
+    "module": "M16",
+    "stem": "Attacker waits outside office and advertises exact corporate SSID to lure staff, without connecting to corporate Ethernet. What attack is this?",
+    "options": [
+      {"key": "A", "text": "Evil twin"},
+      {"key": "B", "text": "Wormhole"},
+      {"key": "C", "text": "Switch-port suppression"},
+      {"key": "D", "text": "Client mis-association"}
+    ],
+    "answer": "A",
+    "explanation": "Evil twin copies legitimate SSID over air and need not connect to corporate wired network."
+  },
+  {
+    "id": "m16-q23",
+    "module": "M16",
+    "stem": "Why is KRACK classified as a WPA2 handshake-state attack rather than password cracking?",
+    "options": [
+      {"key": "A", "text": "It brute-forces WPS PIN halves"},
+      {"key": "B", "text": "It causes PTK reinstallation and nonce reuse after retransmitted Message 3"},
+      {"key": "C", "text": "It decrypts CRC-32 checksums"},
+      {"key": "D", "text": "It clones SSID from probe requests"}
+    ],
+    "answer": "B",
+    "explanation": "KRACK blocks Message 4, induces Message 3 retransmission, and makes client reinstall PTK with reset nonce or packet number."
+  },
+  {
+    "id": "m16-q24",
+    "module": "M16",
+    "stem": "A cellular attack alters encrypted 4G user traffic by flipping bits because AES-CTR lacks integrity protection. Which attack matches?",
+    "options": [
+      {"key": "A", "text": "KRACK"},
+      {"key": "B", "text": "Wi-Jacking"},
+      {"key": "C", "text": "aLTEr"},
+      {"key": "D", "text": "FMS"}
+    ],
+    "answer": "C",
+    "explanation": "aLTEr targets LTE Layer 2 user traffic, exploiting AES-CTR without cryptographic integrity."
+  },
+  {
+    "id": "m16-q25",
+    "module": "M16",
+    "stem": "A WIPS sensor scans every channel continuously and never carries normal user traffic. What deployment mode is this?",
+    "options": [
+      {"key": "A", "text": "Hybrid or integrated mode"},
+      {"key": "B", "text": "Dedicated sensor mode"},
+      {"key": "C", "text": "Supplicant mode"},
+      {"key": "D", "text": "Ad hoc mode"}
+    ],
+    "answer": "B",
+    "explanation": "Dedicated sensors do not carry user traffic; they continuously scan channels for attacks."
+  },
+  {
+    "id": "m16-q26",
+    "module": "M16",
+    "stem": "Which statement correctly separates WIDS from WIPS?",
+    "options": [
+      {"key": "A", "text": "WIDS encrypts frames; WIPS routes packets"},
+      {"key": "B", "text": "WIDS only alerts; WIPS can automatically stop threats"},
+      {"key": "C", "text": "WIDS uses RADIUS; WIPS uses PSK"},
+      {"key": "D", "text": "WIDS protects 5 GHz only; WIPS protects 2.4 GHz only"}
+    ],
+    "answer": "B",
+    "explanation": "WIDS listens and alerts, while WIPS detects and takes automated defensive action."
+  },
+  {
+    "id": "m16-q27",
+    "module": "M16",
+    "stem": "After confirming rogue AP is wired into company switch, which containment sends SNMP command to disable its physical port?",
+    "options": [
+      {"key": "A", "text": "Over-the-air containment"},
+      {"key": "B", "text": "Wired switch-port suppression"},
+      {"key": "C", "text": "SSID cloaking"},
+      {"key": "D", "text": "PMF"}
+    ],
+    "answer": "B",
+    "explanation": "Wired switch-port suppression maps rogue MAC to port and uses SNMP to administratively shut it down."
+  },
+  {
+    "id": "m16-q28",
+    "module": "M16",
+    "stem": "A financial firm needs cryptographic protection against forged deauthentication frames. What should it enable?",
+    "options": [
+      {"key": "A", "text": "PMF under IEEE 802.11w"},
+      {"key": "B", "text": "SSID cloaking"},
+      {"key": "C", "text": "WEP 128-bit"},
+      {"key": "D", "text": "WPS"}
+    ],
+    "answer": "A",
+    "explanation": "PMF (IEEE 802.11w) signs management frames and stops forged deauthentication or disassociation frames."
+  },
+  {
+    "id": "m16-q29",
+    "module": "M16",
+    "stem": "Which enterprise EAP method provides strongest login method by requiring certificates on both server and client?",
+    "options": [
+      {"key": "A", "text": "PEAP"},
+      {"key": "B", "text": "EAP-TLS"},
+      {"key": "C", "text": "LEAP"},
+      {"key": "D", "text": "SAE"}
+    ],
+    "answer": "B",
+    "explanation": "EAP-TLS requires digital certificates on both server and client."
+  },
+  {
+    "id": "m16-q30",
+    "module": "M16",
+    "stem": "An AP's signal reaches parking lot. Which change directly reduces this RF leakage while retaining internal coverage?",
+    "options": [
+      {"key": "A", "text": "Hide SSID"},
+      {"key": "B", "text": "Enable MAC filtering"},
+      {"key": "C", "text": "Lower transmit power and place AP toward building center"},
+      {"key": "D", "text": "Enable WPS"}
+    ],
+    "answer": "C",
+    "explanation": "Center AP placement and lower transmit power reduce RF signal leakage beyond building perimeter."
+  }
+]

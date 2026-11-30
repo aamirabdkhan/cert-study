@@ -1,0 +1,3133 @@
+{
+  "id": "day14-set1",
+  "title": "Practice Exam #2 — Set 1",
+  "dayLabel": "Day 14 · M07–M12",
+  "count": 125,
+  "questions": [
+    {
+      "id": "m09-q27",
+      "module": "M09",
+      "stem": "A victim scans a QR code on a phishing page using an already authenticated phone app, thereby authorizing the attacker's browser session. What attack is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "QRLJacking"
+        },
+        {
+          "key": "B",
+          "text": "QR code generator attack vector"
+        },
+        {
+          "key": "C",
+          "text": "Tabnabbing"
+        },
+        {
+          "key": "D",
+          "text": "E-wallet phishing"
+        }
+      ],
+      "answer": "A",
+      "explanation": "QRLJacking clones a dynamic QR login code so the victim's scan authenticates the attacker session."
+    },
+    {
+      "id": "m08-q16",
+      "module": "M08",
+      "stem": "An intruder copies MAC address of approved workstation to bypass router MAC filtering. What technique is used?",
+      "options": [
+        {
+          "key": "A",
+          "text": "MAC spoofing"
+        },
+        {
+          "key": "B",
+          "text": "DNS cache poisoning"
+        },
+        {
+          "key": "C",
+          "text": "ARP detection"
+        },
+        {
+          "key": "D",
+          "text": "VLAN pruning"
+        }
+      ],
+      "answer": "A",
+      "explanation": "MAC spoofing duplicates authorized hardware address."
+    },
+    {
+      "id": "m12-q4",
+      "module": "M12",
+      "stem": "Which system is installed on a database server to audit local logs, user actions, and file changes?",
+      "options": [
+        {
+          "key": "A",
+          "text": "NIDS"
+        },
+        {
+          "key": "B",
+          "text": "HIDS"
+        },
+        {
+          "key": "C",
+          "text": "Honeynet"
+        },
+        {
+          "key": "D",
+          "text": "NGFW"
+        }
+      ],
+      "answer": "B",
+      "explanation": "A host-based IDS runs on an endpoint and monitors its operating-system events, logs, actions, and files."
+    },
+    {
+      "id": "m07-q22",
+      "module": "M07",
+      "stem": "An attack uses PowerShell to inject code into RAM and leaves no executable on disk. Which general technique is being used?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Fileless malware"
+        },
+        {
+          "key": "B",
+          "text": "Macro virus"
+        },
+        {
+          "key": "C",
+          "text": "Boot sector infection"
+        },
+        {
+          "key": "D",
+          "text": "Signature scanning"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Fileless malware operates in memory without writing an executable to disk."
+    },
+    {
+      "id": "m11-q9",
+      "module": "M11",
+      "stem": "Malicious JavaScript on a trusted page reads document.cookie and sends the value away. What attack supplied the script?",
+      "options": [
+        {
+          "key": "A",
+          "text": "CSRF"
+        },
+        {
+          "key": "B",
+          "text": "XSS"
+        },
+        {
+          "key": "C",
+          "text": "CRIME"
+        },
+        {
+          "key": "D",
+          "text": "PetitPotam"
+        }
+      ],
+      "answer": "B",
+      "explanation": "XSS injects script that can read and steal cookies."
+    },
+    {
+      "id": "m11-q10",
+      "module": "M11",
+      "stem": "A logged-in user's browser is tricked into submitting an unauthorized transfer, but the attacker never sees the cookie. What is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Session prediction"
+        },
+        {
+          "key": "B",
+          "text": "CSRF"
+        },
+        {
+          "key": "C",
+          "text": "RST hijacking"
+        },
+        {
+          "key": "D",
+          "text": "Source routing"
+        }
+      ],
+      "answer": "B",
+      "explanation": "CSRF abuses a site's trust in an authenticated browser without stealing its cookie."
+    },
+    {
+      "id": "m09-q10",
+      "module": "M09",
+      "stem": "An attacker uses a spoofed caller ID while telephoning finance staff to request account details. What human-based vector is used?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Vishing"
+        },
+        {
+          "key": "B",
+          "text": "SMiShing"
+        },
+        {
+          "key": "C",
+          "text": "Spimming"
+        },
+        {
+          "key": "D",
+          "text": "Tabnabbing"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Vishing is voice phishing over telephone or VoIP, often aided by caller-ID spoofing."
+    },
+    {
+      "id": "m12-q17",
+      "module": "M12",
+      "stem": "Which statement about DNS tunneling is correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It sends data in DNS queries and replies over UDP 53"
+        },
+        {
+          "key": "B",
+          "text": "DNSSEC always blocks it"
+        },
+        {
+          "key": "C",
+          "text": "It requires TCP port 22"
+        },
+        {
+          "key": "D",
+          "text": "It works only with ICMP Echo"
+        }
+      ],
+      "answer": "A",
+      "explanation": "DNS tunneling hides data in DNS queries and replies over UDP port 53; DNSSEC does not stop this covert use."
+    },
+    {
+      "id": "m09-q7",
+      "module": "M09",
+      "stem": "Someone leaves USB drives labeled 'Payroll Raises' in a company lobby, hoping employees will plug them in. What attack is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Quid pro quo"
+        },
+        {
+          "key": "B",
+          "text": "Baiting"
+        },
+        {
+          "key": "C",
+          "text": "Scareware"
+        },
+        {
+          "key": "D",
+          "text": "Clone phishing"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Baiting uses curiosity or greed, such as enticing malware media, without an offered service exchange."
+    },
+    {
+      "id": "m08-q4",
+      "module": "M08",
+      "stem": "Why does promiscuous mode alone fail to reveal another pair of hosts' unicast session on a switch?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Switch encrypts all unicast frames"
+        },
+        {
+          "key": "B",
+          "text": "Switch sends unicast using its CAM table only to destination port"
+        },
+        {
+          "key": "C",
+          "text": "NIC cannot capture Ethernet frames"
+        },
+        {
+          "key": "D",
+          "text": "ARP blocks promiscuous mode"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Switch CAM table maps MAC addresses to ports and isolates unicast traffic."
+    },
+    {
+      "id": "m09-q22",
+      "module": "M09",
+      "stem": "An attacker collects a manager's webinar audio, trains models on speech patterns, then generates an urgent transfer request in that manager's voice. Which models does the note identify for voice cloning?",
+      "options": [
+        {
+          "key": "A",
+          "text": "CNNs and RNNs"
+        },
+        {
+          "key": "B",
+          "text": "DNS and DHCP"
+        },
+        {
+          "key": "C",
+          "text": "TLS and SSH"
+        },
+        {
+          "key": "D",
+          "text": "SQL and NoSQL"
+        }
+      ],
+      "answer": "A",
+      "explanation": "The note names convolutional neural networks and recurrent neural networks for learning vocal details."
+    },
+    {
+      "id": "m07-q16",
+      "module": "M07",
+      "stem": "A banking Trojan steals values in a browser at submit time, before HTTPS protects transmission. Which capability is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "HTML injection"
+        },
+        {
+          "key": "B",
+          "text": "TAN grabber"
+        },
+        {
+          "key": "C",
+          "text": "Form grabber"
+        },
+        {
+          "key": "D",
+          "text": "Code emulation"
+        }
+      ],
+      "answer": "C",
+      "explanation": "A form grabber captures submitted browser data before HTTPS encryption."
+    },
+    {
+      "id": "m12-q19",
+      "module": "M12",
+      "stem": "Which API sequence correctly performs classic process injection into a trusted process?",
+      "options": [
+        {
+          "key": "A",
+          "text": "WriteProcessMemory, VirtualAllocEx, CreateRemoteThread"
+        },
+        {
+          "key": "B",
+          "text": "VirtualAllocEx, CreateRemoteThread, WriteProcessMemory"
+        },
+        {
+          "key": "C",
+          "text": "VirtualAllocEx, WriteProcessMemory, CreateRemoteThread"
+        },
+        {
+          "key": "D",
+          "text": "CreateRemoteThread, VirtualAllocEx, WriteProcessMemory"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Classic process injection allocates remote memory, writes shellcode into it, then starts it with a remote thread."
+    },
+    {
+      "id": "m11-q30",
+      "module": "M11",
+      "stem": "Two VPN gateways must conceal both the inner payload and original IP header across the internet. Which IPsec mode fits?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Transport mode"
+        },
+        {
+          "key": "B",
+          "text": "Tunnel mode"
+        },
+        {
+          "key": "C",
+          "text": "Passive mode"
+        },
+        {
+          "key": "D",
+          "text": "Blind mode"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Tunnel mode encapsulates the entire original IP packet under a new outer header."
+    },
+    {
+      "id": "m12-q10",
+      "module": "M12",
+      "stem": "A tester first counts hops to a firewall, then sends probes with TTL one hop beyond it to learn which ports pass the ACL. What technique is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Firewalking"
+        },
+        {
+          "key": "B",
+          "text": "Double tagging"
+        },
+        {
+          "key": "C",
+          "text": "Ghostwriting"
+        },
+        {
+          "key": "D",
+          "text": "Dechaining"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Firewalking uses TTL behavior to test gateway ACL filtering and discover hosts or permitted ports behind a firewall."
+    },
+    {
+      "id": "m10-q5",
+      "module": "M10",
+      "stem": "A worm checks saved URLs and related local references on an infected host to choose its next targets. Which scanning approach is shown?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Topological scanning"
+        },
+        {
+          "key": "B",
+          "text": "Permutation scanning"
+        },
+        {
+          "key": "C",
+          "text": "Hit-list scanning"
+        },
+        {
+          "key": "D",
+          "text": "Local subnet scanning"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Topological scanning uses information such as URLs and local network targets found on the compromised machine."
+    },
+    {
+      "id": "m09-q30",
+      "module": "M09",
+      "stem": "After simulated phishing tests reveal weak teams, a company compares results with security standards before creating role-based training. What formal defense step is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Gap analysis"
+        },
+        {
+          "key": "B",
+          "text": "Social engineering campaign"
+        },
+        {
+          "key": "C",
+          "text": "Remediation strategies"
+        },
+        {
+          "key": "D",
+          "text": "Least privilege access"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Gap analysis compares test results with security standards to identify human and system weaknesses."
+    },
+    {
+      "id": "m11-q12",
+      "module": "M11",
+      "stem": "What server defect makes a session-fixation link useful after the victim signs in?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Failure to regenerate the session ID on login"
+        },
+        {
+          "key": "B",
+          "text": "Use of ESP encryption"
+        },
+        {
+          "key": "C",
+          "text": "Use of HttpOnly"
+        },
+        {
+          "key": "D",
+          "text": "Forced ARP entries"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Fixation succeeds when the server keeps the old trap SID after authentication."
+    },
+    {
+      "id": "m09-q14",
+      "module": "M09",
+      "stem": "A user types the correct bank address, but poisoned DNS data sends the browser to a counterfeit bank site. What attack occurred?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Tabnabbing"
+        },
+        {
+          "key": "B",
+          "text": "Pharming"
+        },
+        {
+          "key": "C",
+          "text": "Consent phishing"
+        },
+        {
+          "key": "D",
+          "text": "Pop-up window attack"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Pharming redirects a valid URL through DNS poisoning or hosts-file changes, without a phishing lure."
+    },
+    {
+      "id": "m11-q3",
+      "module": "M11",
+      "stem": "During TCP takeover, what comes immediately after tracking the active connection in the three-phase lifecycle?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Injecting commands"
+        },
+        {
+          "key": "B",
+          "text": "Desynchronizing endpoints"
+        },
+        {
+          "key": "C",
+          "text": "Issuing a new cookie"
+        },
+        {
+          "key": "D",
+          "text": "Closing the browser"
+        }
+      ],
+      "answer": "B",
+      "explanation": "The lifecycle is tracking, desynchronizing, then injecting."
+    },
+    {
+      "id": "m08-q9",
+      "module": "M08",
+      "stem": "During DHCP starvation, which inner DHCP field must attacker randomize so server sees each request as a new client?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Bridge ID"
+        },
+        {
+          "key": "B",
+          "text": "CHADDR"
+        },
+        {
+          "key": "C",
+          "text": "DNS transaction ID"
+        },
+        {
+          "key": "D",
+          "text": "TCP sequence number"
+        }
+      ],
+      "answer": "B",
+      "explanation": "CHADDR is client hardware address in DHCP payload."
+    },
+    {
+      "id": "m08-q8",
+      "module": "M08",
+      "stem": "Which dsniff-suite tool can send up to 131,000 fake MAC/IP pairs per minute for CAM flooding?",
+      "options": [
+        {
+          "key": "A",
+          "text": "arpspoof"
+        },
+        {
+          "key": "B",
+          "text": "macof"
+        },
+        {
+          "key": "C",
+          "text": "Xplico"
+        },
+        {
+          "key": "D",
+          "text": "PolarDNS"
+        }
+      ],
+      "answer": "B",
+      "explanation": "macof generates fake MAC and IP pairs to flood CAM table."
+    },
+    {
+      "id": "m08-q20",
+      "module": "M08",
+      "stem": "Why is VLAN double tagging unable to support normal two-way conversation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It only creates unidirectional traffic; return packets cannot jump back"
+        },
+        {
+          "key": "B",
+          "text": "It encrypts response frames"
+        },
+        {
+          "key": "C",
+          "text": "It disables all trunk links"
+        },
+        {
+          "key": "D",
+          "text": "It requires DHCPACK"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Double encapsulation sends one-way traffic into target VLAN."
+    },
+    {
+      "id": "m08-q29",
+      "module": "M08",
+      "stem": "A defender sends ICMP Echo Request to target IP but uses wrong destination MAC. Reply arrives. What does this indicate?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Target NIC is in promiscuous mode"
+        },
+        {
+          "key": "B",
+          "text": "Target is a DHCP server"
+        },
+        {
+          "key": "C",
+          "text": "Target is STP Root Bridge"
+        },
+        {
+          "key": "D",
+          "text": "Target has DNSSEC enabled"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Ping Method exposes promiscuous NIC because it processes mismatched-MAC frame."
+    },
+    {
+      "id": "m11-q5",
+      "module": "M11",
+      "stem": "An attacker sends a FIN packet while trying to split a TCP session. What conspicuous result can occur?",
+      "options": [
+        {
+          "key": "A",
+          "text": "An ACK storm"
+        },
+        {
+          "key": "B",
+          "text": "A renewed TLS certificate"
+        },
+        {
+          "key": "C",
+          "text": "A DNSSEC validation"
+        },
+        {
+          "key": "D",
+          "text": "A new ISN"
+        }
+      ],
+      "answer": "A",
+      "explanation": "FIN-based desynchronization can create an ACK ping-pong storm."
+    },
+    {
+      "id": "m12-q13",
+      "module": "M12",
+      "stem": "A crafted stream includes invalid packets that the IDS accepts but the endpoint discards. The IDS reconstructs a harmless message while the endpoint sees the attack. What is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Evasion attack"
+        },
+        {
+          "key": "B",
+          "text": "Insertion attack"
+        },
+        {
+          "key": "C",
+          "text": "Protocol anomaly detection"
+        },
+        {
+          "key": "D",
+          "text": "Traffic normalization"
+        }
+      ],
+      "answer": "B",
+      "explanation": "In insertion, the IDS accepts more packets than the target, allowing attacker-inserted noise to confuse inspection."
+    },
+    {
+      "id": "m11-q29",
+      "module": "M11",
+      "stem": "Which IPsec protocol supplies confidentiality so a packet's contents cannot be read by a sniffer?",
+      "options": [
+        {
+          "key": "A",
+          "text": "AH"
+        },
+        {
+          "key": "B",
+          "text": "ESP"
+        },
+        {
+          "key": "C",
+          "text": "IKE"
+        },
+        {
+          "key": "D",
+          "text": "ISAKMP"
+        }
+      ],
+      "answer": "B",
+      "explanation": "ESP provides encryption and therefore confidentiality; AH does not."
+    },
+    {
+      "id": "m09-q26",
+      "module": "M09",
+      "stem": "An attacker takes a popular genuine mobile game, injects a trojan, recompiles it, and distributes it from an unofficial store. Which attack occurred?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Repackaging legitimate apps"
+        },
+        {
+          "key": "B",
+          "text": "Publishing malicious apps"
+        },
+        {
+          "key": "C",
+          "text": "Fake security applications"
+        },
+        {
+          "key": "D",
+          "text": "Consent phishing"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Repackaging modifies an existing legitimate app with malware and distributes it through third-party stores."
+    },
+    {
+      "id": "m12-q3",
+      "module": "M12",
+      "stem": "Which IDS approach builds a normal-behavior baseline and can identify zero-days, but may alarm on ordinary variation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Signature recognition"
+        },
+        {
+          "key": "B",
+          "text": "Anomaly detection"
+        },
+        {
+          "key": "C",
+          "text": "Packet filtering"
+        },
+        {
+          "key": "D",
+          "text": "Banner grabbing"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Anomaly detection compares activity against a normal baseline, which can catch unknown attacks but create false alarms."
+    },
+    {
+      "id": "m10-q17",
+      "module": "M10",
+      "stem": "Crafted TCP SACK traffic uses a 48-byte MSS to overrun a Linux SKB retransmission list. How many segments can that linked list hold before the noted overflow condition?",
+      "options": [
+        {
+          "key": "A",
+          "text": "17"
+        },
+        {
+          "key": "B",
+          "text": "30"
+        },
+        {
+          "key": "C",
+          "text": "48"
+        },
+        {
+          "key": "D",
+          "text": "75"
+        }
+      ],
+      "answer": "A",
+      "explanation": "TCP SACK Panic targets an SKB linked list with a maximum of 17 segments."
+    },
+    {
+      "id": "m09-q3",
+      "module": "M09",
+      "stem": "An email claims to be from a regulator and demands credentials immediately because an audit begins today. Which pair of triggers is being abused?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Liking and scarcity"
+        },
+        {
+          "key": "B",
+          "text": "Greed and trust"
+        },
+        {
+          "key": "C",
+          "text": "Authority and urgency"
+        },
+        {
+          "key": "D",
+          "text": "Social proof and familiarity"
+        }
+      ],
+      "answer": "C",
+      "explanation": "The claimed regulator invokes authority; the immediate deadline creates urgency."
+    },
+    {
+      "id": "m10-q22",
+      "module": "M10",
+      "stem": "Thousands of Direct Connect clients are induced to leave their hubs and contact a victim website. Investigators confirm no botnet controls them. What vector is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Peer-to-peer attack"
+        },
+        {
+          "key": "B",
+          "text": "DDoS extortion"
+        },
+        {
+          "key": "C",
+          "text": "SYN flood"
+        },
+        {
+          "key": "D",
+          "text": "Smurf attack"
+        }
+      ],
+      "answer": "A",
+      "explanation": "A P2P attack abuses networks such as DC++ to redirect clients without a botnet."
+    },
+    {
+      "id": "m11-q14",
+      "module": "M11",
+      "stem": "An analyst injects guesses into compressed HTTPS requests and compares ciphertext lengths to recover a cookie one character at a time. Which attack is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "CRIME"
+        },
+        {
+          "key": "B",
+          "text": "CSRF"
+        },
+        {
+          "key": "C",
+          "text": "ARP spoofing"
+        },
+        {
+          "key": "D",
+          "text": "RST hijacking"
+        }
+      ],
+      "answer": "A",
+      "explanation": "CRIME exploits DEFLATE compression length changes to infer secrets."
+    },
+    {
+      "id": "m09-q12",
+      "module": "M09",
+      "stem": "A fraudulent email is tailored with project details for three engineers, rather than sent broadly. What attack type is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Spear phishing"
+        },
+        {
+          "key": "B",
+          "text": "Whaling"
+        },
+        {
+          "key": "C",
+          "text": "Pharming"
+        },
+        {
+          "key": "D",
+          "text": "Chain letter"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Spear phishing is customized for a specific person or small group."
+    },
+    {
+      "id": "m09-q23",
+      "module": "M09",
+      "stem": "A fake support account watches for public complaints on a social platform, replies first, and sends a credential-stealing help link. What attack is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Angler phishing"
+        },
+        {
+          "key": "B",
+          "text": "Catfishing"
+        },
+        {
+          "key": "C",
+          "text": "Whaling"
+        },
+        {
+          "key": "D",
+          "text": "Pharming"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Angler phishing impersonates social-media customer support after a public complaint."
+    },
+    {
+      "id": "m08-q22",
+      "module": "M08",
+      "stem": "Which STP defense disables an edge port into errdisable when it receives a BPDU?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Root Guard"
+        },
+        {
+          "key": "B",
+          "text": "BPDU Guard"
+        },
+        {
+          "key": "C",
+          "text": "DAI"
+        },
+        {
+          "key": "D",
+          "text": "Port mirroring"
+        }
+      ],
+      "answer": "B",
+      "explanation": "BPDU Guard shuts edge port into errdisable on received BPDU."
+    },
+    {
+      "id": "m12-q25",
+      "module": "M12",
+      "stem": "What component monitors a high-interaction honeynet and filters outbound traffic so a compromised decoy cannot harm external systems?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Honeywall gateway"
+        },
+        {
+          "key": "B",
+          "text": "Bastion host"
+        },
+        {
+          "key": "C",
+          "text": "SOCKS proxy"
+        },
+        {
+          "key": "D",
+          "text": "NAC switch"
+        }
+      ],
+      "answer": "A",
+      "explanation": "A honeywall gateway monitors a honeynet and filters outbound traffic to contain attackers."
+    },
+    {
+      "id": "m09-q4",
+      "module": "M09",
+      "stem": "A visitor asks an employee to hold a restricted door because the visitor forgot a badge. The employee agrees and lets the visitor in. What is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Tailgating"
+        },
+        {
+          "key": "B",
+          "text": "Piggybacking"
+        },
+        {
+          "key": "C",
+          "text": "Shoulder surfing"
+        },
+        {
+          "key": "D",
+          "text": "Diversion theft"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Piggybacking gains entry with an authorized person's consent."
+    },
+    {
+      "id": "m12-q7",
+      "module": "M12",
+      "stem": "Where should an organization place its public web and mail servers while keeping internal databases separate?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Internal intranet only"
+        },
+        {
+          "key": "B",
+          "text": "Screened subnet (DMZ)"
+        },
+        {
+          "key": "C",
+          "text": "Inside a HIDS"
+        },
+        {
+          "key": "D",
+          "text": "Behind a tar pit"
+        }
+      ],
+      "answer": "B",
+      "explanation": "A DMZ hosts public-facing services; sensitive internal database servers must remain on the internal network."
+    },
+    {
+      "id": "m08-q12",
+      "module": "M08",
+      "stem": "Why can unsolicited forged ARP replies poison host caches?",
+      "options": [
+        {
+          "key": "A",
+          "text": "ARP encrypts replies"
+        },
+        {
+          "key": "B",
+          "text": "ARP is stateless and accepts unrequested replies"
+        },
+        {
+          "key": "C",
+          "text": "ARP runs only over TCP"
+        },
+        {
+          "key": "D",
+          "text": "ARP uses DNS cookies"
+        }
+      ],
+      "answer": "B",
+      "explanation": "ARP devices update cache without verifying reply source."
+    },
+    {
+      "id": "m07-q3",
+      "module": "M07",
+      "stem": "An attacker combines a legitimate application and malware into one executable so users launch both. Which component performs this binding?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Wrapper"
+        },
+        {
+          "key": "B",
+          "text": "Injector"
+        },
+        {
+          "key": "C",
+          "text": "Obfuscator"
+        },
+        {
+          "key": "D",
+          "text": "Payload"
+        }
+      ],
+      "answer": "A",
+      "explanation": "A wrapper binds a malicious program and a legitimate program into one file; IExpress Wizard is an example."
+    },
+    {
+      "id": "m08-q14",
+      "module": "M08",
+      "stem": "DAI validates ARP traffic against which prerequisite data source?",
+      "options": [
+        {
+          "key": "A",
+          "text": "CAM flooding log"
+        },
+        {
+          "key": "B",
+          "text": "DHCP snooping binding table"
+        },
+        {
+          "key": "C",
+          "text": "STP root table"
+        },
+        {
+          "key": "D",
+          "text": "DNS cache"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Dynamic ARP Inspection compares ARP against DHCP snooping bindings."
+    },
+    {
+      "id": "m07-q14",
+      "module": "M07",
+      "stem": "An internal host makes suspicious outbound TCP connections on port 31337. Which legacy Trojan is most associated with this port?",
+      "options": [
+        {
+          "key": "A",
+          "text": "NetBus"
+        },
+        {
+          "key": "B",
+          "text": "SubSeven"
+        },
+        {
+          "key": "C",
+          "text": "Back Orifice"
+        },
+        {
+          "key": "D",
+          "text": "njRAT"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Back Orifice uses port 31337."
+    },
+    {
+      "id": "m10-q6",
+      "module": "M10",
+      "stem": "A newly compromised machine downloads its payload from a separate repository using HTTP. Which propagation method is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Autonomous propagation"
+        },
+        {
+          "key": "B",
+          "text": "Back-chaining propagation"
+        },
+        {
+          "key": "C",
+          "text": "Central source propagation"
+        },
+        {
+          "key": "D",
+          "text": "Permutation propagation"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Central source propagation downloads the toolkit from a central server via channels such as HTTP, FTP, or RPC."
+    },
+    {
+      "id": "m07-q10",
+      "module": "M07",
+      "stem": "Attackers add hidden startup tasks and service backdoors so access survives reboots. Which APT phase is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Initial Intrusion"
+        },
+        {
+          "key": "B",
+          "text": "Expansion"
+        },
+        {
+          "key": "C",
+          "text": "Persistence"
+        },
+        {
+          "key": "D",
+          "text": "Cleanup"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Persistence establishes ways to return after reboot, such as services, drivers, and startup tasks."
+    },
+    {
+      "id": "m10-q13",
+      "module": "M10",
+      "stem": "A legacy system crashes while reassembling an IP packet larger than the allowed maximum. Which RFC defines the 65,535-byte limit?",
+      "options": [
+        {
+          "key": "A",
+          "text": "RFC 3704"
+        },
+        {
+          "key": "B",
+          "text": "RFC 791"
+        },
+        {
+          "key": "C",
+          "text": "RFC 1918"
+        },
+        {
+          "key": "D",
+          "text": "RFC 8200"
+        }
+      ],
+      "answer": "B",
+      "explanation": "RFC 791 sets the maximum IP packet size at 65,535 bytes, the limit abused by Ping of Death."
+    },
+    {
+      "id": "m11-q21",
+      "module": "M11",
+      "stem": "A remote attacker cannot observe replies from a target but guesses ISN and next sequence values to send one-way commands. What is this called?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Blind hijacking"
+        },
+        {
+          "key": "B",
+          "text": "MITM"
+        },
+        {
+          "key": "C",
+          "text": "Passive hijacking"
+        },
+        {
+          "key": "D",
+          "text": "Session donation"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Blind hijacking guesses values without viewing server responses."
+    },
+    {
+      "id": "m11-q27",
+      "module": "M11",
+      "stem": "Which cookie attribute stops the browser from sending the cookie in third-party cross-site requests, helping stop request forgery?",
+      "options": [
+        {
+          "key": "A",
+          "text": "SameSite"
+        },
+        {
+          "key": "B",
+          "text": "HttpOnly"
+        },
+        {
+          "key": "C",
+          "text": "Secure"
+        },
+        {
+          "key": "D",
+          "text": "Pragma"
+        }
+      ],
+      "answer": "A",
+      "explanation": "SameSite mitigates CSRF by restricting cross-site cookie sending."
+    },
+    {
+      "id": "m12-q23",
+      "module": "M12",
+      "stem": "An AMSI bypass hooks AmsiScanBuffer in memory so every scanned script gets AMSI_RESULT_CLEAN. Which bypass category is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "PowerShell downgrade"
+        },
+        {
+          "key": "B",
+          "text": "Memory hijacking"
+        },
+        {
+          "key": "C",
+          "text": "String concatenation"
+        },
+        {
+          "key": "D",
+          "text": "DTP spoofing"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Memory hijacking changes AmsiScanBuffer behavior so it always reports a clean result."
+    },
+    {
+      "id": "m11-q22",
+      "module": "M11",
+      "stem": "Why is a forged UDP response often easier to race to a client than a forged TCP packet?",
+      "options": [
+        {
+          "key": "A",
+          "text": "UDP has no handshake, sequencing, or acknowledgments"
+        },
+        {
+          "key": "B",
+          "text": "UDP encrypts every packet"
+        },
+        {
+          "key": "C",
+          "text": "UDP requires IPsec"
+        },
+        {
+          "key": "D",
+          "text": "UDP has longer session IDs"
+        }
+      ],
+      "answer": "A",
+      "explanation": "UDP is connectionless and has no sequence numbers or ACKs to predict."
+    },
+    {
+      "id": "m11-q11",
+      "module": "M11",
+      "stem": "Before a victim logs in, an attacker obtains a legitimate unauthenticated SID and keeps it alive. Which session-fixation phase is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Entrance"
+        },
+        {
+          "key": "B",
+          "text": "Injection"
+        },
+        {
+          "key": "C",
+          "text": "Session set-up"
+        },
+        {
+          "key": "D",
+          "text": "Desynchronization"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Session set-up is where the attacker acquires the trap SID."
+    },
+    {
+      "id": "m08-q30",
+      "module": "M08",
+      "stem": "Which Nmap command invokes built-in script for promiscuous-mode sniffer detection?",
+      "options": [
+        {
+          "key": "A",
+          "text": "nmap --script=sniffer-detect [Target IP or Range]"
+        },
+        {
+          "key": "B",
+          "text": "nmap -sS --arp-poison [Target IP or Range]"
+        },
+        {
+          "key": "C",
+          "text": "nmap --macof [Target IP or Range]"
+        },
+        {
+          "key": "D",
+          "text": "nmap --dhcp-starvation [Target IP or Range]"
+        }
+      ],
+      "answer": "A",
+      "explanation": "NSE sniffer-detect script probes for promiscuous adapters."
+    },
+    {
+      "id": "m07-q26",
+      "module": "M07",
+      "stem": "Which PE section normally contains executable instructions?",
+      "options": [
+        {
+          "key": "A",
+          "text": ".data"
+        },
+        {
+          "key": "B",
+          "text": ".rsrc"
+        },
+        {
+          "key": "C",
+          "text": ".text"
+        },
+        {
+          "key": "D",
+          "text": ".meta"
+        }
+      ],
+      "answer": "C",
+      "explanation": "The PE .text section contains executable instructions."
+    },
+    {
+      "id": "m10-q24",
+      "module": "M10",
+      "stem": "Bots send SYN packets with a victim's forged source address to third-party servers, which return SYN/ACKs to the victim. What is this called?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Distributed reflection DoS"
+        },
+        {
+          "key": "B",
+          "text": "SYN flood"
+        },
+        {
+          "key": "C",
+          "text": "Ping of Death"
+        },
+        {
+          "key": "D",
+          "text": "ACK/PUSH ACK flood"
+        }
+      ],
+      "answer": "A",
+      "explanation": "DRDoS uses spoofed requests and third-party reflectors to send replies to the victim."
+    },
+    {
+      "id": "m11-q2",
+      "module": "M11",
+      "stem": "A server issues IDs such as ORD-8841, ORD-8842, and ORD-8843. Which weakness most directly lets an attacker infer another user's token?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Predictable token generation"
+        },
+        {
+          "key": "B",
+          "text": "Token binding"
+        },
+        {
+          "key": "C",
+          "text": "HSTS"
+        },
+        {
+          "key": "D",
+          "text": "IPsec tunnel mode"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Sequential IDs expose predictable token math for session prediction."
+    },
+    {
+      "id": "m10-q3",
+      "module": "M10",
+      "stem": "Malware on an employee laptop searches only systems on its own private office network. Which scanning method is it using?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Random scanning"
+        },
+        {
+          "key": "B",
+          "text": "Topological scanning"
+        },
+        {
+          "key": "C",
+          "text": "Local subnet scanning"
+        },
+        {
+          "key": "D",
+          "text": "Hit-list scanning"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Local subnet scanning hunts hosts only on the infected system's internal network."
+    },
+    {
+      "id": "m10-q11",
+      "module": "M10",
+      "stem": "A firewall's connection table is saturated by traffic, and analysts quantify the flood in packets per second. Which category best describes it?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Protocol attack"
+        },
+        {
+          "key": "B",
+          "text": "Volumetric attack"
+        },
+        {
+          "key": "C",
+          "text": "Permanent DoS"
+        },
+        {
+          "key": "D",
+          "text": "Pulse wave DDoS"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Protocol attacks exhaust connection state tables and are measured in pps or connections per second."
+    },
+    {
+      "id": "m09-q16",
+      "module": "M09",
+      "stem": "A malicious page replaces itself with a fake webmail sign-in screen while the user is viewing another tab. When the user returns, credentials are entered. What attack is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Tabnabbing"
+        },
+        {
+          "key": "B",
+          "text": "Reverse tabnabbing"
+        },
+        {
+          "key": "C",
+          "text": "Pharming"
+        },
+        {
+          "key": "D",
+          "text": "Angler phishing"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Tabnabbing changes an inactive tab into a fake login page."
+    },
+    {
+      "id": "m12-q9",
+      "module": "M12",
+      "stem": "Which YARA section contains Boolean logic that decides whether a scanned file matches?",
+      "options": [
+        {
+          "key": "A",
+          "text": "meta"
+        },
+        {
+          "key": "B",
+          "text": "strings"
+        },
+        {
+          "key": "C",
+          "text": "condition"
+        },
+        {
+          "key": "D",
+          "text": "content"
+        }
+      ],
+      "answer": "C",
+      "explanation": "The YARA condition section uses Boolean logic to decide if the rule evaluates true."
+    },
+    {
+      "id": "m09-q28",
+      "module": "M09",
+      "stem": "A thief uses another person's health information to obtain treatment, leaving incorrect diagnoses and allergies in that person's records. Which identity theft type is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Medical identity theft"
+        },
+        {
+          "key": "B",
+          "text": "Synthetic identity theft"
+        },
+        {
+          "key": "C",
+          "text": "Tax identity theft"
+        },
+        {
+          "key": "D",
+          "text": "Driver's license identity theft"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Medical identity theft is the most dangerous because false records can cause life-threatening care errors."
+    },
+    {
+      "id": "m11-q15",
+      "module": "M11",
+      "stem": "A TLS service repeats an AES-GCM nonce, enabling forged cryptographic material and injected code. Which named attack applies?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Forbidden Attack"
+        },
+        {
+          "key": "B",
+          "text": "Session donation"
+        },
+        {
+          "key": "C",
+          "text": "XSS"
+        },
+        {
+          "key": "D",
+          "text": "UDP hijacking"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Forbidden Attack exploits reused TLS nonces with AES-GCM."
+    },
+    {
+      "id": "m09-q8",
+      "module": "M09",
+      "stem": "A fake IT worker offers to repair a slow laptop only if the employee enters their password into a supplied diagnostic tool. What is the attack?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Quid pro quo"
+        },
+        {
+          "key": "B",
+          "text": "Dumpster diving"
+        },
+        {
+          "key": "C",
+          "text": "Honey trap"
+        },
+        {
+          "key": "D",
+          "text": "Pharming"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Quid pro quo is an explicit offer of service or value in exchange for access or secrets."
+    },
+    {
+      "id": "m08-q17",
+      "module": "M08",
+      "stem": "Fake router advertisements with high preference and long lifetime cause hosts to choose attacker as gateway. What protocol is abused?",
+      "options": [
+        {
+          "key": "A",
+          "text": "IRDP"
+        },
+        {
+          "key": "B",
+          "text": "STP"
+        },
+        {
+          "key": "C",
+          "text": "FTP"
+        },
+        {
+          "key": "D",
+          "text": "SNMPv3"
+        }
+      ],
+      "answer": "A",
+      "explanation": "IRDP spoofing sends fake ICMP Router Discovery advertisements."
+    },
+    {
+      "id": "m10-q18",
+      "module": "M10",
+      "stem": "A malicious client transmits HTTP request headers very slowly and never finishes the request, tying up web-server connections. What kind of HTTP attack is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "HTTP POST attack"
+        },
+        {
+          "key": "B",
+          "text": "HTTP GET attack"
+        },
+        {
+          "key": "C",
+          "text": "SYN-ACK flood"
+        },
+        {
+          "key": "D",
+          "text": "NTP amplification"
+        }
+      ],
+      "answer": "B",
+      "explanation": "An HTTP GET attack delays headers and leaves the server waiting for request completion."
+    },
+    {
+      "id": "m09-q25",
+      "module": "M09",
+      "stem": "A text saying 'Your account is suspended—verify now' links to a fraudulent login page. What mobile attack is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "SMiShing"
+        },
+        {
+          "key": "B",
+          "text": "Spimming"
+        },
+        {
+          "key": "C",
+          "text": "Vishing"
+        },
+        {
+          "key": "D",
+          "text": "QRLJacking"
+        }
+      ],
+      "answer": "A",
+      "explanation": "SMiShing is phishing delivered through deceptive SMS text messages."
+    },
+    {
+      "id": "m11-q6",
+      "module": "M11",
+      "stem": "A site allows unlimited guesses against short session tokens. Which attack is now especially practical?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Brute-forcing session IDs"
+        },
+        {
+          "key": "B",
+          "text": "Token binding"
+        },
+        {
+          "key": "C",
+          "text": "Oakley negotiation"
+        },
+        {
+          "key": "D",
+          "text": "ARP hardcoding"
+        }
+      ],
+      "answer": "A",
+      "explanation": "A small ID space plus no rate limit enables brute-force guessing."
+    },
+    {
+      "id": "m07-q4",
+      "module": "M07",
+      "stem": "Which malware-hiding tool primarily compresses code and file structure to reduce size and confuse scanners?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Crypter"
+        },
+        {
+          "key": "B",
+          "text": "Packer"
+        },
+        {
+          "key": "C",
+          "text": "Dropper"
+        },
+        {
+          "key": "D",
+          "text": "Exploit"
+        }
+      ],
+      "answer": "B",
+      "explanation": "A packer compresses a file; a crypter encrypts binary code with a key."
+    },
+    {
+      "id": "m09-q18",
+      "module": "M09",
+      "stem": "A user signs in normally, clicks Grant Permissions for a rogue OAuth app, and the app reads mail without learning the password. What attack is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Consent phishing"
+        },
+        {
+          "key": "B",
+          "text": "Spear phishing"
+        },
+        {
+          "key": "C",
+          "text": "Scareware"
+        },
+        {
+          "key": "D",
+          "text": "SMiShing"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Consent phishing abuses OAuth permissions instead of stealing a password."
+    },
+    {
+      "id": "m11-q19",
+      "module": "M11",
+      "stem": "After sniffing an active TCP stream, an attacker calculates the next expected sequence number and sends forged victim-source data first. What happens to the victim's later real packet?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The server treats it as duplicate or out of order"
+        },
+        {
+          "key": "B",
+          "text": "The server creates a new TLS key"
+        },
+        {
+          "key": "C",
+          "text": "The server changes it into UDP"
+        },
+        {
+          "key": "D",
+          "text": "The server renews the cookie"
+        }
+      ],
+      "answer": "A",
+      "explanation": "The injected packet advances server counters, so victim data is rejected as duplicate or out of order."
+    },
+    {
+      "id": "m10-q29",
+      "module": "M10",
+      "stem": "Cisco TCP Intercept is configured in watch mode. An incomplete handshake persists. After what interval does the router send an RST to clear the server state?",
+      "options": [
+        {
+          "key": "A",
+          "text": "17 seconds"
+        },
+        {
+          "key": "B",
+          "text": "30 seconds"
+        },
+        {
+          "key": "C",
+          "text": "75 seconds"
+        },
+        {
+          "key": "D",
+          "text": "120 seconds"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Passive Watch Mode sends an RST after 30 seconds if the handshake does not complete."
+    },
+    {
+      "id": "m12-q18",
+      "module": "M12",
+      "stem": "A rogue laptop pretends to be a switch by negotiating dynamic desirable mode, causing the real switch port to become a trunk. What attack is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Double tagging"
+        },
+        {
+          "key": "B",
+          "text": "DTP spoofing"
+        },
+        {
+          "key": "C",
+          "text": "MAC OUI analysis"
+        },
+        {
+          "key": "D",
+          "text": "ARP tar pit"
+        }
+      ],
+      "answer": "B",
+      "explanation": "DTP spoofing tricks a switch into creating an active trunk port."
+    },
+    {
+      "id": "m09-q24",
+      "module": "M09",
+      "stem": "A fraudster steals photos to build a false online persona, avoids video chats, and eventually requests money and company information. What is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Catfishing"
+        },
+        {
+          "key": "B",
+          "text": "Honey trap"
+        },
+        {
+          "key": "C",
+          "text": "Elicitation"
+        },
+        {
+          "key": "D",
+          "text": "Diversion theft"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Catfishing creates a convincing fake identity to manipulate an online relationship."
+    },
+    {
+      "id": "m10-q8",
+      "module": "M10",
+      "stem": "An exploit carries both the compromise code and attack tools in one delivery, so no follow-up download occurs. What propagation type is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Autonomous propagation"
+        },
+        {
+          "key": "B",
+          "text": "Central source propagation"
+        },
+        {
+          "key": "C",
+          "text": "Back-chaining propagation"
+        },
+        {
+          "key": "D",
+          "text": "Reflective propagation"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Autonomous propagation delivers the exploit and toolkit together during the intrusion."
+    },
+    {
+      "id": "m10-q27",
+      "module": "M10",
+      "stem": "A detector separates traffic into frequency bands and flags unusual high-frequency energy, while ordinary traffic is low-frequency. What detection approach is it using?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Wavelet-based signal analysis"
+        },
+        {
+          "key": "B",
+          "text": "Cisco TCP Intercept"
+        },
+        {
+          "key": "C",
+          "text": "Egress filtering"
+        },
+        {
+          "key": "D",
+          "text": "SYN cookies"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Wavelet analysis examines frequency energy windows; attacks create anomalous high-frequency spikes."
+    },
+    {
+      "id": "m09-q20",
+      "module": "M09",
+      "stem": "A browser pop-up falsely says the computer has severe infections and pressures the user to buy a security product. What is it?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Scareware"
+        },
+        {
+          "key": "B",
+          "text": "Hoax letter"
+        },
+        {
+          "key": "C",
+          "text": "Baiting"
+        },
+        {
+          "key": "D",
+          "text": "Search engine phishing"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Scareware uses false infection warnings to push rogue tools or purchases."
+    },
+    {
+      "id": "m07-q9",
+      "module": "M07",
+      "stem": "After compromising one workstation, attackers harvest administrator credentials and move to other servers. Which APT phase is occurring?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Expansion"
+        },
+        {
+          "key": "B",
+          "text": "Persistence"
+        },
+        {
+          "key": "C",
+          "text": "Search and Exfiltration"
+        },
+        {
+          "key": "D",
+          "text": "Preparation"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Expansion includes lateral movement, credential harvesting, and privilege escalation."
+    },
+    {
+      "id": "m07-q30",
+      "module": "M07",
+      "stem": "A security platform correlates alerts from endpoints, network, email, identity, and cloud services. What is it?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Traditional AV"
+        },
+        {
+          "key": "B",
+          "text": "NGAV"
+        },
+        {
+          "key": "C",
+          "text": "EDR"
+        },
+        {
+          "key": "D",
+          "text": "XDR"
+        }
+      ],
+      "answer": "D",
+      "explanation": "XDR correlates telemetry across enterprise layers, unlike EDR's endpoint-focused scope."
+    },
+    {
+      "id": "m07-q25",
+      "module": "M07",
+      "stem": "An analyst extracts embedded URLs and registry-path text from a suspicious executable without launching it. What analysis type is being performed?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Dynamic analysis"
+        },
+        {
+          "key": "B",
+          "text": "Static analysis"
+        },
+        {
+          "key": "C",
+          "text": "Code emulation"
+        },
+        {
+          "key": "D",
+          "text": "Interception"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Static analysis inspects file contents without executing the sample; strings or BinText can extract readable text."
+    },
+    {
+      "id": "m10-q20",
+      "module": "M10",
+      "stem": "A low-bandwidth attack keeps hundreds of HTTP connections alive by periodically sending small partial header updates. Which tool/attack is indicated?",
+      "options": [
+        {
+          "key": "A",
+          "text": "HOIC"
+        },
+        {
+          "key": "B",
+          "text": "HULK"
+        },
+        {
+          "key": "C",
+          "text": "Slowloris"
+        },
+        {
+          "key": "D",
+          "text": "LOIC"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Slowloris holds connection slots with partial valid HTTP requests and slow header updates."
+    },
+    {
+      "id": "m07-q17",
+      "module": "M07",
+      "stem": "Malware adds a fake ATM-PIN field to a genuine online-banking page. What banking-Trojan technique is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "HTML injection"
+        },
+        {
+          "key": "B",
+          "text": "Form grabbing"
+        },
+        {
+          "key": "C",
+          "text": "Credential harvesting"
+        },
+        {
+          "key": "D",
+          "text": "Packer"
+        }
+      ],
+      "answer": "A",
+      "explanation": "HTML injection inserts deceptive fields into a real bank page."
+    },
+    {
+      "id": "m08-q5",
+      "module": "M08",
+      "stem": "A Cisco admin must copy traffic from selected server VLANs to an IDS sensor without interrupting production links. What should be configured?",
+      "options": [
+        {
+          "key": "A",
+          "text": "BPDU Guard"
+        },
+        {
+          "key": "B",
+          "text": "SPAN port mirroring"
+        },
+        {
+          "key": "C",
+          "text": "DHCP starvation"
+        },
+        {
+          "key": "D",
+          "text": "Root Guard"
+        }
+      ],
+      "answer": "B",
+      "explanation": "SPAN mirrors selected ports or VLANs to analysis destination port."
+    },
+    {
+      "id": "m10-q12",
+      "module": "M10",
+      "stem": "A host receives UDP packets on many unused ports and spends resources returning ICMP Destination Unreachable messages. Which flood is underway?",
+      "options": [
+        {
+          "key": "A",
+          "text": "ICMP flood"
+        },
+        {
+          "key": "B",
+          "text": "UDP flood"
+        },
+        {
+          "key": "C",
+          "text": "SYN flood"
+        },
+        {
+          "key": "D",
+          "text": "Smurf attack"
+        }
+      ],
+      "answer": "B",
+      "explanation": "A UDP flood targets random ports and can force ICMP Destination Unreachable responses."
+    },
+    {
+      "id": "m10-q4",
+      "module": "M10",
+      "stem": "Each new infected host receives half of a prebuilt list of vulnerable machines, allowing spread to accelerate. What technique is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Permutation scanning"
+        },
+        {
+          "key": "B",
+          "text": "Hit-list scanning"
+        },
+        {
+          "key": "C",
+          "text": "Local subnet scanning"
+        },
+        {
+          "key": "D",
+          "text": "Random scanning"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Hit-list scanning begins with a prepared target list and splits it among newly infected bots."
+    },
+    {
+      "id": "m11-q1",
+      "module": "M11",
+      "stem": "A portal authenticates Mia once, then accepts every request carrying her browser ticket. An intruder copies that ticket after login and uses it to access her account. What did the intruder take over?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A new spoofed session"
+        },
+        {
+          "key": "B",
+          "text": "An already-authenticated active session"
+        },
+        {
+          "key": "C",
+          "text": "A DNS zone transfer"
+        },
+        {
+          "key": "D",
+          "text": "A TCP three-way handshake"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Session hijacking takes over an existing authenticated session."
+    },
+    {
+      "id": "m10-q16",
+      "module": "M10",
+      "stem": "A server receives many spoofed SYNs, sends SYN/ACKs, and retains unfinished connections in its listen queue. What is the standard mitigation that postpones memory allocation until a valid ACK?",
+      "options": [
+        {
+          "key": "A",
+          "text": "SYN cookies"
+        },
+        {
+          "key": "B",
+          "text": "RTBH routing"
+        },
+        {
+          "key": "C",
+          "text": "IP Source Guard"
+        },
+        {
+          "key": "D",
+          "text": "Wavelet analysis"
+        }
+      ],
+      "answer": "A",
+      "explanation": "SYN cookies avoid allocating listen-queue memory until the client returns a valid ACK."
+    },
+    {
+      "id": "m11-q28",
+      "module": "M11",
+      "stem": "A stolen session token fails on an attacker's device because it is cryptographically tied to the legitimate client's TLS key pair. What defense caused this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Token binding"
+        },
+        {
+          "key": "B",
+          "text": "Source routing"
+        },
+        {
+          "key": "C",
+          "text": "CRIME"
+        },
+        {
+          "key": "D",
+          "text": "RST hijacking"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Token binding makes a stolen cookie unusable without the client's private key."
+    },
+    {
+      "id": "m12-q5",
+      "module": "M12",
+      "stem": "A firewall checks source and destination addresses, ports, and TCP flags but keeps no session table and does not inspect payloads. Which type is it?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Packet-filtering firewall"
+        },
+        {
+          "key": "B",
+          "text": "Circuit-level gateway"
+        },
+        {
+          "key": "C",
+          "text": "Application-level firewall"
+        },
+        {
+          "key": "D",
+          "text": "Stateful multilayer firewall"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Packet filtering is stateless Layer 3/4 filtering based on packet-header fields."
+    },
+    {
+      "id": "m10-q14",
+      "module": "M10",
+      "stem": "An attacker spoofs a victim address, sends ICMP Echo requests to a broadcast network, and receives many replies at the victim. What is this attack?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Fraggle attack"
+        },
+        {
+          "key": "B",
+          "text": "NTP amplification"
+        },
+        {
+          "key": "C",
+          "text": "Smurf attack"
+        },
+        {
+          "key": "D",
+          "text": "DRDoS"
+        }
+      ],
+      "answer": "C",
+      "explanation": "A Smurf attack uses spoofed-source ICMP Echo requests sent to an IP broadcast address."
+    },
+    {
+      "id": "m09-q5",
+      "module": "M09",
+      "stem": "An intruder silently follows a badge holder through a closing secure entrance; the badge holder never notices. What is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Tailgating"
+        },
+        {
+          "key": "B",
+          "text": "Piggybacking"
+        },
+        {
+          "key": "C",
+          "text": "Elicitation"
+        },
+        {
+          "key": "D",
+          "text": "Impersonation"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Tailgating is entry without the authorized person's knowledge or consent."
+    },
+    {
+      "id": "m10-q21",
+      "module": "M10",
+      "stem": "A flood relies on randomly generated forum-page requests so that cached content cannot satisfy them. Which variant is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Single-session HTTP flood"
+        },
+        {
+          "key": "B",
+          "text": "Random recursive GET flood"
+        },
+        {
+          "key": "C",
+          "text": "Single-request HTTP flood"
+        },
+        {
+          "key": "D",
+          "text": "SYN flood"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Random recursive GET floods request randomly generated page numbers to bypass caches."
+    },
+    {
+      "id": "m12-q8",
+      "module": "M12",
+      "stem": "In a Snort rule, which direction operator means traffic can match in either direction?",
+      "options": [
+        {
+          "key": "A",
+          "text": "<-"
+        },
+        {
+          "key": "B",
+          "text": "=>"
+        },
+        {
+          "key": "C",
+          "text": "<>"
+        },
+        {
+          "key": "D",
+          "text": "!!"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Snort uses <> for bidirectional traffic; its directional operator is -> and it does not support <-."
+    },
+    {
+      "id": "m11-q23",
+      "module": "M11",
+      "stem": "An attacker sends bogus ARP replies so local hosts map a trusted IP to the attacker's MAC address. What has been poisoned?",
+      "options": [
+        {
+          "key": "A",
+          "text": "ARP tables"
+        },
+        {
+          "key": "B",
+          "text": "TLS private keys"
+        },
+        {
+          "key": "C",
+          "text": "DNS over HTTPS"
+        },
+        {
+          "key": "D",
+          "text": "ISAKMP SAs"
+        }
+      ],
+      "answer": "A",
+      "explanation": "ARP spoofing poisons ARP tables, redirecting local traffic."
+    },
+    {
+      "id": "m08-q28",
+      "module": "M08",
+      "stem": "Which analyzer is known for Google Maps plug-in showing geographic locations of public IPs in capture?",
+      "options": [
+        {
+          "key": "A",
+          "text": "OmniPeek"
+        },
+        {
+          "key": "B",
+          "text": "Wireshark"
+        },
+        {
+          "key": "C",
+          "text": "Yersinia"
+        },
+        {
+          "key": "D",
+          "text": "macof"
+        }
+      ],
+      "answer": "A",
+      "explanation": "OmniPeek includes interactive Google Maps plug-in for public IP locations."
+    },
+    {
+      "id": "m12-q21",
+      "module": "M12",
+      "stem": "Which signed Windows binary from the note can register and execute a malicious DLL to bypass application whitelisting?",
+      "options": [
+        {
+          "key": "A",
+          "text": "regsvr32.exe"
+        },
+        {
+          "key": "B",
+          "text": "traceroute.exe"
+        },
+        {
+          "key": "C",
+          "text": "yarGen.exe"
+        },
+        {
+          "key": "D",
+          "text": "LaBrea.exe"
+        }
+      ],
+      "answer": "A",
+      "explanation": "regsvr32.exe can be abused as a signed proxy tool to register and execute malicious DLLs."
+    },
+    {
+      "id": "m08-q2",
+      "module": "M08",
+      "stem": "At which OSI layer does network sniffing occur?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Physical layer"
+        },
+        {
+          "key": "B",
+          "text": "Data Link layer"
+        },
+        {
+          "key": "C",
+          "text": "Network layer"
+        },
+        {
+          "key": "D",
+          "text": "Application layer"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Sniffing occurs at OSI Layer 2, Data Link."
+    },
+    {
+      "id": "m10-q15",
+      "module": "M10",
+      "stem": "A time server is abused with monlist requests to amplify traffic toward a spoofed victim. Which UDP port is central to this attack?",
+      "options": [
+        {
+          "key": "A",
+          "text": "53"
+        },
+        {
+          "key": "B",
+          "text": "69"
+        },
+        {
+          "key": "C",
+          "text": "123"
+        },
+        {
+          "key": "D",
+          "text": "161"
+        }
+      ],
+      "answer": "C",
+      "explanation": "NTP amplification abuses NTP on UDP port 123 and can use the monlist command."
+    },
+    {
+      "id": "m08-q10",
+      "module": "M08",
+      "stem": "Which DHCP DORA message confirms client lease after its DHCPREQUEST?",
+      "options": [
+        {
+          "key": "A",
+          "text": "DHCPDISCOVER"
+        },
+        {
+          "key": "B",
+          "text": "DHCPOFFER"
+        },
+        {
+          "key": "C",
+          "text": "DHCPACK"
+        },
+        {
+          "key": "D",
+          "text": "DHCPNAK"
+        }
+      ],
+      "answer": "C",
+      "explanation": "DHCPACK acknowledges and confirms lease."
+    },
+    {
+      "id": "m10-q1",
+      "module": "M10",
+      "stem": "A retailer's public checkout site becomes unreachable after one hostile workstation overwhelms it with traffic. Which attack classification best fits?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Distributed denial-of-service"
+        },
+        {
+          "key": "B",
+          "text": "Denial-of-service"
+        },
+        {
+          "key": "C",
+          "text": "Distributed reflection DoS"
+        },
+        {
+          "key": "D",
+          "text": "Permanent DoS"
+        }
+      ],
+      "answer": "B",
+      "explanation": "A DoS attack originates from one bad computer; a DDoS uses many computers."
+    },
+    {
+      "id": "m07-q15",
+      "module": "M07",
+      "stem": "Which Trojan is associated with default port 1177?",
+      "options": [
+        {
+          "key": "A",
+          "text": "DarkComet RAT"
+        },
+        {
+          "key": "B",
+          "text": "njRAT"
+        },
+        {
+          "key": "C",
+          "text": "Back Orifice"
+        },
+        {
+          "key": "D",
+          "text": "NetBus"
+        }
+      ],
+      "answer": "B",
+      "explanation": "njRAT is associated with port 1177."
+    },
+    {
+      "id": "m10-q26",
+      "module": "M10",
+      "stem": "An analyst uses cumulative differences between actual and expected flow rates over time to spot automated worm scanning. Which method is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Activity profiling"
+        },
+        {
+          "key": "B",
+          "text": "Wavelet-based signal analysis"
+        },
+        {
+          "key": "C",
+          "text": "Sequential change-point detection using CUSUM"
+        },
+        {
+          "key": "D",
+          "text": "Bogon filtering"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Sequential change-point detection uses CUSUM to identify rate changes associated with automated worm scanning."
+    },
+    {
+      "id": "m09-q2",
+      "module": "M09",
+      "stem": "A scammer identifies a dissatisfied employee as the person most likely to cooperate. Which attack phase has occurred?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Target selection"
+        },
+        {
+          "key": "B",
+          "text": "Exploitation"
+        },
+        {
+          "key": "C",
+          "text": "Marketing"
+        },
+        {
+          "key": "D",
+          "text": "Sabotage"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Choosing a particular vulnerable person is target selection."
+    },
+    {
+      "id": "m12-q22",
+      "module": "M12",
+      "stem": "Why does running powershell -version 2 bypass AMSI inspection according to the note?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Version 2 encrypts every script"
+        },
+        {
+          "key": "B",
+          "text": "Version 2 removes Windows Defender"
+        },
+        {
+          "key": "C",
+          "text": "The legacy engine predates and lacks AMSI code"
+        },
+        {
+          "key": "D",
+          "text": "Version 2 sends scripts to DNS"
+        }
+      ],
+      "answer": "C",
+      "explanation": "PowerShell 2.0 predates AMSI, so its legacy runtime has no AMSI scanning hooks."
+    },
+    {
+      "id": "m09-q6",
+      "module": "M09",
+      "stem": "A caller chats warmly with a new hire and casually gets the internal VPN name and help-desk process without making a direct request. Which technique is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Vishing"
+        },
+        {
+          "key": "B",
+          "text": "Elicitation"
+        },
+        {
+          "key": "C",
+          "text": "Baiting"
+        },
+        {
+          "key": "D",
+          "text": "Whaling"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Elicitation extracts sensitive information through seemingly casual conversation."
+    },
+    {
+      "id": "m12-q2",
+      "module": "M12",
+      "stem": "A real exploit succeeds against a server, but the monitoring system generates no alert. Which result occurred?",
+      "options": [
+        {
+          "key": "A",
+          "text": "True positive"
+        },
+        {
+          "key": "B",
+          "text": "False positive"
+        },
+        {
+          "key": "C",
+          "text": "False negative"
+        },
+        {
+          "key": "D",
+          "text": "True negative"
+        }
+      ],
+      "answer": "C",
+      "explanation": "A false negative means an attack happened without an alert and is the most dangerous IDS failure."
+    },
+    {
+      "id": "m11-q8",
+      "module": "M11",
+      "stem": "Why can Man-in-the-Browser fraud succeed even when the user used HTTPS and completed 2FA?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It changes traffic before TLS encrypts it, after authentication"
+        },
+        {
+          "key": "B",
+          "text": "It breaks Diffie-Hellman remotely"
+        },
+        {
+          "key": "C",
+          "text": "It requires no logged-in user"
+        },
+        {
+          "key": "D",
+          "text": "It only attacks DNS requests"
+        }
+      ],
+      "answer": "A",
+      "explanation": "MitB acts inside the authenticated browser before outgoing encryption."
+    },
+    {
+      "id": "m12-q28",
+      "module": "M12",
+      "stem": "A scanner completes a TCP handshake, then stalls because the defender advertises Window: 0. Which named Layer 4 tar pit demonstrates this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Cowrie"
+        },
+        {
+          "key": "B",
+          "text": "Honeytrap"
+        },
+        {
+          "key": "C",
+          "text": "LaBrea"
+        },
+        {
+          "key": "D",
+          "text": "AmsiTrigger"
+        }
+      ],
+      "answer": "C",
+      "explanation": "LaBrea is a Layer 4 tar pit that sends a zero TCP window to hold connections open."
+    },
+    {
+      "id": "m08-q18",
+      "module": "M08",
+      "stem": "A laptop impersonates a switch using DTP and successfully negotiates 802.1Q trunk. Which VLAN hopping method succeeded?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Switch spoofing"
+        },
+        {
+          "key": "B",
+          "text": "Double tagging"
+        },
+        {
+          "key": "C",
+          "text": "Port stealing"
+        },
+        {
+          "key": "D",
+          "text": "DHCP starvation"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Switch spoofing emulates switch and negotiates trunk via DTP."
+    },
+    {
+      "id": "m08-q27",
+      "module": "M08",
+      "stem": "An examiner wants packets whose TCP reset flag is set. Which display filter works?",
+      "options": [
+        {
+          "key": "A",
+          "text": "tcp.flags.reset == 1"
+        },
+        {
+          "key": "B",
+          "text": "tcp.reset = true"
+        },
+        {
+          "key": "C",
+          "text": "ip.reset == 1"
+        },
+        {
+          "key": "D",
+          "text": "tcp.analysis.retransmission"
+        }
+      ],
+      "answer": "A",
+      "explanation": "tcp.flags.reset == 1 isolates TCP reset packets."
+    },
+    {
+      "id": "m07-q23",
+      "module": "M07",
+      "stem": "An intruder abuses PowerShell, WMI, and mshta.exe already present in Windows to run malicious commands. These trusted utilities are called what?",
+      "options": [
+        {
+          "key": "A",
+          "text": "LOLBins"
+        },
+        {
+          "key": "B",
+          "text": "YARA rules"
+        },
+        {
+          "key": "C",
+          "text": "PE headers"
+        },
+        {
+          "key": "D",
+          "text": "TAN grabbers"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Living off the Land Binaries are legitimate built-in tools hijacked for malicious execution."
+    },
+    {
+      "id": "m12-q24",
+      "module": "M12",
+      "stem": "A decoy exposes only basic service banners and rejects unexpected commands, so an intruder cannot fully compromise it. What interaction level is it?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Low-interaction"
+        },
+        {
+          "key": "B",
+          "text": "Medium-interaction"
+        },
+        {
+          "key": "C",
+          "text": "High-interaction"
+        },
+        {
+          "key": "D",
+          "text": "Pure honeynet"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Low-interaction honeypots emulate limited services and cannot be fully rooted."
+    },
+    {
+      "id": "m09-q9",
+      "module": "M09",
+      "stem": "An attacker breaks a workstation, posts a card advertising repair help, then waits for the employee to call. Which technique is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Reverse social engineering"
+        },
+        {
+          "key": "B",
+          "text": "Vishing"
+        },
+        {
+          "key": "C",
+          "text": "Search engine phishing"
+        },
+        {
+          "key": "D",
+          "text": "Spimming"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Reverse social engineering follows sabotage, marketing, and support, causing the victim to contact the attacker."
+    },
+    {
+      "id": "m11-q4",
+      "module": "M11",
+      "stem": "A listener captures packets and records credentials but never modifies traffic or interrupts either endpoint. Which hijacking mode is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Active hijacking"
+        },
+        {
+          "key": "B",
+          "text": "Blind hijacking"
+        },
+        {
+          "key": "C",
+          "text": "Passive hijacking"
+        },
+        {
+          "key": "D",
+          "text": "RST hijacking"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Passive hijacking only observes and records traffic."
+    },
+    {
+      "id": "m11-q7",
+      "module": "M11",
+      "stem": "A banking Trojan changes a payment recipient inside the victim's browser after login, then alters the displayed receipt. Which component is it manipulating?",
+      "options": [
+        {
+          "key": "A",
+          "text": "ARP cache"
+        },
+        {
+          "key": "B",
+          "text": "Document Object Model"
+        },
+        {
+          "key": "C",
+          "text": "IPsec SA"
+        },
+        {
+          "key": "D",
+          "text": "DNS resolver"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Man-in-the-Browser malware rewrites form fields through the browser DOM."
+    },
+    {
+      "id": "m11-q20",
+      "module": "M11",
+      "stem": "A forged TCP packet uses a correct ACK number and RST flag, causing a target to drop a Telnet connection. What is the main result?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Session takeover with command control"
+        },
+        {
+          "key": "B",
+          "text": "Denial of service and CLOSED state"
+        },
+        {
+          "key": "C",
+          "text": "Cookie theft by script"
+        },
+        {
+          "key": "D",
+          "text": "Encrypted DNS resolution"
+        }
+      ],
+      "answer": "B",
+      "explanation": "RST hijacking kills the connection; it is a DoS, not session control."
+    },
+    {
+      "id": "m07-q19",
+      "module": "M07",
+      "stem": "Malware independently copies itself through a network without a host file or user action. Which type is it?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Worm"
+        },
+        {
+          "key": "B",
+          "text": "Virus"
+        },
+        {
+          "key": "C",
+          "text": "Trojan"
+        },
+        {
+          "key": "D",
+          "text": "Dropper"
+        }
+      ],
+      "answer": "A",
+      "explanation": "A worm is self-contained and spreads automatically across networks."
+    },
+    {
+      "id": "m11-q16",
+      "module": "M11",
+      "stem": "A tester coerces a Domain Controller to authenticate to a rogue listener through MS-EFSRPC. Which API call is central to this PetitPotam chain?",
+      "options": [
+        {
+          "key": "A",
+          "text": "EfsRpcOpenFileRaw"
+        },
+        {
+          "key": "B",
+          "text": "SYN+ACK"
+        },
+        {
+          "key": "C",
+          "text": "Cache-Control"
+        },
+        {
+          "key": "D",
+          "text": "Diffie-Hellman"
+        }
+      ],
+      "answer": "A",
+      "explanation": "PetitPotam uses the MS-EFSRPC EfsRpcOpenFileRaw call."
+    },
+    {
+      "id": "m10-q30",
+      "module": "M10",
+      "stem": "During a major flood, an ISP advertises a route that sends victim-bound traffic to null0 before it reaches the customer link. What defense is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Remotely Triggered Black Hole filtering"
+        },
+        {
+          "key": "B",
+          "text": "IP Source Guard"
+        },
+        {
+          "key": "C",
+          "text": "Service degradation"
+        },
+        {
+          "key": "D",
+          "text": "High-interaction honeynet"
+        }
+      ],
+      "answer": "A",
+      "explanation": "RTBH uses BGP host routes to redirect victim-bound attack traffic to the null0 interface."
+    },
+    {
+      "id": "m12-q1",
+      "module": "M12",
+      "stem": "A sensor is connected to a mirrored switch port, observes packets, and emails analysts when it finds suspicious traffic. It cannot stop packets. What is it?",
+      "options": [
+        {
+          "key": "A",
+          "text": "IPS"
+        },
+        {
+          "key": "B",
+          "text": "IDS"
+        },
+        {
+          "key": "C",
+          "text": "Application proxy"
+        },
+        {
+          "key": "D",
+          "text": "Circuit-level gateway"
+        }
+      ],
+      "answer": "B",
+      "explanation": "An IDS passively detects, logs, and alerts; it is not inline to block traffic."
+    },
+    {
+      "id": "m08-q25",
+      "module": "M08",
+      "stem": "In Wireshark, which feature rebuilds segmented TCP packets into readable application conversation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Follow TCP Stream"
+        },
+        {
+          "key": "B",
+          "text": "Promiscuous Scanner"
+        },
+        {
+          "key": "C",
+          "text": "Root Guard"
+        },
+        {
+          "key": "D",
+          "text": "MAC sticky"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Follow TCP Stream reassembles TCP session into application-layer conversation."
+    },
+    {
+      "id": "m09-q29",
+      "module": "M09",
+      "stem": "A criminal combines a real SSN with an invented name, date of birth, and address to create a fictional borrower. What is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Synthetic identity theft"
+        },
+        {
+          "key": "B",
+          "text": "Identity cloning and concealment"
+        },
+        {
+          "key": "C",
+          "text": "Child identity theft"
+        },
+        {
+          "key": "D",
+          "text": "Financial identity theft"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Synthetic identity theft combines real and fake data to form a new fictional identity."
+    },
+    {
+      "id": "m10-q10",
+      "module": "M10",
+      "stem": "A defender reports an attack exhausting the organization’s internet circuit; the metric is gigabits per second. What attack class is being measured?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Application-layer attack"
+        },
+        {
+          "key": "B",
+          "text": "Protocol attack"
+        },
+        {
+          "key": "C",
+          "text": "Volumetric attack"
+        },
+        {
+          "key": "D",
+          "text": "PDoS attack"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Volumetric attacks consume bandwidth and are measured in bits per second."
+    },
+    {
+      "id": "m08-q1",
+      "module": "M08",
+      "stem": "An analyst configures a NIC to accept every frame that reaches its port, including frames addressed to other hosts. Which NIC mode is enabled?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Monitor mode"
+        },
+        {
+          "key": "B",
+          "text": "Promiscuous mode"
+        },
+        {
+          "key": "C",
+          "text": "Trunk mode"
+        },
+        {
+          "key": "D",
+          "text": "Fail-open mode"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Promiscuous mode lets NIC capture every frame reaching it."
+    },
+    {
+      "id": "m12-q29",
+      "module": "M12",
+      "stem": "Which perimeter control removes packet ambiguity by ordering out-of-sequence packets, handling overlaps, and discarding malformed headers before IDS inspection?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Traffic normalization"
+        },
+        {
+          "key": "B",
+          "text": "Banner grabbing"
+        },
+        {
+          "key": "C",
+          "text": "Source routing"
+        },
+        {
+          "key": "D",
+          "text": "CPL side-loading"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Traffic normalization ensures the IDS and target see the same cleaned, unambiguous packet stream."
+    },
+    {
+      "id": "m10-q7",
+      "module": "M10",
+      "stem": "After exploitation, a victim opens a TFTP connection back to the attacking host to retrieve malware. Which propagation method occurred?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Central source propagation"
+        },
+        {
+          "key": "B",
+          "text": "Back-chaining propagation"
+        },
+        {
+          "key": "C",
+          "text": "Autonomous propagation"
+        },
+        {
+          "key": "D",
+          "text": "Hit-list propagation"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Back-chaining has the victim download directly from the attacking host, commonly through TFTP."
+    },
+    {
+      "id": "m12-q16",
+      "module": "M12",
+      "stem": "A user needs an encrypted channel that turns one SSH connection into an internal SOCKS proxy. Which SSH forwarding mode is required?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Local port forwarding"
+        },
+        {
+          "key": "B",
+          "text": "Remote port forwarding"
+        },
+        {
+          "key": "C",
+          "text": "Dynamic port forwarding"
+        },
+        {
+          "key": "D",
+          "text": "Double-tag forwarding"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Dynamic SSH port forwarding turns the SSH session into an internal SOCKS proxy."
+    }
+  ]
+}

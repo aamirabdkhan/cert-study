@@ -1,0 +1,242 @@
+[
+  {
+    "id": "m14-q1",
+    "module": "M14",
+    "stem": "During reconnaissance, a tester sends an HTTP TRACE request and sees a Via header added to the echoed request. What did this most likely reveal?",
+    "options": [{"key":"A","text":"A reverse proxy modified the request"},{"key":"B","text":"A WAF disabled JavaScript"},{"key":"C","text":"A database accepted SQL"},{"key":"D","text":"A cookie used HTTPS only"}],
+    "answer": "A",
+    "explanation": "TRACE echoes the request; added Via or X-Forwarded-For headers can expose a proxy." 
+  },
+  {
+    "id": "m14-q2",
+    "module": "M14",
+    "stem": "A domain resolves to several IP addresses. Which command is appropriate for checking this DNS-level load-balancing clue?",
+    "options": [{"key":"A","text":"wafw00f"},{"key":"B","text":"dig"},{"key":"C","text":"cewl"},{"key":"D","text":"httprint"}],
+    "answer": "B",
+    "explanation": "dig checks DNS records and can show multiple IP addresses for one domain." 
+  },
+  {
+    "id": "m14-q3",
+    "module": "M14",
+    "stem": "Which tool checks both DNS responses and HTTP header differences to help identify a load balancer?",
+    "options": [{"key":"A","text":"DIRB"},{"key":"B","text":"ExifTool"},{"key":"C","text":"lbd"},{"key":"D","text":"SoapUI"}],
+    "answer": "C",
+    "explanation": "lbd is a Load Balancing Detector that examines DNS and HTTP-level evidence." 
+  },
+  {
+    "id": "m14-q4",
+    "module": "M14",
+    "stem": "A site adds unusual cookies, changes response headers, and sometimes drops probing connections. What defensive component is the tester likely fingerprinting?",
+    "options": [{"key":"A","text":"API gateway"},{"key":"B","text":"WAF"},{"key":"C","text":"RASP"},{"key":"D","text":"SCA tool"}],
+    "answer": "B",
+    "explanation": "Custom cookies, altered responses, and dropped connections are common WAF detection signs." 
+  },
+  {
+    "id": "m14-q5",
+    "module": "M14",
+    "stem": "Which command-line tool fingerprints a web application firewall by examining custom cookies, response codes, and dropped packets?",
+    "options": [{"key":"A","text":"whatweb -v <target-url>"},{"key":"B","text":"lbd <domain>"},{"key":"C","text":"wafw00f <target-url>"},{"key":"D","text":"dirb <target-url>"}],
+    "answer": "C",
+    "explanation": "WAFW00F is designed to detect and fingerprint WAFs." 
+  },
+  {
+    "id": "m14-q6",
+    "module": "M14",
+    "stem": "A response sets a cookie named PHPSESSID. What backend technology does this most strongly suggest?",
+    "options": [{"key":"A","text":"PHP"},{"key":"B","text":"Java application server"},{"key":"C","text":"Microsoft IIS using ASP"},{"key":"D","text":"ASP.NET"}],
+    "answer": "A",
+    "explanation": "PHPSESSID is associated with a PHP backend." 
+  },
+  {
+    "id": "m14-q7",
+    "module": "M14",
+    "stem": "A server administrator falsifies the public Server banner. Which tool can still identify the server through signature comparison?",
+    "options": [{"key":"A","text":"Kiterunner"},{"key":"B","text":"httprint"},{"key":"C","text":"CeWL"},{"key":"D","text":"N-Stalker"}],
+    "answer": "B",
+    "explanation": "httprint fingerprints server software using signatures even when banners are changed." 
+  },
+  {
+    "id": "m14-q8",
+    "module": "M14",
+    "stem": "A tester wants verbose technology details from a tool with over 1,800 plugins. Which command fits?",
+    "options": [{"key":"A","text":"whatweb -v <target-url>"},{"key":"B","text":"gobuster dir -u <target-url> -w common.txt"},{"key":"C","text":"kr scan <target-url> -w <wordlist>"},{"key":"D","text":"nmap -sV --script=http-enum <target-domain>"}],
+    "answer": "A",
+    "explanation": "WhatWeb uses many plugins, and -v enables verbose details." 
+  },
+  {
+    "id": "m14-q9",
+    "module": "M14",
+    "stem": "Which Gobuster option limits directory-enumeration output to successful HTTP 200 responses?",
+    "options": [{"key":"A","text":"-q"},{"key":"B","text":"-n"},{"key":"C","text":"-o"},{"key":"D","text":"-s 200"}],
+    "answer": "D",
+    "explanation": "The -s 200 filter shows only pages returning status 200." 
+  },
+  {
+    "id": "m14-q10",
+    "module": "M14",
+    "stem": "An assessor needs a custom wordlist based on words found across a company website. Which tool should they use?",
+    "options": [{"key":"A","text":"CeWL"},{"key":"B","text":"Wappalyzer"},{"key":"C","text":"WS-Attacker"},{"key":"D","text":"AppSpider"}],
+    "answer": "A",
+    "explanation": "CeWL crawls pages and builds a custom wordlist from unique words." 
+  },
+  {
+    "id": "m14-q11",
+    "module": "M14",
+    "stem": "A hidden price field is altered from 100 to 1 after checkout is clicked but before the request reaches the server. What is the definitive testing approach described?",
+    "options": [{"key":"A","text":"Change the DNS record"},{"key":"B","text":"Intercept and edit the HTTP request with Burp Suite or OWASP ZAP"},{"key":"C","text":"Set HttpOnly on the cookie"},{"key":"D","text":"Use an XML parser"}],
+    "answer": "B",
+    "explanation": "An interception proxy can modify the live request after client-side validation." 
+  },
+  {
+    "id": "m14-q12",
+    "module": "M14",
+    "stem": "A request contains account=123&account=999. On PHP running with Apache, which account value is used?",
+    "options": [{"key":"A","text":"123 only"},{"key":"B","text":"123,999"},{"key":"C","text":"999 only"},{"key":"D","text":"Neither value"}],
+    "answer": "C",
+    "explanation": "PHP/Apache uses the last duplicate parameter value." 
+  },
+  {
+    "id": "m14-q13",
+    "module": "M14",
+    "stem": "A logged-in customer changes receipt?id=1005 to receipt?id=1006 and receives another customer's receipt. What flaw is present?",
+    "options": [{"key":"A","text":"CSRF"},{"key":"B","text":"IDOR"},{"key":"C","text":"XML bomb"},{"key":"D","text":"Clickjacking"}],
+    "answer": "B",
+    "explanation": "IDOR occurs when direct object identifiers are accepted without authorization checks." 
+  },
+  {
+    "id": "m14-q14",
+    "module": "M14",
+    "stem": "A malicious script is saved in a discussion post and executes for every visitor who opens that post. Which XSS type is this?",
+    "options": [{"key":"A","text":"Reflected XSS"},{"key":"B","text":"DOM-based XSS"},{"key":"C","text":"Stored XSS"},{"key":"D","text":"Session fixation"}],
+    "answer": "C",
+    "explanation": "Stored XSS persists in server-side data and runs for later visitors." 
+  },
+  {
+    "id": "m14-q15",
+    "module": "M14",
+    "stem": "Client-side code processes attacker-controlled data using document.location or eval() without the payload reaching the backend. What type of XSS is this?",
+    "options": [{"key":"A","text":"DOM-based XSS"},{"key":"B","text":"Reflected XSS"},{"key":"C","text":"Stored XSS"},{"key":"D","text":"SSRF"}],
+    "answer": "A",
+    "explanation": "DOM-based XSS occurs entirely in the browser's document processing." 
+  },
+  {
+    "id": "m14-q16",
+    "module": "M14",
+    "stem": "An attacker causes a victim's already-authenticated browser to submit a money-transfer request. Which trust relationship is abused?",
+    "options": [{"key":"A","text":"Internal systems trusting the web server"},{"key":"B","text":"The website trusting the user's browser session"},{"key":"C","text":"A proxy trusting DNS"},{"key":"D","text":"An XML parser trusting entities"}],
+    "answer": "B",
+    "explanation": "CSRF abuses a site's trust in the authenticated browser and its session." 
+  },
+  {
+    "id": "m14-q17",
+    "module": "M14",
+    "stem": "A URL import feature is tricked into requesting an internal cloud metadata service. What attack is being performed?",
+    "options": [{"key":"A","text":"SSRF"},{"key":"B","text":"HPP"},{"key":"C","text":"BFLA"},{"key":"D","text":"Session replay"}],
+    "answer": "A",
+    "explanation": "SSRF coerces the web server into making requests to internal or otherwise unreachable resources." 
+  },
+  {
+    "id": "m14-q18",
+    "module": "M14",
+    "stem": "A login form reveals 'Invalid password' for real accounts but 'User does not exist' for unknown names. What weakness does this create?",
+    "options": [{"key":"A","text":"Username enumeration"},{"key":"B","text":"Cookie replay"},{"key":"C","text":"BOPLA"},{"key":"D","text":"Clickjacking"}],
+    "answer": "A",
+    "explanation": "Different messages reveal whether a username is valid." 
+  },
+  {
+    "id": "m14-q19",
+    "module": "M14",
+    "stem": "A reset request is intercepted and its Host header is changed to an attacker domain, so the reset token is sent there. What attack is this?",
+    "options": [{"key":"A","text":"OAuth redirect manipulation"},{"key":"B","text":"Password reset poisoning via Host header"},{"key":"C","text":"BOLA"},{"key":"D","text":"WebSocket origin bypass"}],
+    "answer": "B",
+    "explanation": "Poisoning the Host header can cause reset links to use an attacker-controlled domain." 
+  },
+  {
+    "id": "m14-q20",
+    "module": "M14",
+    "stem": "An attacker chooses a valid session token, gets a victim to use it before login, and later reuses it after the victim authenticates. What is this called?",
+    "options": [{"key":"A","text":"Session fixation"},{"key":"B","text":"Session hijacking by replay"},{"key":"C","text":"CSRF"},{"key":"D","text":"MFA tampering"}],
+    "answer": "A",
+    "explanation": "Session fixation pre-sets the token before the victim authenticates." 
+  },
+  {
+    "id": "m14-q21",
+    "module": "M14",
+    "stem": "A user changes GET /api/v1/users/555 to GET /api/v1/users/556 and receives user 556's data. Which API risk is this?",
+    "options": [{"key":"A","text":"Broken Authentication"},{"key":"B","text":"BOLA"},{"key":"C","text":"BFLA"},{"key":"D","text":"Unrestricted Resource Consumption"}],
+    "answer": "B",
+    "explanation": "Broken Object Level Authorization is API IDOR involving unauthorized data objects." 
+  },
+  {
+    "id": "m14-q22",
+    "module": "M14",
+    "stem": "A regular API user invokes DELETE where only an administrator should be allowed to remove accounts. Which API vulnerability applies?",
+    "options": [{"key":"A","text":"BOPLA"},{"key":"B","text":"BOLA"},{"key":"C","text":"BFLA"},{"key":"D","text":"Broken Authentication"}],
+    "answer": "C",
+    "explanation": "Broken Function Level Authorization permits unauthorized actions or functions." 
+  },
+  {
+    "id": "m14-q23",
+    "module": "M14",
+    "stem": "A tiny XML payload uses nested entities that expand until CPU and memory are exhausted. What attack name best fits?",
+    "options": [{"key":"A","text":"XML Bomb (Billion Laughs)"},{"key":"B","text":"XXE disclosure"},{"key":"C","text":"SQL injection"},{"key":"D","text":"HPP"}],
+    "answer": "A",
+    "explanation": "An XML Bomb, also called Billion Laughs, abuses recursive entity expansion." 
+  },
+  {
+    "id": "m14-q24",
+    "module": "M14",
+    "stem": "What two controls protect a webhook receiver from forged notifications and replayed old notifications?",
+    "options": [{"key":"A","text":"Secure and HttpOnly flags"},{"key":"B","text":"HMAC signatures and timestamps"},{"key":"C","text":"Prepared statements and stored procedures"},{"key":"D","text":"WSS and Origin validation"}],
+    "answer": "B",
+    "explanation": "HMAC verifies authenticity and timestamps help reject replayed messages." 
+  },
+  {
+    "id": "m14-q25",
+    "module": "M14",
+    "stem": "Which tool uses real-world API route wordlists to discover hidden API endpoints?",
+    "options": [{"key":"A","text":"Kiterunner"},{"key":"B","text":"ExifTool"},{"key":"C","text":"Vega"},{"key":"D","text":"BuiltWith"}],
+    "answer": "A",
+    "explanation": "Kiterunner scans for hidden API routes using endpoint wordlists." 
+  },
+  {
+    "id": "m14-q26",
+    "module": "M14",
+    "stem": "Where should an API gateway be placed to inspect public traffic before it reaches private corporate servers?",
+    "options": [{"key":"A","text":"Inside each user's browser"},{"key":"B","text":"In the DMZ"},{"key":"C","text":"Only in the database"},{"key":"D","text":"Inside a third-party library"}],
+    "answer": "B",
+    "explanation": "The note places the API gateway in the DMZ between the internet and private servers." 
+  },
+  {
+    "id": "m14-q27",
+    "module": "M14",
+    "stem": "What is the primary CEH defense against SQL injection when accepting database input?",
+    "options": [{"key":"A","text":"Input sanitization alone"},{"key":"B","text":"A WAF signature alone"},{"key":"C","text":"Parameterized queries or prepared statements"},{"key":"D","text":"A SameSite cookie"}],
+    "answer": "C",
+    "explanation": "Parameterized queries or prepared statements are the definitive defense specified for SQL injection." 
+  },
+  {
+    "id": "m14-q28",
+    "module": "M14",
+    "stem": "Which response header setting prevents every site, including the application's own site, from framing a page?",
+    "options": [{"key":"A","text":"X-Frame-Options: SAMEORIGIN"},{"key":"B","text":"X-Frame-Options: DENY"},{"key":"C","text":"HttpOnly: true"},{"key":"D","text":"SameSite: Lax"}],
+    "answer": "B",
+    "explanation": "X-Frame-Options: DENY blocks all framing and counters clickjacking." 
+  },
+  {
+    "id": "m14-q29",
+    "module": "M14",
+    "stem": "Which cookie flag prevents JavaScript from reading a session cookie through document.cookie?",
+    "options": [{"key":"A","text":"Secure"},{"key":"B","text":"SameSite"},{"key":"C","text":"HttpOnly"},{"key":"D","text":"Strict-Transport-Security"}],
+    "answer": "C",
+    "explanation": "HttpOnly blocks client-side JavaScript access, reducing XSS cookie theft." 
+  },
+  {
+    "id": "m14-q30",
+    "module": "M14",
+    "stem": "Which technology runs inside an application's runtime and can block attacks using application context, including unknown zero-days?",
+    "options": [{"key":"A","text":"WAF"},{"key":"B","text":"RASP"},{"key":"C","text":"Reverse proxy"},{"key":"D","text":"SCA"}],
+    "answer": "B",
+    "explanation": "RASP is embedded in the runtime, unlike a perimeter WAF, and monitors behavior from inside the application." 
+  }
+]

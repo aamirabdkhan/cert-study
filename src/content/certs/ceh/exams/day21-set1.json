@@ -1,0 +1,3133 @@
+{
+  "id": "day21-set1",
+  "title": "Practice Exam #3 — Set 1",
+  "dayLabel": "Day 21 · M13–M18",
+  "count": 125,
+  "questions": [
+    {
+      "id": "m16-q1",
+      "module": "M16",
+      "stem": "A site inventory lists a Wi-Fi name as \"LabNet\". Which statement best describes this identifier?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It is the AP's unique 48-bit MAC address"
+        },
+        {
+          "key": "B",
+          "text": "It is a case-sensitive network name of up to 32 alphanumeric characters"
+        },
+        {
+          "key": "C",
+          "text": "It is the shared WPA2 passphrase"
+        },
+        {
+          "key": "D",
+          "text": "It is the client association token"
+        }
+      ],
+      "answer": "B",
+      "explanation": "SSID is human-readable network name. It is case-sensitive and can contain up to 32 alphanumeric characters."
+    },
+    {
+      "id": "m13-q6",
+      "module": "M13",
+      "stem": "An Apache administrator needs incoming URLs converted into clean custom paths. Which module should be enabled?",
+      "options": [
+        {
+          "key": "A",
+          "text": "mod_proxy"
+        },
+        {
+          "key": "B",
+          "text": "mod_rewrite"
+        },
+        {
+          "key": "C",
+          "text": "mod_auth"
+        },
+        {
+          "key": "D",
+          "text": "mod_ssl"
+        }
+      ],
+      "answer": "B",
+      "explanation": "mod_rewrite rewrites incoming URLs into custom or clean URLs."
+    },
+    {
+      "id": "m13-q30",
+      "module": "M13",
+      "stem": "Defender baselines web-file hashes, then emails alert when PHP file changes or new script appears. What defense category is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Web Application Firewall"
+        },
+        {
+          "key": "B",
+          "text": "Website Change Detection System"
+        },
+        {
+          "key": "C",
+          "text": "DNS amplification filter"
+        },
+        {
+          "key": "D",
+          "text": "Virtual Hosting"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Website Change Detection System compares current hashes and file characteristics against master baseline."
+    },
+    {
+      "id": "m18-q21",
+      "module": "M18",
+      "stem": "Where should an industrial network place boundary zone containing proxies and database replication servers?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Between Purdue Levels 0 and 1"
+        },
+        {
+          "key": "B",
+          "text": "Between Purdue Levels 2 and 3"
+        },
+        {
+          "key": "C",
+          "text": "Between Purdue Levels 4 and 5"
+        },
+        {
+          "key": "D",
+          "text": "Between Purdue Levels 4 and 3"
+        }
+      ],
+      "answer": "D",
+      "explanation": "IDMZ sits between Level 4 business logistics and Level 3 site operations."
+    },
+    {
+      "id": "m15-q22",
+      "module": "M15",
+      "stem": "A scan must restrict testing to Boolean blind and UNION methods. Which sqlmap technique letters belong together?",
+      "options": [
+        {
+          "key": "A",
+          "text": "B and U"
+        },
+        {
+          "key": "B",
+          "text": "E and S"
+        },
+        {
+          "key": "C",
+          "text": "T and Q"
+        },
+        {
+          "key": "D",
+          "text": "U and R"
+        }
+      ],
+      "answer": "A",
+      "explanation": "B means Boolean blind; U means UNION query-based."
+    },
+    {
+      "id": "m13-q10",
+      "module": "M13",
+      "stem": "On an Nginx host, which process reads configuration, binds ports, and controls worker startup or shutdown?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Cache Manager"
+        },
+        {
+          "key": "B",
+          "text": "Proxy Cache"
+        },
+        {
+          "key": "C",
+          "text": "Master Process"
+        },
+        {
+          "key": "D",
+          "text": "Cache Loader"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Nginx Master Process reads configuration, binds ports, and manages workers."
+    },
+    {
+      "id": "m14-q5",
+      "module": "M14",
+      "stem": "Which command-line tool fingerprints a web application firewall by examining custom cookies, response codes, and dropped packets?",
+      "options": [
+        {
+          "key": "A",
+          "text": "whatweb -v <target-url>"
+        },
+        {
+          "key": "B",
+          "text": "lbd <domain>"
+        },
+        {
+          "key": "C",
+          "text": "wafw00f <target-url>"
+        },
+        {
+          "key": "D",
+          "text": "dirb <target-url>"
+        }
+      ],
+      "answer": "C",
+      "explanation": "WAFW00F is designed to detect and fingerprint WAFs."
+    },
+    {
+      "id": "m16-q16",
+      "module": "M16",
+      "stem": "During WPA2 key installation, what does AP deliver in final step after receiving client SNonce and MIC?",
+      "options": [
+        {
+          "key": "A",
+          "text": "ANonce"
+        },
+        {
+          "key": "B",
+          "text": "GTK"
+        },
+        {
+          "key": "C",
+          "text": "SSID"
+        },
+        {
+          "key": "D",
+          "text": "WPS PIN"
+        }
+      ],
+      "answer": "B",
+      "explanation": "AP delivers Group Temporal Key (GTK) in final installation step."
+    },
+    {
+      "id": "m15-q23",
+      "module": "M15",
+      "stem": "WAF searches for literal `UNION`, but payload arrives as `UN/**/ION`. Which evasion method is used?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Inline comments"
+        },
+        {
+          "key": "B",
+          "text": "Null-byte injection"
+        },
+        {
+          "key": "C",
+          "text": "Parameterization"
+        },
+        {
+          "key": "D",
+          "text": "Least privilege"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Inline comments split keyword while database ignores comment text."
+    },
+    {
+      "id": "m14-q12",
+      "module": "M14",
+      "stem": "A request contains account=123&account=999. On PHP running with Apache, which account value is used?",
+      "options": [
+        {
+          "key": "A",
+          "text": "123 only"
+        },
+        {
+          "key": "B",
+          "text": "123,999"
+        },
+        {
+          "key": "C",
+          "text": "999 only"
+        },
+        {
+          "key": "D",
+          "text": "Neither value"
+        }
+      ],
+      "answer": "C",
+      "explanation": "PHP/Apache uses the last duplicate parameter value."
+    },
+    {
+      "id": "m15-q3",
+      "module": "M15",
+      "stem": "Tester sees database error messages directly in same browser response after malformed input. Which SQLi family is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Out-of-band SQLi"
+        },
+        {
+          "key": "B",
+          "text": "Inferential SQLi"
+        },
+        {
+          "key": "C",
+          "text": "In-band SQLi"
+        },
+        {
+          "key": "D",
+          "text": "Second-order SQLi"
+        }
+      ],
+      "answer": "C",
+      "explanation": "In-band SQLi returns errors or extracted data through same channel."
+    },
+    {
+      "id": "m18-q7",
+      "module": "M18",
+      "stem": "An appliance accepts its factory password forever. Which OWASP IoT weakness is present?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Insufficient privacy protection"
+        },
+        {
+          "key": "B",
+          "text": "Lack of device management"
+        },
+        {
+          "key": "C",
+          "text": "Weak, guessable, or hardcoded passwords"
+        },
+        {
+          "key": "D",
+          "text": "Lack of physical hardening"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Permanent factory credentials are weak, guessable, or hardcoded passwords."
+    },
+    {
+      "id": "m18-q9",
+      "module": "M18",
+      "stem": "During disposal, a company wants retired sensors cleaned and unauthorized hardware denied connection. Which device-management defense matches?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Device blacklisting and secure decommissioning"
+        },
+        {
+          "key": "B",
+          "text": "Rolling window scheme"
+        },
+        {
+          "key": "C",
+          "text": "MSSQL lateral movement"
+        },
+        {
+          "key": "D",
+          "text": "Port 23 filtering only"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Device management includes blocking unknown hardware and securely wiping decommissioned units."
+    },
+    {
+      "id": "m18-q19",
+      "module": "M18",
+      "stem": "A refinery uses interconnected local controllers to manage processes inside one facility. What system is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "DCS"
+        },
+        {
+          "key": "B",
+          "text": "SCADA"
+        },
+        {
+          "key": "C",
+          "text": "RTU"
+        },
+        {
+          "key": "D",
+          "text": "IED"
+        }
+      ],
+      "answer": "A",
+      "explanation": "A DCS controls localized operations within one facility."
+    },
+    {
+      "id": "m15-q11",
+      "module": "M15",
+      "stem": "Hostile username stores harmlessly at registration, then executes later when reporting feature rebuilds SQL with stored value. What attack?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Second-order SQLi"
+        },
+        {
+          "key": "B",
+          "text": "Error-based SQLi"
+        },
+        {
+          "key": "C",
+          "text": "HTTP parameter pollution"
+        },
+        {
+          "key": "D",
+          "text": "Inline query SQLi"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Second-order SQLi stores payload first, executes when app later reuses it unsafely."
+    },
+    {
+      "id": "m13-q24",
+      "module": "M13",
+      "stem": "Which Burp Suite feature evaluates session-ID randomness and cryptographic strength?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Repeater"
+        },
+        {
+          "key": "B",
+          "text": "Sequencer"
+        },
+        {
+          "key": "C",
+          "text": "Intruder"
+        },
+        {
+          "key": "D",
+          "text": "Proxy Cache"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Burp Suite Sequencer analyzes session token randomness and predictability."
+    },
+    {
+      "id": "m14-q14",
+      "module": "M14",
+      "stem": "A malicious script is saved in a discussion post and executes for every visitor who opens that post. Which XSS type is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Reflected XSS"
+        },
+        {
+          "key": "B",
+          "text": "DOM-based XSS"
+        },
+        {
+          "key": "C",
+          "text": "Stored XSS"
+        },
+        {
+          "key": "D",
+          "text": "Session fixation"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Stored XSS persists in server-side data and runs for later visitors."
+    },
+    {
+      "id": "m16-q2",
+      "module": "M16",
+      "stem": "An analyst needs identifier for one specific AP radio, not its broadcast network name. What should analyst record?",
+      "options": [
+        {
+          "key": "A",
+          "text": "BSSID, AP's unique 48-bit MAC address"
+        },
+        {
+          "key": "B",
+          "text": "SSID, client-selected service name"
+        },
+        {
+          "key": "C",
+          "text": "GTK, broadcast encryption key"
+        },
+        {
+          "key": "D",
+          "text": "SNonce, client random number"
+        }
+      ],
+      "answer": "A",
+      "explanation": "BSSID identifies access point hardware with its unique 48-bit MAC address."
+    },
+    {
+      "id": "m13-q16",
+      "module": "M13",
+      "stem": "A forged second response becomes stored under popular cached URL, so later users receive malicious page. What result?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Session hijacking"
+        },
+        {
+          "key": "B",
+          "text": "Frontjacking"
+        },
+        {
+          "key": "C",
+          "text": "Web cache poisoning"
+        },
+        {
+          "key": "D",
+          "text": "DNS amplification"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Web cache poisoning stores rogue response in intermediate cache for future visitors."
+    },
+    {
+      "id": "m14-q29",
+      "module": "M14",
+      "stem": "Which cookie flag prevents JavaScript from reading a session cookie through document.cookie?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Secure"
+        },
+        {
+          "key": "B",
+          "text": "SameSite"
+        },
+        {
+          "key": "C",
+          "text": "HttpOnly"
+        },
+        {
+          "key": "D",
+          "text": "Strict-Transport-Security"
+        }
+      ],
+      "answer": "C",
+      "explanation": "HttpOnly blocks client-side JavaScript access, reducing XSS cookie theft."
+    },
+    {
+      "id": "m15-q9",
+      "module": "M15",
+      "stem": "MSSQL database must leak data where web response is blocked, but DNS lookups work. Which extended procedure supports this route?",
+      "options": [
+        {
+          "key": "A",
+          "text": "master.dbo.xp_dirtree"
+        },
+        {
+          "key": "B",
+          "text": "sys_exec"
+        },
+        {
+          "key": "C",
+          "text": "UTL_HTTP.request"
+        },
+        {
+          "key": "D",
+          "text": "LOAD_FILE"
+        }
+      ],
+      "answer": "A",
+      "explanation": "xp_dirtree can trigger network path lookup and DNS exfiltration."
+    },
+    {
+      "id": "m13-q15",
+      "module": "M13",
+      "stem": "What injected characters make server interpret one request as two HTTP responses?",
+      "options": [
+        {
+          "key": "A",
+          "text": "CRLF (`\\r\\n` or `%0d%0a`)"
+        },
+        {
+          "key": "B",
+          "text": "`END_HEADERS`"
+        },
+        {
+          "key": "C",
+          "text": "`../`"
+        },
+        {
+          "key": "D",
+          "text": "`Host:` only"
+        }
+      ],
+      "answer": "A",
+      "explanation": "CRLF injection enables HTTP response-splitting."
+    },
+    {
+      "id": "m14-q28",
+      "module": "M14",
+      "stem": "Which response header setting prevents every site, including the application's own site, from framing a page?",
+      "options": [
+        {
+          "key": "A",
+          "text": "X-Frame-Options: SAMEORIGIN"
+        },
+        {
+          "key": "B",
+          "text": "X-Frame-Options: DENY"
+        },
+        {
+          "key": "C",
+          "text": "HttpOnly: true"
+        },
+        {
+          "key": "D",
+          "text": "SameSite: Lax"
+        }
+      ],
+      "answer": "B",
+      "explanation": "X-Frame-Options: DENY blocks all framing and counters clickjacking."
+    },
+    {
+      "id": "m14-q2",
+      "module": "M14",
+      "stem": "A domain resolves to several IP addresses. Which command is appropriate for checking this DNS-level load-balancing clue?",
+      "options": [
+        {
+          "key": "A",
+          "text": "wafw00f"
+        },
+        {
+          "key": "B",
+          "text": "dig"
+        },
+        {
+          "key": "C",
+          "text": "cewl"
+        },
+        {
+          "key": "D",
+          "text": "httprint"
+        }
+      ],
+      "answer": "B",
+      "explanation": "dig checks DNS records and can show multiple IP addresses for one domain."
+    },
+    {
+      "id": "m16-q11",
+      "module": "M16",
+      "stem": "Which attack uses captured WEP traffic statistically to recover secret key after weak IV collection?",
+      "options": [
+        {
+          "key": "A",
+          "text": "KRACK"
+        },
+        {
+          "key": "B",
+          "text": "Dragonblood"
+        },
+        {
+          "key": "C",
+          "text": "FMS"
+        },
+        {
+          "key": "D",
+          "text": "aLTEr"
+        }
+      ],
+      "answer": "C",
+      "explanation": "FMS (Fluhrer-Mantin-Shamir) statistical cryptanalysis recovers WEP key from weak-IV traffic."
+    },
+    {
+      "id": "m15-q12",
+      "module": "M15",
+      "stem": "Which MSSQL feature gives database query ability to run operating-system command?",
+      "options": [
+        {
+          "key": "A",
+          "text": "xp_cmdshell"
+        },
+        {
+          "key": "B",
+          "text": "information_schema"
+        },
+        {
+          "key": "C",
+          "text": "SYS.USER_TABLES"
+        },
+        {
+          "key": "D",
+          "text": "CONCAT"
+        }
+      ],
+      "answer": "A",
+      "explanation": "xp_cmdshell executes OS commands from Microsoft SQL Server."
+    },
+    {
+      "id": "m16-q9",
+      "module": "M16",
+      "stem": "During a long-range assessment, tester needs curved wire-dish antenna for focused eavesdropping several miles away. Which antenna is described?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Parabolic grid"
+        },
+        {
+          "key": "B",
+          "text": "Omnidirectional"
+        },
+        {
+          "key": "C",
+          "text": "Dipole"
+        },
+        {
+          "key": "D",
+          "text": "MIMO array"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Parabolic grid antennas are curved wire dishes for focused long-distance work, up to 10 miles."
+    },
+    {
+      "id": "m15-q2",
+      "module": "M15",
+      "stem": "An application logs each visitor's original page URL to a database. Which HTTP header is injection vector if unsanitized?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Cookie"
+        },
+        {
+          "key": "B",
+          "text": "Referer"
+        },
+        {
+          "key": "C",
+          "text": "Content-Length"
+        },
+        {
+          "key": "D",
+          "text": "Accept-Encoding"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Referer reports link from which visitor arrived and can be stored unsafely."
+    },
+    {
+      "id": "m14-q20",
+      "module": "M14",
+      "stem": "An attacker chooses a valid session token, gets a victim to use it before login, and later reuses it after the victim authenticates. What is this called?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Session fixation"
+        },
+        {
+          "key": "B",
+          "text": "Session hijacking by replay"
+        },
+        {
+          "key": "C",
+          "text": "CSRF"
+        },
+        {
+          "key": "D",
+          "text": "MFA tampering"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Session fixation pre-sets the token before the victim authenticates."
+    },
+    {
+      "id": "m17-q27",
+      "module": "M17",
+      "stem": "A tester disables certificate checks in a running app by injecting custom JavaScript into its memory. Which SSL-pinning bypass method is being used?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Static smali patching with Apktool"
+        },
+        {
+          "key": "B",
+          "text": "Dynamic hooking with Frida"
+        },
+        {
+          "key": "C",
+          "text": "Wireless ADB exploitation"
+        },
+        {
+          "key": "D",
+          "text": "Man-in-the-Disk"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Frida dynamically injects JavaScript into a running app to disable certificate checks."
+    },
+    {
+      "id": "m16-q13",
+      "module": "M16",
+      "stem": "A legacy WPA deployment still uses RC4 but avoids WEP's short-IV problem with a 48-bit IV and changing temporal keys. What protocol provides this wrapper?",
+      "options": [
+        {
+          "key": "A",
+          "text": "CCMP"
+        },
+        {
+          "key": "B",
+          "text": "TKIP"
+        },
+        {
+          "key": "C",
+          "text": "SAE"
+        },
+        {
+          "key": "D",
+          "text": "OWE"
+        }
+      ],
+      "answer": "B",
+      "explanation": "WPA's TKIP wraps RC4, uses 48-bit IVs, and changes temporal keys."
+    },
+    {
+      "id": "m17-q19",
+      "module": "M17",
+      "stem": "Which drozer command identifies an app's exported activities, broadcast receivers, content providers, and services?",
+      "options": [
+        {
+          "key": "A",
+          "text": "run app.package.list"
+        },
+        {
+          "key": "B",
+          "text": "run app.package.attacksurface <package_name>"
+        },
+        {
+          "key": "C",
+          "text": "run app.activity.info -a <package_name>"
+        },
+        {
+          "key": "D",
+          "text": "run app.activity.start --component <package_name> <activity_name>"
+        }
+      ],
+      "answer": "B",
+      "explanation": "app.package.attacksurface scans and counts exported attack-surface components."
+    },
+    {
+      "id": "m14-q26",
+      "module": "M14",
+      "stem": "Where should an API gateway be placed to inspect public traffic before it reaches private corporate servers?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Inside each user's browser"
+        },
+        {
+          "key": "B",
+          "text": "In the DMZ"
+        },
+        {
+          "key": "C",
+          "text": "Only in the database"
+        },
+        {
+          "key": "D",
+          "text": "Inside a third-party library"
+        }
+      ],
+      "answer": "B",
+      "explanation": "The note places the API gateway in the DMZ between the internet and private servers."
+    },
+    {
+      "id": "m15-q27",
+      "module": "M15",
+      "stem": "Why is a stored procedure still vulnerable when it concatenates raw `@Name` into dynamic SQL?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Concatenation makes raw input executable query text"
+        },
+        {
+          "key": "B",
+          "text": "Stored procedures cannot query tables"
+        },
+        {
+          "key": "C",
+          "text": "It disables all database permissions"
+        },
+        {
+          "key": "D",
+          "text": "It only works with MySQL"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Stored procedures protect only when they avoid dynamic raw-string SQL and use parameters."
+    },
+    {
+      "id": "m18-q1",
+      "module": "M18",
+      "stem": "A smart irrigation sensor measures soil moisture while its motorized valve changes water flow. Which IoT layer contains these field components?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Mobile interface layer"
+        },
+        {
+          "key": "B",
+          "text": "Cloud platform layer"
+        },
+        {
+          "key": "C",
+          "text": "Physical gadget (edge) layer"
+        },
+        {
+          "key": "D",
+          "text": "Gateway layer"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Sensors and actuators in field hardware belong to physical gadget, or edge, layer."
+    },
+    {
+      "id": "m17-q28",
+      "module": "M17",
+      "stem": "An app stores downloaded executable updates on shared external storage without hash verification. Another app overwrites the update before execution. What attack is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Agent Smith"
+        },
+        {
+          "key": "B",
+          "text": "Spearphone"
+        },
+        {
+          "key": "C",
+          "text": "Man-in-the-Disk"
+        },
+        {
+          "key": "D",
+          "text": "Bluesnarfing"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Man-in-the-Disk tampers with unprotected files in shared external storage."
+    },
+    {
+      "id": "m14-q13",
+      "module": "M14",
+      "stem": "A logged-in customer changes receipt?id=1005 to receipt?id=1006 and receives another customer's receipt. What flaw is present?",
+      "options": [
+        {
+          "key": "A",
+          "text": "CSRF"
+        },
+        {
+          "key": "B",
+          "text": "IDOR"
+        },
+        {
+          "key": "C",
+          "text": "XML bomb"
+        },
+        {
+          "key": "D",
+          "text": "Clickjacking"
+        }
+      ],
+      "answer": "B",
+      "explanation": "IDOR occurs when direct object identifiers are accepted without authorization checks."
+    },
+    {
+      "id": "m13-q7",
+      "module": "M13",
+      "stem": "Which IIS component alone operates in Kernel Mode and receives web requests first?",
+      "options": [
+        {
+          "key": "A",
+          "text": "WAS"
+        },
+        {
+          "key": "B",
+          "text": "WWW Service"
+        },
+        {
+          "key": "C",
+          "text": "HTTP.sys"
+        },
+        {
+          "key": "D",
+          "text": "w3wp.exe"
+        }
+      ],
+      "answer": "C",
+      "explanation": "HTTP.sys is IIS kernel-mode protocol listener."
+    },
+    {
+      "id": "m15-q13",
+      "module": "M15",
+      "stem": "A MySQL injection attempts to read `/etc/passwd` into query result. Which function is relevant?",
+      "options": [
+        {
+          "key": "A",
+          "text": "LOAD_FILE()"
+        },
+        {
+          "key": "B",
+          "text": "WAITFOR DELAY"
+        },
+        {
+          "key": "C",
+          "text": "sys.objects"
+        },
+        {
+          "key": "D",
+          "text": "CHAR()"
+        }
+      ],
+      "answer": "A",
+      "explanation": "MySQL LOAD_FILE() reads local file contents."
+    },
+    {
+      "id": "m14-q18",
+      "module": "M14",
+      "stem": "A login form reveals 'Invalid password' for real accounts but 'User does not exist' for unknown names. What weakness does this create?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Username enumeration"
+        },
+        {
+          "key": "B",
+          "text": "Cookie replay"
+        },
+        {
+          "key": "C",
+          "text": "BOPLA"
+        },
+        {
+          "key": "D",
+          "text": "Clickjacking"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Different messages reveal whether a username is valid."
+    },
+    {
+      "id": "m13-q12",
+      "module": "M13",
+      "stem": "Bots spoof victim IP in small recursive requests to open resolvers, causing large replies to hit victim. What attack?",
+      "options": [
+        {
+          "key": "A",
+          "text": "DNS amplification"
+        },
+        {
+          "key": "B",
+          "text": "DNS server hijacking"
+        },
+        {
+          "key": "C",
+          "text": "HTTP response-splitting"
+        },
+        {
+          "key": "D",
+          "text": "Session hijacking"
+        }
+      ],
+      "answer": "A",
+      "explanation": "DNS amplification uses spoofed source IPs and amplified resolver responses for DDoS."
+    },
+    {
+      "id": "m15-q17",
+      "module": "M15",
+      "stem": "Which MySQL catalog is primary source for enumerating tables and columns?",
+      "options": [
+        {
+          "key": "A",
+          "text": "information_schema"
+        },
+        {
+          "key": "B",
+          "text": "SYS.ALL_TABLES"
+        },
+        {
+          "key": "C",
+          "text": "MSysAccessObjects"
+        },
+        {
+          "key": "D",
+          "text": "master.dbo.sys.databases"
+        }
+      ],
+      "answer": "A",
+      "explanation": "MySQL exposes metadata through information_schema.tables and information_schema.columns."
+    },
+    {
+      "id": "m13-q8",
+      "module": "M13",
+      "stem": "IIS must start isolated page-rendering process within a site Application Pool. Which service launches it?",
+      "options": [
+        {
+          "key": "A",
+          "text": "HTTP.sys"
+        },
+        {
+          "key": "B",
+          "text": "WAS"
+        },
+        {
+          "key": "C",
+          "text": "inetinfo.exe"
+        },
+        {
+          "key": "D",
+          "text": "ApplicationHost.config"
+        }
+      ],
+      "answer": "B",
+      "explanation": "WAS starts w3wp.exe inside designated Application Pool."
+    },
+    {
+      "id": "m14-q23",
+      "module": "M14",
+      "stem": "A tiny XML payload uses nested entities that expand until CPU and memory are exhausted. What attack name best fits?",
+      "options": [
+        {
+          "key": "A",
+          "text": "XML Bomb (Billion Laughs)"
+        },
+        {
+          "key": "B",
+          "text": "XXE disclosure"
+        },
+        {
+          "key": "C",
+          "text": "SQL injection"
+        },
+        {
+          "key": "D",
+          "text": "HPP"
+        }
+      ],
+      "answer": "A",
+      "explanation": "An XML Bomb, also called Billion Laughs, abuses recursive entity expansion."
+    },
+    {
+      "id": "m15-q26",
+      "module": "M15",
+      "stem": "Which design prevents user text from becoming executable SQL by compiling placeholders before input is supplied?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Prepared statements"
+        },
+        {
+          "key": "B",
+          "text": "Keyword blacklist"
+        },
+        {
+          "key": "C",
+          "text": "Detailed error page"
+        },
+        {
+          "key": "D",
+          "text": "Dynamic stored procedure"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Parameterized prepared statements keep query structure separate from data."
+    },
+    {
+      "id": "m16-q24",
+      "module": "M16",
+      "stem": "A cellular attack alters encrypted 4G user traffic by flipping bits because AES-CTR lacks integrity protection. Which attack matches?",
+      "options": [
+        {
+          "key": "A",
+          "text": "KRACK"
+        },
+        {
+          "key": "B",
+          "text": "Wi-Jacking"
+        },
+        {
+          "key": "C",
+          "text": "aLTEr"
+        },
+        {
+          "key": "D",
+          "text": "FMS"
+        }
+      ],
+      "answer": "C",
+      "explanation": "aLTEr targets LTE Layer 2 user traffic, exploiting AES-CTR without cryptographic integrity."
+    },
+    {
+      "id": "m15-q25",
+      "module": "M15",
+      "stem": "Request repeats `id` parameter several times so server and WAF disagree on value. What is this tactic?",
+      "options": [
+        {
+          "key": "A",
+          "text": "HTTP parameter pollution"
+        },
+        {
+          "key": "B",
+          "text": "Boolean blind SQLi"
+        },
+        {
+          "key": "C",
+          "text": "Data type matching"
+        },
+        {
+          "key": "D",
+          "text": "Catalog enumeration"
+        }
+      ],
+      "answer": "A",
+      "explanation": "HTTP parameter pollution sends same parameter multiple times."
+    },
+    {
+      "id": "m15-q4",
+      "module": "M15",
+      "stem": "Why can `UNION SELECT` fail even after tester found correct column count?",
+      "options": [
+        {
+          "key": "A",
+          "text": "UNION requires matching data types by column"
+        },
+        {
+          "key": "B",
+          "text": "UNION only works on Oracle"
+        },
+        {
+          "key": "C",
+          "text": "UNION requires cookies"
+        },
+        {
+          "key": "D",
+          "text": "UNION always needs xp_cmdshell"
+        }
+      ],
+      "answer": "A",
+      "explanation": "UNION needs same count and compatible data types in corresponding columns."
+    },
+    {
+      "id": "m15-q30",
+      "module": "M15",
+      "stem": "Snort sees `%2D%2D` inside URL. Which SQL meta-character pattern did URL encoding represent?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Double dash comment"
+        },
+        {
+          "key": "B",
+          "text": "Single quote"
+        },
+        {
+          "key": "C",
+          "text": "Hash comment"
+        },
+        {
+          "key": "D",
+          "text": "Null byte"
+        }
+      ],
+      "answer": "A",
+      "explanation": "%2D%2D URL-decodes to `--`, SQL comment marker."
+    },
+    {
+      "id": "m17-q25",
+      "module": "M17",
+      "stem": "Which command decodes an APK into files such as AndroidManifest.xml and smali code for inspection?",
+      "options": [
+        {
+          "key": "A",
+          "text": "apktool d <App_package>.apk"
+        },
+        {
+          "key": "B",
+          "text": "apktool b <application_directory_name>"
+        },
+        {
+          "key": "C",
+          "text": "apksigner sign <malicious_file>.apk"
+        },
+        {
+          "key": "D",
+          "text": "frida-ps -Uai"
+        }
+      ],
+      "answer": "A",
+      "explanation": "apktool d disassembles an APK into readable files, including manifest and smali code."
+    },
+    {
+      "id": "m16-q20",
+      "module": "M16",
+      "stem": "An assessor wants to restrict WPS discovery scan to 5 GHz channels. Which wash option is relevant?",
+      "options": [
+        {
+          "key": "A",
+          "text": "-s"
+        },
+        {
+          "key": "B",
+          "text": "-5"
+        },
+        {
+          "key": "C",
+          "text": "-w"
+        },
+        {
+          "key": "D",
+          "text": "-0"
+        }
+      ],
+      "answer": "B",
+      "explanation": "wash -5 scans 5 GHz 802.11 channels."
+    },
+    {
+      "id": "m18-q17",
+      "module": "M18",
+      "stem": "A lab must execute an extracted MIPS router binary on an x86 workstation. Which tool enables this dynamic test?",
+      "options": [
+        {
+          "key": "A",
+          "text": "QEMU"
+        },
+        {
+          "key": "B",
+          "text": "RouterSploit"
+        },
+        {
+          "key": "C",
+          "text": "CatSniffer"
+        },
+        {
+          "key": "D",
+          "text": "NetworkMiner"
+        }
+      ],
+      "answer": "A",
+      "explanation": "QEMU emulates foreign processor architectures such as MIPS and ARM."
+    },
+    {
+      "id": "m17-q10",
+      "module": "M17",
+      "stem": "A utility app from a third-party store contacts its C&C server, then silently replaces a legitimate messaging app with a counterfeit version that shows ads and steals credentials. Which attack is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Agent Smith"
+        },
+        {
+          "key": "B",
+          "text": "Man-in-the-Disk"
+        },
+        {
+          "key": "C",
+          "text": "Spearphone"
+        },
+        {
+          "key": "D",
+          "text": "Simjacker"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Agent Smith infects utility apps and replaces legitimate apps with counterfeit versions."
+    },
+    {
+      "id": "m16-q28",
+      "module": "M16",
+      "stem": "A financial firm needs cryptographic protection against forged deauthentication frames. What should it enable?",
+      "options": [
+        {
+          "key": "A",
+          "text": "PMF under IEEE 802.11w"
+        },
+        {
+          "key": "B",
+          "text": "SSID cloaking"
+        },
+        {
+          "key": "C",
+          "text": "WEP 128-bit"
+        },
+        {
+          "key": "D",
+          "text": "WPS"
+        }
+      ],
+      "answer": "A",
+      "explanation": "PMF (IEEE 802.11w) signs management frames and stops forged deauthentication or disassociation frames."
+    },
+    {
+      "id": "m18-q28",
+      "module": "M18",
+      "stem": "Investigators see MSSQL port 1433 lateral movement, then unauthorized IEC 60870-5-104 commands switch electrical equipment. Which COSMICENERGY component performs lateral movement?",
+      "options": [
+        {
+          "key": "A",
+          "text": "LIGHTWORK"
+        },
+        {
+          "key": "B",
+          "text": "PIEHOP"
+        },
+        {
+          "key": "C",
+          "text": "FuxNet"
+        },
+        {
+          "key": "D",
+          "text": "INDUSTROYER.V2"
+        }
+      ],
+      "answer": "B",
+      "explanation": "PIEHOP moves laterally through MSSQL port 1433; LIGHTWORK injects grid commands."
+    },
+    {
+      "id": "m13-q17",
+      "module": "M13",
+      "stem": "Single HTTP/2 connection sends HEADERS then endless CONTINUATION frames, never declaring header sequence complete. Which flag is withheld?",
+      "options": [
+        {
+          "key": "A",
+          "text": "SYN"
+        },
+        {
+          "key": "B",
+          "text": "END_HEADERS"
+        },
+        {
+          "key": "C",
+          "text": "FIN"
+        },
+        {
+          "key": "D",
+          "text": "ACK"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Withholding END_HEADERS makes server retain resources awaiting header completion."
+    },
+    {
+      "id": "m14-q30",
+      "module": "M14",
+      "stem": "Which technology runs inside an application's runtime and can block attacks using application context, including unknown zero-days?",
+      "options": [
+        {
+          "key": "A",
+          "text": "WAF"
+        },
+        {
+          "key": "B",
+          "text": "RASP"
+        },
+        {
+          "key": "C",
+          "text": "Reverse proxy"
+        },
+        {
+          "key": "D",
+          "text": "SCA"
+        }
+      ],
+      "answer": "B",
+      "explanation": "RASP is embedded in the runtime, unlike a perimeter WAF, and monitors behavior from inside the application."
+    },
+    {
+      "id": "m15-q16",
+      "module": "M15",
+      "stem": "An MSSQL assessor wants user-defined tables only from `sys.objects`. Which filter identifies them?",
+      "options": [
+        {
+          "key": "A",
+          "text": "xtype = 'U'"
+        },
+        {
+          "key": "B",
+          "text": "type = 'TABLE'"
+        },
+        {
+          "key": "C",
+          "text": "owner = 'root'"
+        },
+        {
+          "key": "D",
+          "text": "risk = 3"
+        }
+      ],
+      "answer": "A",
+      "explanation": "In MSSQL sys.objects, xtype = 'U' filters user-defined tables."
+    },
+    {
+      "id": "m13-q28",
+      "module": "M13",
+      "stem": "In ASP.NET `machine.config`, what handler should map sensitive internal resources to reject outside requests?",
+      "options": [
+        {
+          "key": "A",
+          "text": "HttpForbiddenHandler"
+        },
+        {
+          "key": "B",
+          "text": "HTTP.sys"
+        },
+        {
+          "key": "C",
+          "text": "mod_auth"
+        },
+        {
+          "key": "D",
+          "text": "w3wp.exe"
+        }
+      ],
+      "answer": "A",
+      "explanation": "HttpForbiddenHandler actively refuses requests for restricted files."
+    },
+    {
+      "id": "m16-q10",
+      "module": "M16",
+      "stem": "A WEP audit finds repeated IVs. Which design choice causes this weakness?",
+      "options": [
+        {
+          "key": "A",
+          "text": "AES block encryption"
+        },
+        {
+          "key": "B",
+          "text": "24-bit IV sent in cleartext"
+        },
+        {
+          "key": "C",
+          "text": "48-bit packet number"
+        },
+        {
+          "key": "D",
+          "text": "SAE key exchange"
+        }
+      ],
+      "answer": "B",
+      "explanation": "WEP uses short 24-bit IVs sent unencrypted, so busy networks rapidly reuse them."
+    },
+    {
+      "id": "m13-q18",
+      "module": "M13",
+      "stem": "Which Hydra flag loads target usernames from file during FTP credential testing?",
+      "options": [
+        {
+          "key": "A",
+          "text": "-P"
+        },
+        {
+          "key": "B",
+          "text": "-h"
+        },
+        {
+          "key": "C",
+          "text": "-L"
+        },
+        {
+          "key": "D",
+          "text": "-w"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Hydra -L loads username list; -P loads password list."
+    },
+    {
+      "id": "m17-q5",
+      "module": "M17",
+      "stem": "A cloned mobile app was easy to reverse-engineer because its code was left unobfuscated. Which OWASP Mobile Top 10 risk does this describe?",
+      "options": [
+        {
+          "key": "A",
+          "text": "M3: Insecure Authentication/Authorization"
+        },
+        {
+          "key": "B",
+          "text": "M6: Inadequate Privacy Controls"
+        },
+        {
+          "key": "C",
+          "text": "M7: Insufficient Binary Protections"
+        },
+        {
+          "key": "D",
+          "text": "M9: Insecure Data Storage"
+        }
+      ],
+      "answer": "C",
+      "explanation": "M7 covers weak binary protections that permit reverse engineering and cloning."
+    },
+    {
+      "id": "m16-q21",
+      "module": "M16",
+      "stem": "Someone plugs unauthorized AP into an unused internal Ethernet jack, giving wireless path into company network. What is it?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Evil twin"
+        },
+        {
+          "key": "B",
+          "text": "Honeypot AP"
+        },
+        {
+          "key": "C",
+          "text": "Rogue AP"
+        },
+        {
+          "key": "D",
+          "text": "WIPS sensor"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Rogue AP is unauthorized AP connected to internal network."
+    },
+    {
+      "id": "m15-q6",
+      "module": "M15",
+      "stem": "Page never prints data or errors. Content appears only when injected predicate is true. Which method is being used?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Error-based SQLi"
+        },
+        {
+          "key": "B",
+          "text": "Boolean-based blind SQLi"
+        },
+        {
+          "key": "C",
+          "text": "UNION-based SQLi"
+        },
+        {
+          "key": "D",
+          "text": "Out-of-band SQLi"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Boolean blind SQLi infers values from true-versus-false page behavior."
+    },
+    {
+      "id": "m17-q7",
+      "module": "M17",
+      "stem": "An attacker uses a Bluetooth backdoor to forward calls, send messages, browse the web, and eavesdrop on a victim. Which attack is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Bluebugging"
+        },
+        {
+          "key": "B",
+          "text": "Bluesnarfing"
+        },
+        {
+          "key": "C",
+          "text": "Call spoofing"
+        },
+        {
+          "key": "D",
+          "text": "Camfecting"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Bluebugging creates backdoor access and enables remote control of the device."
+    },
+    {
+      "id": "m15-q24",
+      "module": "M15",
+      "stem": "Filter blocks quote character; attacker represents text as `0x726f6f74`. What evasion form is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Hex encoding"
+        },
+        {
+          "key": "B",
+          "text": "Case variation"
+        },
+        {
+          "key": "C",
+          "text": "HPF"
+        },
+        {
+          "key": "D",
+          "text": "Stored procedure"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Raw hexadecimal notation represents string data without quote mark."
+    },
+    {
+      "id": "m13-q22",
+      "module": "M13",
+      "stem": "Tester wants exact WAF product name, not merely proof that WAF exists. Which NSE script is right?",
+      "options": [
+        {
+          "key": "A",
+          "text": "http-waf-fingerprint"
+        },
+        {
+          "key": "B",
+          "text": "http-waf-detect"
+        },
+        {
+          "key": "C",
+          "text": "http-brute"
+        },
+        {
+          "key": "D",
+          "text": "http-robots.txt"
+        }
+      ],
+      "answer": "A",
+      "explanation": "http-waf-fingerprint fingerprints exact WAF brand; http-waf-detect only detects a WAF."
+    },
+    {
+      "id": "m17-q3",
+      "module": "M17",
+      "stem": "An Android app retains customer records as plain text in a local SQLite database. Which OWASP Mobile Top 10 risk is present?",
+      "options": [
+        {
+          "key": "A",
+          "text": "M3: Insecure Authentication/Authorization"
+        },
+        {
+          "key": "B",
+          "text": "M5: Insecure Communication"
+        },
+        {
+          "key": "C",
+          "text": "M8: Security Misconfiguration"
+        },
+        {
+          "key": "D",
+          "text": "M9: Insecure Data Storage"
+        }
+      ],
+      "answer": "D",
+      "explanation": "M9 covers sensitive data stored insecurely in local folders or SQLite databases."
+    },
+    {
+      "id": "m13-q2",
+      "module": "M13",
+      "stem": "During an incident review, analyst needs server traffic histories and error alerts. Which Server Root subfolder should be checked?",
+      "options": [
+        {
+          "key": "A",
+          "text": "logs"
+        },
+        {
+          "key": "B",
+          "text": "conf"
+        },
+        {
+          "key": "C",
+          "text": "cgi-bin"
+        },
+        {
+          "key": "D",
+          "text": "Document Root"
+        }
+      ],
+      "answer": "A",
+      "explanation": "logs stores traffic histories and error alerts."
+    },
+    {
+      "id": "m17-q6",
+      "module": "M17",
+      "stem": "A phone in discoverable Bluetooth mode loses contacts, photos, SMS messages, and calendar data, but attacker gains no device control. What attack occurred?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Bluebugging"
+        },
+        {
+          "key": "B",
+          "text": "Bluesnarfing"
+        },
+        {
+          "key": "C",
+          "text": "Spearphone"
+        },
+        {
+          "key": "D",
+          "text": "Simjacker"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Bluesnarfing steals Bluetooth-accessible data; it is not full device takeover."
+    },
+    {
+      "id": "m13-q26",
+      "module": "M13",
+      "stem": "Before production hotfix deployment, what action most directly reduces risk of failed update?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Test it in isolated non-production environment"
+        },
+        {
+          "key": "B",
+          "text": "Install it first on every domain controller"
+        },
+        {
+          "key": "C",
+          "text": "Disable rollback plan"
+        },
+        {
+          "key": "D",
+          "text": "Expose server directly to internet"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Patch process requires testing service packs and hotfixes in non-production before live deployment."
+    },
+    {
+      "id": "m16-q14",
+      "module": "M16",
+      "stem": "Which WPA2 protection combines AES with CCMP and a 48-bit packet number to resist replay?",
+      "options": [
+        {
+          "key": "A",
+          "text": "WEP"
+        },
+        {
+          "key": "B",
+          "text": "WPA with TKIP"
+        },
+        {
+          "key": "C",
+          "text": "WPA2"
+        },
+        {
+          "key": "D",
+          "text": "WPA3 SAE"
+        }
+      ],
+      "answer": "C",
+      "explanation": "WPA2 uses AES-CCMP and 48-bit packet numbers to block replay attacks."
+    },
+    {
+      "id": "m13-q14",
+      "module": "M13",
+      "stem": "Tester finds Nginx `location /i` alias setup exploitable via `/i../`. Which configuration mistake caused it?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Missing `END_HEADERS` flag"
+        },
+        {
+          "key": "B",
+          "text": "Missing trailing slash in alias location configuration"
+        },
+        {
+          "key": "C",
+          "text": "Disabled mod_auth"
+        },
+        {
+          "key": "D",
+          "text": "Unpatched HTTP.sys"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Nginx Alias Misconfiguration occurs when trailing slash is missing on alias location block."
+    },
+    {
+      "id": "m18-q15",
+      "module": "M18",
+      "stem": "After obtaining a .bin image, analyst needs automated extraction of embedded filesystem images. Which tool comes next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Firmwalker"
+        },
+        {
+          "key": "B",
+          "text": "binwalk"
+        },
+        {
+          "key": "C",
+          "text": "QEMU"
+        },
+        {
+          "key": "D",
+          "text": "JTAGULATOR"
+        }
+      ],
+      "answer": "B",
+      "explanation": "binwalk scans and extracts compressed inner firmware filesystems."
+    },
+    {
+      "id": "m13-q9",
+      "module": "M13",
+      "stem": "After Nginx restart, which cache component runs once to load stored cache details into memory?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Cache Loader"
+        },
+        {
+          "key": "B",
+          "text": "Cache Manager"
+        },
+        {
+          "key": "C",
+          "text": "Proxy Cache"
+        },
+        {
+          "key": "D",
+          "text": "Worker Process"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Cache Loader runs once at startup to prime cache metadata in memory."
+    },
+    {
+      "id": "m15-q18",
+      "module": "M15",
+      "stem": "Which sqlmap option lists database names after vulnerability confirmed?",
+      "options": [
+        {
+          "key": "A",
+          "text": "--dbs"
+        },
+        {
+          "key": "B",
+          "text": "--tables"
+        },
+        {
+          "key": "C",
+          "text": "--dump"
+        },
+        {
+          "key": "D",
+          "text": "--batch"
+        }
+      ],
+      "answer": "A",
+      "explanation": "--dbs enumerates available database names."
+    },
+    {
+      "id": "m17-q13",
+      "module": "M17",
+      "stem": "An app needs its camera code to work across different hardware brands without knowing each device's hardware details. Which Android layer provides that bridge?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Java API Framework"
+        },
+        {
+          "key": "B",
+          "text": "Android Runtime"
+        },
+        {
+          "key": "C",
+          "text": "Hardware Abstraction Layer"
+        },
+        {
+          "key": "D",
+          "text": "Linux Kernel"
+        }
+      ],
+      "answer": "C",
+      "explanation": "HAL provides standard interfaces between upper Android code and physical hardware."
+    },
+    {
+      "id": "m16-q4",
+      "module": "M16",
+      "stem": "A legacy warehouse WLAN must use 5 GHz, OFDM, and a maximum 54 Mbps. Which standard matches?",
+      "options": [
+        {
+          "key": "A",
+          "text": "802.11b"
+        },
+        {
+          "key": "B",
+          "text": "802.11g"
+        },
+        {
+          "key": "C",
+          "text": "802.11a"
+        },
+        {
+          "key": "D",
+          "text": "802.11n"
+        }
+      ],
+      "answer": "C",
+      "explanation": "802.11a uses 5 GHz, OFDM, and reaches 54 Mbps."
+    },
+    {
+      "id": "m13-q19",
+      "module": "M13",
+      "stem": "Which attack-methodology phase downloads complete target-site copy for offline review of links and directory layout?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Website Mirroring"
+        },
+        {
+          "key": "B",
+          "text": "Information Gathering"
+        },
+        {
+          "key": "C",
+          "text": "Vulnerability Scanning"
+        },
+        {
+          "key": "D",
+          "text": "Web Server Passwords Hacking"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Website Mirroring is phase 3 and copies site locally for offline inspection."
+    },
+    {
+      "id": "m17-q2",
+      "module": "M17",
+      "stem": "A mobile backend accepts unsanitized form data, allowing SQL injection and cross-site scripting. Which OWASP Mobile Top 10 category applies?",
+      "options": [
+        {
+          "key": "A",
+          "text": "M2: Inadequate Supply Chain Security"
+        },
+        {
+          "key": "B",
+          "text": "M4: Insufficient Input/Output Validation"
+        },
+        {
+          "key": "C",
+          "text": "M6: Inadequate Privacy Controls"
+        },
+        {
+          "key": "D",
+          "text": "M9: Insecure Data Storage"
+        }
+      ],
+      "answer": "B",
+      "explanation": "M4 covers failure to sanitize input and output, including SQL injection and XSS."
+    },
+    {
+      "id": "m17-q26",
+      "module": "M17",
+      "stem": "A researcher edits smali and rebuilds an APK, but Android refuses installation. What missing step is essential before the altered APK can run?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Move it to external storage"
+        },
+        {
+          "key": "B",
+          "text": "Start it with drozer"
+        },
+        {
+          "key": "C",
+          "text": "Sign it with apksigner"
+        },
+        {
+          "key": "D",
+          "text": "Run adb logcat"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Android refuses unsigned APKs; the rebuilt package must be digitally signed with apksigner."
+    },
+    {
+      "id": "m16-q5",
+      "module": "M16",
+      "stem": "A WLAN upgrade needs 2.4 GHz and 5 GHz operation, multiple antenna spatial streams, and up to 600 Mbps. Which choice fits?",
+      "options": [
+        {
+          "key": "A",
+          "text": "802.11n with MIMO-OFDM"
+        },
+        {
+          "key": "B",
+          "text": "802.11g with DSSS"
+        },
+        {
+          "key": "C",
+          "text": "802.11ac with FHSS"
+        },
+        {
+          "key": "D",
+          "text": "802.11a with MIMO-OFDM"
+        }
+      ],
+      "answer": "A",
+      "explanation": "802.11n spans 2.4 and 5 GHz, uses MIMO-OFDM, and supports up to 600 Mbps."
+    },
+    {
+      "id": "m15-q10",
+      "module": "M15",
+      "stem": "Which Oracle package can send an HTTP callback in an out-of-band SQLi scenario?",
+      "options": [
+        {
+          "key": "A",
+          "text": "benchmark()"
+        },
+        {
+          "key": "B",
+          "text": "UTL_HTTP.request"
+        },
+        {
+          "key": "C",
+          "text": "xp_cmdshell"
+        },
+        {
+          "key": "D",
+          "text": "MSysObjects"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Oracle UTL_HTTP.request can create HTTP request to attacker listener."
+    },
+    {
+      "id": "m16-q12",
+      "module": "M16",
+      "stem": "A security review says attacker can modify a WEP packet because its integrity check is not cryptographic. Which check is at fault?",
+      "options": [
+        {
+          "key": "A",
+          "text": "CRC-32"
+        },
+        {
+          "key": "B",
+          "text": "Michael"
+        },
+        {
+          "key": "C",
+          "text": "CBC-MAC"
+        },
+        {
+          "key": "D",
+          "text": "BIP-GMAC-256"
+        }
+      ],
+      "answer": "A",
+      "explanation": "WEP's CRC-32 is not cryptographic and permits bit-flipping packet tampering."
+    },
+    {
+      "id": "m14-q16",
+      "module": "M14",
+      "stem": "An attacker causes a victim's already-authenticated browser to submit a money-transfer request. Which trust relationship is abused?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Internal systems trusting the web server"
+        },
+        {
+          "key": "B",
+          "text": "The website trusting the user's browser session"
+        },
+        {
+          "key": "C",
+          "text": "A proxy trusting DNS"
+        },
+        {
+          "key": "D",
+          "text": "An XML parser trusting entities"
+        }
+      ],
+      "answer": "B",
+      "explanation": "CSRF abuses a site's trust in the authenticated browser and its session."
+    },
+    {
+      "id": "m17-q14",
+      "module": "M17",
+      "stem": "An investigator asks where Android's Binder IPC driver resides. Which layer is correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "System Apps"
+        },
+        {
+          "key": "B",
+          "text": "Java API Framework"
+        },
+        {
+          "key": "C",
+          "text": "Native C/C++ Libraries"
+        },
+        {
+          "key": "D",
+          "text": "Linux Kernel"
+        }
+      ],
+      "answer": "D",
+      "explanation": "The Binder IPC driver is in the Linux Kernel layer with other hardware drivers."
+    },
+    {
+      "id": "m14-q8",
+      "module": "M14",
+      "stem": "A tester wants verbose technology details from a tool with over 1,800 plugins. Which command fits?",
+      "options": [
+        {
+          "key": "A",
+          "text": "whatweb -v <target-url>"
+        },
+        {
+          "key": "B",
+          "text": "gobuster dir -u <target-url> -w common.txt"
+        },
+        {
+          "key": "C",
+          "text": "kr scan <target-url> -w <wordlist>"
+        },
+        {
+          "key": "D",
+          "text": "nmap -sV --script=http-enum <target-domain>"
+        }
+      ],
+      "answer": "A",
+      "explanation": "WhatWeb uses many plugins, and -v enables verbose details."
+    },
+    {
+      "id": "m16-q6",
+      "module": "M16",
+      "stem": "Which Wi-Fi generation uses OFDMA plus BSS Coloring and Target Wake Time?",
+      "options": [
+        {
+          "key": "A",
+          "text": "802.11ac (Wi-Fi 5)"
+        },
+        {
+          "key": "B",
+          "text": "802.11ax (Wi-Fi 6)"
+        },
+        {
+          "key": "C",
+          "text": "802.11be (Wi-Fi 7)"
+        },
+        {
+          "key": "D",
+          "text": "802.11b"
+        }
+      ],
+      "answer": "B",
+      "explanation": "802.11ax uses OFDMA, BSS Coloring, and Target Wake Time."
+    },
+    {
+      "id": "m17-q29",
+      "module": "M17",
+      "stem": "A malicious app reconstructs words spoken through a phone loudspeaker by reading speaker-caused physical vibrations, without microphone permission. Which sensor does it abuse?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Accelerometer"
+        },
+        {
+          "key": "B",
+          "text": "GPS receiver"
+        },
+        {
+          "key": "C",
+          "text": "Camera sensor"
+        },
+        {
+          "key": "D",
+          "text": "SIM toolkit"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Spearphone uses accelerometer vibrations to infer loudspeaker speech without microphone permission."
+    },
+    {
+      "id": "m14-q17",
+      "module": "M14",
+      "stem": "A URL import feature is tricked into requesting an internal cloud metadata service. What attack is being performed?",
+      "options": [
+        {
+          "key": "A",
+          "text": "SSRF"
+        },
+        {
+          "key": "B",
+          "text": "HPP"
+        },
+        {
+          "key": "C",
+          "text": "BFLA"
+        },
+        {
+          "key": "D",
+          "text": "Session replay"
+        }
+      ],
+      "answer": "A",
+      "explanation": "SSRF coerces the web server into making requests to internal or otherwise unreachable resources."
+    },
+    {
+      "id": "m18-q4",
+      "module": "M18",
+      "stem": "A constrained meter needs lightweight REST-style GET and POST exchanges with a collector. Which secure transport pairing is correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "MQTT over TCP with TLS"
+        },
+        {
+          "key": "B",
+          "text": "CoAP over UDP with DTLS"
+        },
+        {
+          "key": "C",
+          "text": "ZigBee over TCP with SSL"
+        },
+        {
+          "key": "D",
+          "text": "BLE over UDP with TLS"
+        }
+      ],
+      "answer": "B",
+      "explanation": "CoAP provides RESTful requests over UDP; DTLS protects datagrams."
+    },
+    {
+      "id": "m18-q11",
+      "module": "M18",
+      "stem": "A tester clips onto unlabelled board pads to obtain a chip-level shell. What interface is tester most likely abusing?",
+      "options": [
+        {
+          "key": "A",
+          "text": "JTAG/UART"
+        },
+        {
+          "key": "B",
+          "text": "MQTT broker"
+        },
+        {
+          "key": "C",
+          "text": "OPC DA"
+        },
+        {
+          "key": "D",
+          "text": "BACnet"
+        }
+      ],
+      "answer": "A",
+      "explanation": "JTAG and UART test pads can provide direct memory and shell access."
+    },
+    {
+      "id": "m14-q4",
+      "module": "M14",
+      "stem": "A site adds unusual cookies, changes response headers, and sometimes drops probing connections. What defensive component is the tester likely fingerprinting?",
+      "options": [
+        {
+          "key": "A",
+          "text": "API gateway"
+        },
+        {
+          "key": "B",
+          "text": "WAF"
+        },
+        {
+          "key": "C",
+          "text": "RASP"
+        },
+        {
+          "key": "D",
+          "text": "SCA tool"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Custom cookies, altered responses, and dropped connections are common WAF detection signs."
+    },
+    {
+      "id": "m13-q25",
+      "module": "M13",
+      "stem": "Where should public web and FTP servers sit in three-segment deployment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Internal Network"
+        },
+        {
+          "key": "B",
+          "text": "On Domain Controller"
+        },
+        {
+          "key": "C",
+          "text": "DMZ"
+        },
+        {
+          "key": "D",
+          "text": "Behind no firewall"
+        }
+      ],
+      "answer": "C",
+      "explanation": "DMZ houses public-facing web, FTP, and mail servers."
+    },
+    {
+      "id": "m16-q18",
+      "module": "M16",
+      "stem": "Which WPA3 mechanism prevents passive capture from enabling offline dictionary attacks and provides forward secrecy?",
+      "options": [
+        {
+          "key": "A",
+          "text": "SAE (Dragonfly)"
+        },
+        {
+          "key": "B",
+          "text": "WEP RC4"
+        },
+        {
+          "key": "C",
+          "text": "CRC-32"
+        },
+        {
+          "key": "D",
+          "text": "MAC filtering"
+        }
+      ],
+      "answer": "A",
+      "explanation": "WPA3 SAE, also called Dragonfly, resists passive capture and offline dictionaries while adding forward secrecy."
+    },
+    {
+      "id": "m17-q8",
+      "module": "M17",
+      "stem": "While a victim roams abroad, an attacker intercepts SMS one-time passwords and tracks location by exploiting blind trust among telecom operators. What is being exploited?",
+      "options": [
+        {
+          "key": "A",
+          "text": "ADB over Wi-Fi"
+        },
+        {
+          "key": "B",
+          "text": "SS7"
+        },
+        {
+          "key": "C",
+          "text": "S@T Browser"
+        },
+        {
+          "key": "D",
+          "text": "SSL pinning"
+        }
+      ],
+      "answer": "B",
+      "explanation": "SS7 trust weaknesses can enable call and SMS interception, OTP theft, and location tracking."
+    },
+    {
+      "id": "m17-q4",
+      "module": "M17",
+      "stem": "A security tester sees an app accept an unencrypted connection and fail to validate its TLS certificate. What OWASP Mobile Top 10 risk should be reported?",
+      "options": [
+        {
+          "key": "A",
+          "text": "M1: Improper Credential Usage"
+        },
+        {
+          "key": "B",
+          "text": "M5: Insecure Communication"
+        },
+        {
+          "key": "C",
+          "text": "M8: Security Misconfiguration"
+        },
+        {
+          "key": "D",
+          "text": "M10: Insufficient Cryptography"
+        }
+      ],
+      "answer": "B",
+      "explanation": "M5 includes unencrypted protocols and improper TLS/SSL certificate validation."
+    },
+    {
+      "id": "m18-q8",
+      "module": "M18",
+      "stem": "Before installing a downloaded router image, firmware updater checks vendor digital signature. Which risk does this defend against?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Lack of secure update mechanism"
+        },
+        {
+          "key": "B",
+          "text": "Sybil attack"
+        },
+        {
+          "key": "C",
+          "text": "RF jamming"
+        },
+        {
+          "key": "D",
+          "text": "Open-loop control"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Firmware integrity verification protects secure update pipeline."
+    },
+    {
+      "id": "m15-q14",
+      "module": "M15",
+      "stem": "Which MySQL clause can write selected content into web-root file, enabling web shell creation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "INTO OUTFILE"
+        },
+        {
+          "key": "B",
+          "text": "ORDER BY"
+        },
+        {
+          "key": "C",
+          "text": "REGEXP"
+        },
+        {
+          "key": "D",
+          "text": "WAITFOR DELAY"
+        }
+      ],
+      "answer": "A",
+      "explanation": "INTO OUTFILE writes query output to file."
+    },
+    {
+      "id": "m17-q16",
+      "module": "M17",
+      "stem": "A company requires phones to lock after inactivity and factory-reset after too many failed unlock attempts. What Android feature enforces these policies?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Android Runtime"
+        },
+        {
+          "key": "B",
+          "text": "Android Device Administration API"
+        },
+        {
+          "key": "C",
+          "text": "Package Manager"
+        },
+        {
+          "key": "D",
+          "text": "Shared Preferences"
+        }
+      ],
+      "answer": "B",
+      "explanation": "The Device Administration API can set inactivity locks and wipe devices after failed attempts."
+    },
+    {
+      "id": "m13-q4",
+      "module": "M13",
+      "stem": "Storage capacity is extended by linking files on another disk or machine after primary drive fills. What is this called?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Virtual Hosting"
+        },
+        {
+          "key": "B",
+          "text": "Application Pool"
+        },
+        {
+          "key": "C",
+          "text": "Proxy Cache"
+        },
+        {
+          "key": "D",
+          "text": "Virtual Document Tree"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Virtual Document Tree adds storage across separate disks or machines."
+    },
+    {
+      "id": "m16-q26",
+      "module": "M16",
+      "stem": "Which statement correctly separates WIDS from WIPS?",
+      "options": [
+        {
+          "key": "A",
+          "text": "WIDS encrypts frames; WIPS routes packets"
+        },
+        {
+          "key": "B",
+          "text": "WIDS only alerts; WIPS can automatically stop threats"
+        },
+        {
+          "key": "C",
+          "text": "WIDS uses RADIUS; WIPS uses PSK"
+        },
+        {
+          "key": "D",
+          "text": "WIDS protects 5 GHz only; WIPS protects 2.4 GHz only"
+        }
+      ],
+      "answer": "B",
+      "explanation": "WIDS listens and alerts, while WIPS detects and takes automated defensive action."
+    },
+    {
+      "id": "m14-q22",
+      "module": "M14",
+      "stem": "A regular API user invokes DELETE where only an administrator should be allowed to remove accounts. Which API vulnerability applies?",
+      "options": [
+        {
+          "key": "A",
+          "text": "BOPLA"
+        },
+        {
+          "key": "B",
+          "text": "BOLA"
+        },
+        {
+          "key": "C",
+          "text": "BFLA"
+        },
+        {
+          "key": "D",
+          "text": "Broken Authentication"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Broken Function Level Authorization permits unauthorized actions or functions."
+    },
+    {
+      "id": "m18-q10",
+      "module": "M18",
+      "stem": "A device maker locks boot sequence, sets BIOS password, and seals USB/debug connectors. What weakness is being addressed?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Insecure ecosystem interfaces"
+        },
+        {
+          "key": "B",
+          "text": "Lack of physical hardening"
+        },
+        {
+          "key": "C",
+          "text": "Insecure data transfer"
+        },
+        {
+          "key": "D",
+          "text": "Outdated components"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Boot controls, BIOS passwords, and protected ports harden physical device access."
+    },
+    {
+      "id": "m16-q8",
+      "module": "M16",
+      "stem": "An AP must cover an indoor floor evenly around itself in a horizontal 360-degree pattern. Which antenna suits it?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Parabolic grid"
+        },
+        {
+          "key": "B",
+          "text": "Yagi-Uda"
+        },
+        {
+          "key": "C",
+          "text": "Omnidirectional"
+        },
+        {
+          "key": "D",
+          "text": "Dipole only for end-fire focus"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Omnidirectional antennas radiate across a 360-degree horizontal circle."
+    },
+    {
+      "id": "m17-q22",
+      "module": "M17",
+      "stem": "Which command enumerates third-party Android packages and their file paths?",
+      "options": [
+        {
+          "key": "A",
+          "text": "adb logcat > logcat.log"
+        },
+        {
+          "key": "B",
+          "text": "adb shell pm list packages -3 -f"
+        },
+        {
+          "key": "C",
+          "text": "adb devices"
+        },
+        {
+          "key": "D",
+          "text": "netstat -p | grep <pid>"
+        }
+      ],
+      "answer": "B",
+      "explanation": "adb shell pm list packages -3 -f lists third-party apps together with paths."
+    },
+    {
+      "id": "m13-q20",
+      "module": "M13",
+      "stem": "Analyst uses `nc -vv host 80` and sends `HEAD / HTTP/1.1` to read Server header. What is being performed?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Directory brute-forcing"
+        },
+        {
+          "key": "B",
+          "text": "Manual banner grabbing"
+        },
+        {
+          "key": "C",
+          "text": "Session token analysis"
+        },
+        {
+          "key": "D",
+          "text": "WAF fingerprinting"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Netcat with HTTP request manually grabs server banner from response headers."
+    },
+    {
+      "id": "m18-q2",
+      "module": "M18",
+      "stem": "An organization wants its local IoT concentrator to verify device identity and require devices to verify cloud identity before commands pass. Which control is required?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Multi-directional authentication"
+        },
+        {
+          "key": "B",
+          "text": "Data minimization"
+        },
+        {
+          "key": "C",
+          "text": "Boot order configuration"
+        },
+        {
+          "key": "D",
+          "text": "Frequency hopping spread spectrum"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Gateway layer should enforce multi-directional authentication between gadgets and cloud."
+    },
+    {
+      "id": "m13-q11",
+      "module": "M13",
+      "stem": "Attacker changes authoritative DNS mappings so bank visitors receive attacker IP and phishing page. What attack is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "DNS amplification"
+        },
+        {
+          "key": "B",
+          "text": "DNS server hijacking"
+        },
+        {
+          "key": "C",
+          "text": "Frontjacking"
+        },
+        {
+          "key": "D",
+          "text": "Directory traversal"
+        }
+      ],
+      "answer": "B",
+      "explanation": "DNS server hijacking changes DNS records to redirect visitors."
+    },
+    {
+      "id": "m17-q23",
+      "module": "M17",
+      "stem": "A responder suspects passwords or session tokens leaked into Android system logs. Which command saves raw device logs to a file?",
+      "options": [
+        {
+          "key": "A",
+          "text": "adb logcat > logcat.log"
+        },
+        {
+          "key": "B",
+          "text": "adb shell pm list packages -3 -f"
+        },
+        {
+          "key": "C",
+          "text": "lsof -p <pid>"
+        },
+        {
+          "key": "D",
+          "text": "adb tcpip 5555"
+        }
+      ],
+      "answer": "A",
+      "explanation": "adb logcat > logcat.log dumps raw system logs for review."
+    },
+    {
+      "id": "m16-q22",
+      "module": "M16",
+      "stem": "Attacker waits outside office and advertises exact corporate SSID to lure staff, without connecting to corporate Ethernet. What attack is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Evil twin"
+        },
+        {
+          "key": "B",
+          "text": "Wormhole"
+        },
+        {
+          "key": "C",
+          "text": "Switch-port suppression"
+        },
+        {
+          "key": "D",
+          "text": "Client mis-association"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Evil twin copies legitimate SSID over air and need not connect to corporate wired network."
+    },
+    {
+      "id": "m16-q30",
+      "module": "M16",
+      "stem": "An AP's signal reaches parking lot. Which change directly reduces this RF leakage while retaining internal coverage?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Hide SSID"
+        },
+        {
+          "key": "B",
+          "text": "Enable MAC filtering"
+        },
+        {
+          "key": "C",
+          "text": "Lower transmit power and place AP toward building center"
+        },
+        {
+          "key": "D",
+          "text": "Enable WPS"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Center AP placement and lower transmit power reduce RF signal leakage beyond building perimeter."
+    },
+    {
+      "id": "m18-q30",
+      "module": "M18",
+      "stem": "Before actively touching plant equipment, assessor searches Shodan for port:502 and checks CIRT.net for vendor defaults. Which OT methodology phase is underway?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Information gathering"
+        },
+        {
+          "key": "B",
+          "text": "Vulnerability scanning"
+        },
+        {
+          "key": "C",
+          "text": "Gain remote access"
+        },
+        {
+          "key": "D",
+          "text": "Maintain access"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Passive searches with Shodan and default-password research are information gathering."
+    },
+    {
+      "id": "m14-q15",
+      "module": "M14",
+      "stem": "Client-side code processes attacker-controlled data using document.location or eval() without the payload reaching the backend. What type of XSS is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "DOM-based XSS"
+        },
+        {
+          "key": "B",
+          "text": "Reflected XSS"
+        },
+        {
+          "key": "C",
+          "text": "Stored XSS"
+        },
+        {
+          "key": "D",
+          "text": "SSRF"
+        }
+      ],
+      "answer": "A",
+      "explanation": "DOM-based XSS occurs entirely in the browser's document processing."
+    },
+    {
+      "id": "m18-q22",
+      "module": "M18",
+      "stem": "Within Purdue model, which level contains direct controllers such as PLCs, RTUs, and variable-frequency drives?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Level 0"
+        },
+        {
+          "key": "B",
+          "text": "Level 1"
+        },
+        {
+          "key": "C",
+          "text": "Level 2"
+        },
+        {
+          "key": "D",
+          "text": "Level 3"
+        }
+      ],
+      "answer": "B",
+      "explanation": "PLCs, RTUs, and VFDs are Level 1 basic intelligent controls."
+    },
+    {
+      "id": "m15-q29",
+      "module": "M15",
+      "stem": "What should production app return instead of database stack trace when query fails?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Generic custom error message"
+        },
+        {
+          "key": "B",
+          "text": "Table names and DB version"
+        },
+        {
+          "key": "C",
+          "text": "Full ODBC error"
+        },
+        {
+          "key": "D",
+          "text": "UNION result grid"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Generic errors deny attackers useful details for error-based SQLi."
+    },
+    {
+      "id": "m14-q7",
+      "module": "M14",
+      "stem": "A server administrator falsifies the public Server banner. Which tool can still identify the server through signature comparison?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Kiterunner"
+        },
+        {
+          "key": "B",
+          "text": "httprint"
+        },
+        {
+          "key": "C",
+          "text": "CeWL"
+        },
+        {
+          "key": "D",
+          "text": "N-Stalker"
+        }
+      ],
+      "answer": "B",
+      "explanation": "httprint fingerprints server software using signatures even when banners are changed."
+    },
+    {
+      "id": "m13-q29",
+      "module": "M13",
+      "stem": "Which exact setting suppresses ASP.NET tracing that may expose diagnostic details?",
+      "options": [
+        {
+          "key": "A",
+          "text": "`<trace enable=\"true\" />`"
+        },
+        {
+          "key": "B",
+          "text": "`<debug enable=\"true\" />`"
+        },
+        {
+          "key": "C",
+          "text": "`<trace enable=\"false\" />`"
+        },
+        {
+          "key": "D",
+          "text": "`<errors enable=\"true\" />`"
+        }
+      ],
+      "answer": "C",
+      "explanation": "`<trace enable=\"false\" />` disables built-in tracing and helps stop sensitive leaks."
+    },
+    {
+      "id": "m14-q6",
+      "module": "M14",
+      "stem": "A response sets a cookie named PHPSESSID. What backend technology does this most strongly suggest?",
+      "options": [
+        {
+          "key": "A",
+          "text": "PHP"
+        },
+        {
+          "key": "B",
+          "text": "Java application server"
+        },
+        {
+          "key": "C",
+          "text": "Microsoft IIS using ASP"
+        },
+        {
+          "key": "D",
+          "text": "ASP.NET"
+        }
+      ],
+      "answer": "A",
+      "explanation": "PHPSESSID is associated with a PHP backend."
+    },
+    {
+      "id": "m18-q24",
+      "module": "M18",
+      "stem": "An assessor finds TCP port 502 on an industrial endpoint and wants protocol-specific discovery. Which Nmap script should be used?",
+      "options": [
+        {
+          "key": "A",
+          "text": "s7-info.nse"
+        },
+        {
+          "key": "B",
+          "text": "bacnet-info.nse"
+        },
+        {
+          "key": "C",
+          "text": "modbus-discover.nse"
+        },
+        {
+          "key": "D",
+          "text": "fox-info.nse"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Modbus uses TCP 502, and modbus-discover.nse probes it."
+    },
+    {
+      "id": "m15-q15",
+      "module": "M15",
+      "stem": "In standard SQLi testing workflow, what comes immediately after finding input points and identifying database clues?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Launch SQLi payload tests"
+        },
+        {
+          "key": "B",
+          "text": "Disable xp_cmdshell"
+        },
+        {
+          "key": "C",
+          "text": "Write Snort rule"
+        },
+        {
+          "key": "D",
+          "text": "Create ORM model"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Methodology proceeds from detection to attacks, then extraction and escalation."
+    },
+    {
+      "id": "m17-q20",
+      "module": "M17",
+      "stem": "A tester needs to launch a hidden Android activity directly to skip a login screen. Which drozer command is correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "run app.package.list -f <package_name>"
+        },
+        {
+          "key": "B",
+          "text": "run app.activity.info -a <package_name>"
+        },
+        {
+          "key": "C",
+          "text": "run app.activity.start --component <package_name> <activity_name>"
+        },
+        {
+          "key": "D",
+          "text": "run app.package.attacksurface <activity_name>"
+        }
+      ],
+      "answer": "C",
+      "explanation": "app.activity.start with --component directly starts the named activity."
+    },
+    {
+      "id": "m17-q15",
+      "module": "M17",
+      "stem": "A developer wants private primitive settings stored as simple key-value pairs. Which Android storage option is appropriate?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Shared Preferences"
+        },
+        {
+          "key": "B",
+          "text": "External Storage"
+        },
+        {
+          "key": "C",
+          "text": "SQLite Databases"
+        },
+        {
+          "key": "D",
+          "text": "Network Connection"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Shared Preferences stores private primitive data as key-value pairs."
+    },
+    {
+      "id": "m16-q27",
+      "module": "M16",
+      "stem": "After confirming rogue AP is wired into company switch, which containment sends SNMP command to disable its physical port?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Over-the-air containment"
+        },
+        {
+          "key": "B",
+          "text": "Wired switch-port suppression"
+        },
+        {
+          "key": "C",
+          "text": "SSID cloaking"
+        },
+        {
+          "key": "D",
+          "text": "PMF"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Wired switch-port suppression maps rogue MAC to port and uses SNMP to administratively shut it down."
+    },
+    {
+      "id": "m13-q13",
+      "module": "M13",
+      "stem": "A URL parameter containing `%5c..%5c` lets user climb from public folder into protected OS paths. Which attack?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Frontjacking"
+        },
+        {
+          "key": "B",
+          "text": "Cache poisoning"
+        },
+        {
+          "key": "C",
+          "text": "Directory traversal"
+        },
+        {
+          "key": "D",
+          "text": "HTTP/2 continuation flood"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Directory traversal uses ../ or encoded backslashes to escape Document Root."
+    }
+  ]
+}

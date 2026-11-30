@@ -1,0 +1,242 @@
+[
+  {
+    "id": "m15-q1",
+    "module": "M15",
+    "stem": "A product page shows normal results through `ORDER BY 4`, but errors at `ORDER BY 5`. Before attempting UNION extraction, what should tester conclude?",
+    "options": [{"key":"A","text":"Original query returns four columns"},{"key":"B","text":"Database has five tables"},{"key":"C","text":"Input is time-based blind"},{"key":"D","text":"Fourth column holds passwords"}],
+    "answer": "A",
+    "explanation": "First failing ORDER BY position is one beyond valid column count; query returns four columns."
+  },
+  {
+    "id": "m15-q2",
+    "module": "M15",
+    "stem": "An application logs each visitor's original page URL to a database. Which HTTP header is injection vector if unsanitized?",
+    "options": [{"key":"A","text":"Cookie"},{"key":"B","text":"Referer"},{"key":"C","text":"Content-Length"},{"key":"D","text":"Accept-Encoding"}],
+    "answer": "B",
+    "explanation": "Referer reports link from which visitor arrived and can be stored unsafely."
+  },
+  {
+    "id": "m15-q3",
+    "module": "M15",
+    "stem": "Tester sees database error messages directly in same browser response after malformed input. Which SQLi family is this?",
+    "options": [{"key":"A","text":"Out-of-band SQLi"},{"key":"B","text":"Inferential SQLi"},{"key":"C","text":"In-band SQLi"},{"key":"D","text":"Second-order SQLi"}],
+    "answer": "C",
+    "explanation": "In-band SQLi returns errors or extracted data through same channel."
+  },
+  {
+    "id": "m15-q4",
+    "module": "M15",
+    "stem": "Why can `UNION SELECT` fail even after tester found correct column count?",
+    "options": [{"key":"A","text":"UNION requires matching data types by column"},{"key":"B","text":"UNION only works on Oracle"},{"key":"C","text":"UNION requires cookies"},{"key":"D","text":"UNION always needs xp_cmdshell"}],
+    "answer": "A",
+    "explanation": "UNION needs same count and compatible data types in corresponding columns."
+  },
+  {
+    "id": "m15-q5",
+    "module": "M15",
+    "stem": "Login input ends query with `--` after adding an always-true condition. What is main purpose of `--`?",
+    "options": [{"key":"A","text":"Start DNS lookup"},{"key":"B","text":"Comment out remaining SQL"},{"key":"C","text":"Encode quote"},{"key":"D","text":"Match UNION types"}],
+    "answer": "B",
+    "explanation": "Double dash comments out trailing query text, such as password condition."
+  },
+  {
+    "id": "m15-q6",
+    "module": "M15",
+    "stem": "Page never prints data or errors. Content appears only when injected predicate is true. Which method is being used?",
+    "options": [{"key":"A","text":"Error-based SQLi"},{"key":"B","text":"Boolean-based blind SQLi"},{"key":"C","text":"UNION-based SQLi"},{"key":"D","text":"Out-of-band SQLi"}],
+    "answer": "B",
+    "explanation": "Boolean blind SQLi infers values from true-versus-false page behavior."
+  },
+  {
+    "id": "m15-q7",
+    "module": "M15",
+    "stem": "Against MSSQL, a conditional payload makes response pause ten seconds only for correct guess. Which command creates delay?",
+    "options": [{"key":"A","text":"LOAD_FILE()"},{"key":"B","text":"UTL_HTTP.request"},{"key":"C","text":"WAITFOR DELAY"},{"key":"D","text":"INTO OUTFILE"}],
+    "answer": "C",
+    "explanation": "MSSQL uses WAITFOR DELAY for time-based blind testing."
+  },
+  {
+    "id": "m15-q8",
+    "module": "M15",
+    "stem": "Time-delay functions are blocked, so tester uses massive joins to consume CPU and measure delay. What technique is this?",
+    "options": [{"key":"A","text":"Heavy query"},{"key":"B","text":"Parameter pollution"},{"key":"C","text":"Tautology"},{"key":"D","text":"Catalog enumeration"}],
+    "answer": "A",
+    "explanation": "Heavy queries force resource-intensive execution when delay functions unavailable."
+  },
+  {
+    "id": "m15-q9",
+    "module": "M15",
+    "stem": "MSSQL database must leak data where web response is blocked, but DNS lookups work. Which extended procedure supports this route?",
+    "options": [{"key":"A","text":"master.dbo.xp_dirtree"},{"key":"B","text":"sys_exec"},{"key":"C","text":"UTL_HTTP.request"},{"key":"D","text":"LOAD_FILE"}],
+    "answer": "A",
+    "explanation": "xp_dirtree can trigger network path lookup and DNS exfiltration."
+  },
+  {
+    "id": "m15-q10",
+    "module": "M15",
+    "stem": "Which Oracle package can send an HTTP callback in an out-of-band SQLi scenario?",
+    "options": [{"key":"A","text":"benchmark()"},{"key":"B","text":"UTL_HTTP.request"},{"key":"C","text":"xp_cmdshell"},{"key":"D","text":"MSysObjects"}],
+    "answer": "B",
+    "explanation": "Oracle UTL_HTTP.request can create HTTP request to attacker listener."
+  },
+  {
+    "id": "m15-q11",
+    "module": "M15",
+    "stem": "Hostile username stores harmlessly at registration, then executes later when reporting feature rebuilds SQL with stored value. What attack?",
+    "options": [{"key":"A","text":"Second-order SQLi"},{"key":"B","text":"Error-based SQLi"},{"key":"C","text":"HTTP parameter pollution"},{"key":"D","text":"Inline query SQLi"}],
+    "answer": "A",
+    "explanation": "Second-order SQLi stores payload first, executes when app later reuses it unsafely."
+  },
+  {
+    "id": "m15-q12",
+    "module": "M15",
+    "stem": "Which MSSQL feature gives database query ability to run operating-system command?",
+    "options": [{"key":"A","text":"xp_cmdshell"},{"key":"B","text":"information_schema"},{"key":"C","text":"SYS.USER_TABLES"},{"key":"D","text":"CONCAT"}],
+    "answer": "A",
+    "explanation": "xp_cmdshell executes OS commands from Microsoft SQL Server."
+  },
+  {
+    "id": "m15-q13",
+    "module": "M15",
+    "stem": "A MySQL injection attempts to read `/etc/passwd` into query result. Which function is relevant?",
+    "options": [{"key":"A","text":"LOAD_FILE()"},{"key":"B","text":"WAITFOR DELAY"},{"key":"C","text":"sys.objects"},{"key":"D","text":"CHAR()"}],
+    "answer": "A",
+    "explanation": "MySQL LOAD_FILE() reads local file contents."
+  },
+  {
+    "id": "m15-q14",
+    "module": "M15",
+    "stem": "Which MySQL clause can write selected content into web-root file, enabling web shell creation?",
+    "options": [{"key":"A","text":"INTO OUTFILE"},{"key":"B","text":"ORDER BY"},{"key":"C","text":"REGEXP"},{"key":"D","text":"WAITFOR DELAY"}],
+    "answer": "A",
+    "explanation": "INTO OUTFILE writes query output to file."
+  },
+  {
+    "id": "m15-q15",
+    "module": "M15",
+    "stem": "In standard SQLi testing workflow, what comes immediately after finding input points and identifying database clues?",
+    "options": [{"key":"A","text":"Launch SQLi payload tests"},{"key":"B","text":"Disable xp_cmdshell"},{"key":"C","text":"Write Snort rule"},{"key":"D","text":"Create ORM model"}],
+    "answer": "A",
+    "explanation": "Methodology proceeds from detection to attacks, then extraction and escalation."
+  },
+  {
+    "id": "m15-q16",
+    "module": "M15",
+    "stem": "An MSSQL assessor wants user-defined tables only from `sys.objects`. Which filter identifies them?",
+    "options": [{"key":"A","text":"xtype = 'U'"},{"key":"B","text":"type = 'TABLE'"},{"key":"C","text":"owner = 'root'"},{"key":"D","text":"risk = 3"}],
+    "answer": "A",
+    "explanation": "In MSSQL sys.objects, xtype = 'U' filters user-defined tables."
+  },
+  {
+    "id": "m15-q17",
+    "module": "M15",
+    "stem": "Which MySQL catalog is primary source for enumerating tables and columns?",
+    "options": [{"key":"A","text":"information_schema"},{"key":"B","text":"SYS.ALL_TABLES"},{"key":"C","text":"MSysAccessObjects"},{"key":"D","text":"master.dbo.sys.databases"}],
+    "answer": "A",
+    "explanation": "MySQL exposes metadata through information_schema.tables and information_schema.columns."
+  },
+  {
+    "id": "m15-q18",
+    "module": "M15",
+    "stem": "Which sqlmap option lists database names after vulnerability confirmed?",
+    "options": [{"key":"A","text":"--dbs"},{"key":"B","text":"--tables"},{"key":"C","text":"--dump"},{"key":"D","text":"--batch"}],
+    "answer": "A",
+    "explanation": "--dbs enumerates available database names."
+  },
+  {
+    "id": "m15-q19",
+    "module": "M15",
+    "stem": "Tester knows target database name and needs its tables. Which sqlmap argument pair fits?",
+    "options": [{"key":"A","text":"-D <db_name> --tables"},{"key":"B","text":"-T <table> --columns"},{"key":"C","text":"-C <column> --dump"},{"key":"D","text":"--technique=E --risk=1"}],
+    "answer": "A",
+    "explanation": "-D chooses database and --tables lists its tables."
+  },
+  {
+    "id": "m15-q20",
+    "module": "M15",
+    "stem": "What sqlmap setting accepts default interactive choices automatically?",
+    "options": [{"key":"A","text":"--batch"},{"key":"B","text":"--crawl=5"},{"key":"C","text":"--random-agent"},{"key":"D","text":"--level=5"}],
+    "answer": "A",
+    "explanation": "--batch suppresses prompts by using default answers."
+  },
+  {
+    "id": "m15-q21",
+    "module": "M15",
+    "stem": "What does sqlmap `--risk=3` change compared with `--level=5`?",
+    "options": [{"key":"A","text":"It increases payload danger, including OR-condition tests"},{"key":"B","text":"It makes sqlmap test more headers"},{"key":"C","text":"It limits tests to UNION"},{"key":"D","text":"It enables only DNS callbacks"}],
+    "answer": "A",
+    "explanation": "Risk controls test danger; level controls input locations tested."
+  },
+  {
+    "id": "m15-q22",
+    "module": "M15",
+    "stem": "A scan must restrict testing to Boolean blind and UNION methods. Which sqlmap technique letters belong together?",
+    "options": [{"key":"A","text":"B and U"},{"key":"B","text":"E and S"},{"key":"C","text":"T and Q"},{"key":"D","text":"U and R"}],
+    "answer": "A",
+    "explanation": "B means Boolean blind; U means UNION query-based."
+  },
+  {
+    "id": "m15-q23",
+    "module": "M15",
+    "stem": "WAF searches for literal `UNION`, but payload arrives as `UN/**/ION`. Which evasion method is used?",
+    "options": [{"key":"A","text":"Inline comments"},{"key":"B","text":"Null-byte injection"},{"key":"C","text":"Parameterization"},{"key":"D","text":"Least privilege"}],
+    "answer": "A",
+    "explanation": "Inline comments split keyword while database ignores comment text."
+  },
+  {
+    "id": "m15-q24",
+    "module": "M15",
+    "stem": "Filter blocks quote character; attacker represents text as `0x726f6f74`. What evasion form is this?",
+    "options": [{"key":"A","text":"Hex encoding"},{"key":"B","text":"Case variation"},{"key":"C","text":"HPF"},{"key":"D","text":"Stored procedure"}],
+    "answer": "A",
+    "explanation": "Raw hexadecimal notation represents string data without quote mark."
+  },
+  {
+    "id": "m15-q25",
+    "module": "M15",
+    "stem": "Request repeats `id` parameter several times so server and WAF disagree on value. What is this tactic?",
+    "options": [{"key":"A","text":"HTTP parameter pollution"},{"key":"B","text":"Boolean blind SQLi"},{"key":"C","text":"Data type matching"},{"key":"D","text":"Catalog enumeration"}],
+    "answer": "A",
+    "explanation": "HTTP parameter pollution sends same parameter multiple times."
+  },
+  {
+    "id": "m15-q26",
+    "module": "M15",
+    "stem": "Which design prevents user text from becoming executable SQL by compiling placeholders before input is supplied?",
+    "options": [{"key":"A","text":"Prepared statements"},{"key":"B","text":"Keyword blacklist"},{"key":"C","text":"Detailed error page"},{"key":"D","text":"Dynamic stored procedure"}],
+    "answer": "A",
+    "explanation": "Parameterized prepared statements keep query structure separate from data."
+  },
+  {
+    "id": "m15-q27",
+    "module": "M15",
+    "stem": "Why is a stored procedure still vulnerable when it concatenates raw `@Name` into dynamic SQL?",
+    "options": [{"key":"A","text":"Concatenation makes raw input executable query text"},{"key":"B","text":"Stored procedures cannot query tables"},{"key":"C","text":"It disables all database permissions"},{"key":"D","text":"It only works with MySQL"}],
+    "answer": "A",
+    "explanation": "Stored procedures protect only when they avoid dynamic raw-string SQL and use parameters."
+  },
+  {
+    "id": "m15-q28",
+    "module": "M15",
+    "stem": "A public web app connects to MSSQL account with only needed SELECT and INSERT rights. Which hardening principle is applied?",
+    "options": [{"key":"A","text":"Least privilege"},{"key":"B","text":"Double URL encoding"},{"key":"C","text":"In-band extraction"},{"key":"D","text":"Column enumeration"}],
+    "answer": "A",
+    "explanation": "Least privilege grants only minimum permissions needed by application."
+  },
+  {
+    "id": "m15-q29",
+    "module": "M15",
+    "stem": "What should production app return instead of database stack trace when query fails?",
+    "options": [{"key":"A","text":"Generic custom error message"},{"key":"B","text":"Table names and DB version"},{"key":"C","text":"Full ODBC error"},{"key":"D","text":"UNION result grid"}],
+    "answer": "A",
+    "explanation": "Generic errors deny attackers useful details for error-based SQLi."
+  },
+  {
+    "id": "m15-q30",
+    "module": "M15",
+    "stem": "Snort sees `%2D%2D` inside URL. Which SQL meta-character pattern did URL encoding represent?",
+    "options": [{"key":"A","text":"Double dash comment"},{"key":"B","text":"Single quote"},{"key":"C","text":"Hash comment"},{"key":"D","text":"Null byte"}],
+    "answer": "A",
+    "explanation": "%2D%2D URL-decodes to `--`, SQL comment marker."
+  }
+]

@@ -1,0 +1,242 @@
+[
+  {
+    "id": "m17-q1",
+    "module": "M17",
+    "stem": "During an app audit, an analyst finds an API key embedded directly in an APK configuration file. Which OWASP Mobile Top 10 (2024) risk best fits this finding?",
+    "options": [{"key":"A","text":"M1: Improper Credential Usage"},{"key":"B","text":"M5: Insecure Communication"},{"key":"C","text":"M7: Insufficient Binary Protections"},{"key":"D","text":"M10: Insufficient Cryptography"}],
+    "answer": "A",
+    "explanation": "M1 includes hardcoded credentials such as passwords and API keys."
+  },
+  {
+    "id": "m17-q2",
+    "module": "M17",
+    "stem": "A mobile backend accepts unsanitized form data, allowing SQL injection and cross-site scripting. Which OWASP Mobile Top 10 category applies?",
+    "options": [{"key":"A","text":"M2: Inadequate Supply Chain Security"},{"key":"B","text":"M4: Insufficient Input/Output Validation"},{"key":"C","text":"M6: Inadequate Privacy Controls"},{"key":"D","text":"M9: Insecure Data Storage"}],
+    "answer": "B",
+    "explanation": "M4 covers failure to sanitize input and output, including SQL injection and XSS."
+  },
+  {
+    "id": "m17-q3",
+    "module": "M17",
+    "stem": "An Android app retains customer records as plain text in a local SQLite database. Which OWASP Mobile Top 10 risk is present?",
+    "options": [{"key":"A","text":"M3: Insecure Authentication/Authorization"},{"key":"B","text":"M5: Insecure Communication"},{"key":"C","text":"M8: Security Misconfiguration"},{"key":"D","text":"M9: Insecure Data Storage"}],
+    "answer": "D",
+    "explanation": "M9 covers sensitive data stored insecurely in local folders or SQLite databases."
+  },
+  {
+    "id": "m17-q4",
+    "module": "M17",
+    "stem": "A security tester sees an app accept an unencrypted connection and fail to validate its TLS certificate. What OWASP Mobile Top 10 risk should be reported?",
+    "options": [{"key":"A","text":"M1: Improper Credential Usage"},{"key":"B","text":"M5: Insecure Communication"},{"key":"C","text":"M8: Security Misconfiguration"},{"key":"D","text":"M10: Insufficient Cryptography"}],
+    "answer": "B",
+    "explanation": "M5 includes unencrypted protocols and improper TLS/SSL certificate validation."
+  },
+  {
+    "id": "m17-q5",
+    "module": "M17",
+    "stem": "A cloned mobile app was easy to reverse-engineer because its code was left unobfuscated. Which OWASP Mobile Top 10 risk does this describe?",
+    "options": [{"key":"A","text":"M3: Insecure Authentication/Authorization"},{"key":"B","text":"M6: Inadequate Privacy Controls"},{"key":"C","text":"M7: Insufficient Binary Protections"},{"key":"D","text":"M9: Insecure Data Storage"}],
+    "answer": "C",
+    "explanation": "M7 covers weak binary protections that permit reverse engineering and cloning."
+  },
+  {
+    "id": "m17-q6",
+    "module": "M17",
+    "stem": "A phone in discoverable Bluetooth mode loses contacts, photos, SMS messages, and calendar data, but attacker gains no device control. What attack occurred?",
+    "options": [{"key":"A","text":"Bluebugging"},{"key":"B","text":"Bluesnarfing"},{"key":"C","text":"Spearphone"},{"key":"D","text":"Simjacker"}],
+    "answer": "B",
+    "explanation": "Bluesnarfing steals Bluetooth-accessible data; it is not full device takeover."
+  },
+  {
+    "id": "m17-q7",
+    "module": "M17",
+    "stem": "An attacker uses a Bluetooth backdoor to forward calls, send messages, browse the web, and eavesdrop on a victim. Which attack is this?",
+    "options": [{"key":"A","text":"Bluebugging"},{"key":"B","text":"Bluesnarfing"},{"key":"C","text":"Call spoofing"},{"key":"D","text":"Camfecting"}],
+    "answer": "A",
+    "explanation": "Bluebugging creates backdoor access and enables remote control of the device."
+  },
+  {
+    "id": "m17-q8",
+    "module": "M17",
+    "stem": "While a victim roams abroad, an attacker intercepts SMS one-time passwords and tracks location by exploiting blind trust among telecom operators. What is being exploited?",
+    "options": [{"key":"A","text":"ADB over Wi-Fi"},{"key":"B","text":"SS7"},{"key":"C","text":"S@T Browser"},{"key":"D","text":"SSL pinning"}],
+    "answer": "B",
+    "explanation": "SS7 trust weaknesses can enable call and SMS interception, OTP theft, and location tracking."
+  },
+  {
+    "id": "m17-q9",
+    "module": "M17",
+    "stem": "A hidden SMS makes a SIM card return the phone's IMEI and location without any visible alert. What component executes the malicious commands?",
+    "options": [{"key":"A","text":"Android Runtime"},{"key":"B","text":"Binder driver"},{"key":"C","text":"S@T Browser on the SIM card"},{"key":"D","text":"ADB daemon"}],
+    "answer": "C",
+    "explanation": "Simjacker uses SIM Application Toolkit commands executed by the SIM-resident S@T Browser."
+  },
+  {
+    "id": "m17-q10",
+    "module": "M17",
+    "stem": "A utility app from a third-party store contacts its C&C server, then silently replaces a legitimate messaging app with a counterfeit version that shows ads and steals credentials. Which attack is this?",
+    "options": [{"key":"A","text":"Agent Smith"},{"key":"B","text":"Man-in-the-Disk"},{"key":"C","text":"Spearphone"},{"key":"D","text":"Simjacker"}],
+    "answer": "A",
+    "explanation": "Agent Smith infects utility apps and replaces legitimate apps with counterfeit versions."
+  },
+  {
+    "id": "m17-q11",
+    "module": "M17",
+    "stem": "A RAT secretly activates a smartphone camera and microphone. What mobile attack term describes this?",
+    "options": [{"key":"A","text":"Camfecting"},{"key":"B","text":"Call spoofing"},{"key":"C","text":"Bluebugging"},{"key":"D","text":"Spearphone"}],
+    "answer": "A",
+    "explanation": "Camfecting uses a RAT to hijack a device camera and microphone."
+  },
+  {
+    "id": "m17-q12",
+    "module": "M17",
+    "stem": "Which tool is identified as a social-engineering tool that can capture webcam data, audio, and device location without explicit permission dialogs?",
+    "options": [{"key":"A","text":"MobSF"},{"key":"B","text":"StormBreaker"},{"key":"C","text":"drozer"},{"key":"D","text":"Apktool"}],
+    "answer": "B",
+    "explanation": "StormBreaker is listed as a camfecting-oriented social-engineering tool."
+  },
+  {
+    "id": "m17-q13",
+    "module": "M17",
+    "stem": "An app needs its camera code to work across different hardware brands without knowing each device's hardware details. Which Android layer provides that bridge?",
+    "options": [{"key":"A","text":"Java API Framework"},{"key":"B","text":"Android Runtime"},{"key":"C","text":"Hardware Abstraction Layer"},{"key":"D","text":"Linux Kernel"}],
+    "answer": "C",
+    "explanation": "HAL provides standard interfaces between upper Android code and physical hardware."
+  },
+  {
+    "id": "m17-q14",
+    "module": "M17",
+    "stem": "An investigator asks where Android's Binder IPC driver resides. Which layer is correct?",
+    "options": [{"key":"A","text":"System Apps"},{"key":"B","text":"Java API Framework"},{"key":"C","text":"Native C/C++ Libraries"},{"key":"D","text":"Linux Kernel"}],
+    "answer": "D",
+    "explanation": "The Binder IPC driver is in the Linux Kernel layer with other hardware drivers."
+  },
+  {
+    "id": "m17-q15",
+    "module": "M17",
+    "stem": "A developer wants private primitive settings stored as simple key-value pairs. Which Android storage option is appropriate?",
+    "options": [{"key":"A","text":"Shared Preferences"},{"key":"B","text":"External Storage"},{"key":"C","text":"SQLite Databases"},{"key":"D","text":"Network Connection"}],
+    "answer": "A",
+    "explanation": "Shared Preferences stores private primitive data as key-value pairs."
+  },
+  {
+    "id": "m17-q16",
+    "module": "M17",
+    "stem": "A company requires phones to lock after inactivity and factory-reset after too many failed unlock attempts. What Android feature enforces these policies?",
+    "options": [{"key":"A","text":"Android Runtime"},{"key":"B","text":"Android Device Administration API"},{"key":"C","text":"Package Manager"},{"key":"D","text":"Shared Preferences"}],
+    "answer": "B",
+    "explanation": "The Device Administration API can set inactivity locks and wipe devices after failed attempts."
+  },
+  {
+    "id": "m17-q17",
+    "module": "M17",
+    "stem": "What inactivity-lock range can an Android Device Administration policy set according to the note?",
+    "options": [{"key":"A","text":"1 to 60 seconds"},{"key":"B","text":"1 to 60 minutes"},{"key":"C","text":"1 to 24 hours"},{"key":"D","text":"5 to 120 minutes"}],
+    "answer": "B",
+    "explanation": "Maximum inactivity time lock can be configured from 1 to 60 minutes."
+  },
+  {
+    "id": "m17-q18",
+    "module": "M17",
+    "stem": "After exploiting a firmware flaw, a rooting script copies su to /system/xbin/su. Which command makes the binary executable with the shown SUID-style permission?",
+    "options": [{"key":"A","text":"adb tcpip 5555"},{"key":"B","text":"apktool b /system/xbin/su"},{"key":"C","text":"chmod 4755 /system/xbin/su"},{"key":"D","text":"apksigner sign /system/xbin/su"}],
+    "answer": "C",
+    "explanation": "Rooting uses chmod, for example chmod 4755 /system/xbin/su, to grant execution permissions."
+  },
+  {
+    "id": "m17-q19",
+    "module": "M17",
+    "stem": "Which drozer command identifies an app's exported activities, broadcast receivers, content providers, and services?",
+    "options": [{"key":"A","text":"run app.package.list"},{"key":"B","text":"run app.package.attacksurface <package_name>"},{"key":"C","text":"run app.activity.info -a <package_name>"},{"key":"D","text":"run app.activity.start --component <package_name> <activity_name>"}],
+    "answer": "B",
+    "explanation": "app.package.attacksurface scans and counts exported attack-surface components."
+  },
+  {
+    "id": "m17-q20",
+    "module": "M17",
+    "stem": "A tester needs to launch a hidden Android activity directly to skip a login screen. Which drozer command is correct?",
+    "options": [{"key":"A","text":"run app.package.list -f <package_name>"},{"key":"B","text":"run app.activity.info -a <package_name>"},{"key":"C","text":"run app.activity.start --component <package_name> <activity_name>"},{"key":"D","text":"run app.package.attacksurface <activity_name>"}],
+    "answer": "C",
+    "explanation": "app.activity.start with --component directly starts the named activity."
+  },
+  {
+    "id": "m17-q21",
+    "module": "M17",
+    "stem": "An Android phone is prepared for wireless shell access. After initial USB setup, which command changes ADB to listen on its default TCP port?",
+    "options": [{"key":"A","text":"adb tcpip 5555"},{"key":"B","text":"adb connect 5555"},{"key":"C","text":"adb shell 5555"},{"key":"D","text":"adb devices -3"}],
+    "answer": "A",
+    "explanation": "adb tcpip 5555 configures the ADB daemon to listen over TCP on port 5555."
+  },
+  {
+    "id": "m17-q22",
+    "module": "M17",
+    "stem": "Which command enumerates third-party Android packages and their file paths?",
+    "options": [{"key":"A","text":"adb logcat > logcat.log"},{"key":"B","text":"adb shell pm list packages -3 -f"},{"key":"C","text":"adb devices"},{"key":"D","text":"netstat -p | grep <pid>"}],
+    "answer": "B",
+    "explanation": "adb shell pm list packages -3 -f lists third-party apps together with paths."
+  },
+  {
+    "id": "m17-q23",
+    "module": "M17",
+    "stem": "A responder suspects passwords or session tokens leaked into Android system logs. Which command saves raw device logs to a file?",
+    "options": [{"key":"A","text":"adb logcat > logcat.log"},{"key":"B","text":"adb shell pm list packages -3 -f"},{"key":"C","text":"lsof -p <pid>"},{"key":"D","text":"adb tcpip 5555"}],
+    "answer": "A",
+    "explanation": "adb logcat > logcat.log dumps raw system logs for review."
+  },
+  {
+    "id": "m17-q24",
+    "module": "M17",
+    "stem": "Which tool scans for devices exposing ADB port 5555 and offers menu actions such as screenshots, contact dumps, malware installation, port forwarding, and Metasploit shells?",
+    "options": [{"key":"A","text":"Frida"},{"key":"B","text":"PhoneSploit Pro"},{"key":"C","text":"MobSF"},{"key":"D","text":"KingoRoot"}],
+    "answer": "B",
+    "explanation": "PhoneSploit Pro targets open ADB connections on port 5555 and automates those actions."
+  },
+  {
+    "id": "m17-q25",
+    "module": "M17",
+    "stem": "Which command decodes an APK into files such as AndroidManifest.xml and smali code for inspection?",
+    "options": [{"key":"A","text":"apktool d <App_package>.apk"},{"key":"B","text":"apktool b <application_directory_name>"},{"key":"C","text":"apksigner sign <malicious_file>.apk"},{"key":"D","text":"frida-ps -Uai"}],
+    "answer": "A",
+    "explanation": "apktool d disassembles an APK into readable files, including manifest and smali code."
+  },
+  {
+    "id": "m17-q26",
+    "module": "M17",
+    "stem": "A researcher edits smali and rebuilds an APK, but Android refuses installation. What missing step is essential before the altered APK can run?",
+    "options": [{"key":"A","text":"Move it to external storage"},{"key":"B","text":"Start it with drozer"},{"key":"C","text":"Sign it with apksigner"},{"key":"D","text":"Run adb logcat"}],
+    "answer": "C",
+    "explanation": "Android refuses unsigned APKs; the rebuilt package must be digitally signed with apksigner."
+  },
+  {
+    "id": "m17-q27",
+    "module": "M17",
+    "stem": "A tester disables certificate checks in a running app by injecting custom JavaScript into its memory. Which SSL-pinning bypass method is being used?",
+    "options": [{"key":"A","text":"Static smali patching with Apktool"},{"key":"B","text":"Dynamic hooking with Frida"},{"key":"C","text":"Wireless ADB exploitation"},{"key":"D","text":"Man-in-the-Disk"}],
+    "answer": "B",
+    "explanation": "Frida dynamically injects JavaScript into a running app to disable certificate checks."
+  },
+  {
+    "id": "m17-q28",
+    "module": "M17",
+    "stem": "An app stores downloaded executable updates on shared external storage without hash verification. Another app overwrites the update before execution. What attack is this?",
+    "options": [{"key":"A","text":"Agent Smith"},{"key":"B","text":"Spearphone"},{"key":"C","text":"Man-in-the-Disk"},{"key":"D","text":"Bluesnarfing"}],
+    "answer": "C",
+    "explanation": "Man-in-the-Disk tampers with unprotected files in shared external storage."
+  },
+  {
+    "id": "m17-q29",
+    "module": "M17",
+    "stem": "A malicious app reconstructs words spoken through a phone loudspeaker by reading speaker-caused physical vibrations, without microphone permission. Which sensor does it abuse?",
+    "options": [{"key":"A","text":"Accelerometer"},{"key":"B","text":"GPS receiver"},{"key":"C","text":"Camera sensor"},{"key":"D","text":"SIM toolkit"}],
+    "answer": "A",
+    "explanation": "Spearphone uses accelerometer vibrations to infer loudspeaker speech without microphone permission."
+  },
+  {
+    "id": "m17-q30",
+    "module": "M17",
+    "stem": "Which tool performs both static and dynamic mobile-app analysis and supports Android APK/XAPK, iOS IPA, and Windows APPX packages?",
+    "options": [{"key":"A","text":"drozer"},{"key":"B","text":"MobSF"},{"key":"C","text":"PhoneSploit Pro"},{"key":"D","text":"AdvPhishing"}],
+    "answer": "B",
+    "explanation": "MobSF is an automated scanner supporting static and dynamic analysis across those package formats."
+  }
+]

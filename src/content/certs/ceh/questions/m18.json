@@ -1,0 +1,392 @@
+[
+  {
+    "id": "m18-q1",
+    "module": "M18",
+    "stem": "A smart irrigation sensor measures soil moisture while its motorized valve changes water flow. Which IoT layer contains these field components?",
+    "options": [
+      {"key": "A", "text": "Mobile interface layer"},
+      {"key": "B", "text": "Cloud platform layer"},
+      {"key": "C", "text": "Physical gadget (edge) layer"},
+      {"key": "D", "text": "Gateway layer"}
+    ],
+    "answer": "C",
+    "explanation": "Sensors and actuators in field hardware belong to physical gadget, or edge, layer."
+  },
+  {
+    "id": "m18-q2",
+    "module": "M18",
+    "stem": "An organization wants its local IoT concentrator to verify device identity and require devices to verify cloud identity before commands pass. Which control is required?",
+    "options": [
+      {"key": "A", "text": "Multi-directional authentication"},
+      {"key": "B", "text": "Data minimization"},
+      {"key": "C", "text": "Boot order configuration"},
+      {"key": "D", "text": "Frequency hopping spread spectrum"}
+    ],
+    "answer": "A",
+    "explanation": "Gateway layer should enforce multi-directional authentication between gadgets and cloud."
+  },
+  {
+    "id": "m18-q3",
+    "module": "M18",
+    "stem": "Battery nodes send retained status updates through a central broker over a reliable transport session. Which protocol best fits?",
+    "options": [
+      {"key": "A", "text": "CoAP"},
+      {"key": "B", "text": "MQTT"},
+      {"key": "C", "text": "ZigBee"},
+      {"key": "D", "text": "6LoWPAN"}
+    ],
+    "answer": "B",
+    "explanation": "MQTT uses TCP and a publish/subscribe broker model."
+  },
+  {
+    "id": "m18-q4",
+    "module": "M18",
+    "stem": "A constrained meter needs lightweight REST-style GET and POST exchanges with a collector. Which secure transport pairing is correct?",
+    "options": [
+      {"key": "A", "text": "MQTT over TCP with TLS"},
+      {"key": "B", "text": "CoAP over UDP with DTLS"},
+      {"key": "C", "text": "ZigBee over TCP with SSL"},
+      {"key": "D", "text": "BLE over UDP with TLS"}
+    ],
+    "answer": "B",
+    "explanation": "CoAP provides RESTful requests over UDP; DTLS protects datagrams."
+  },
+  {
+    "id": "m18-q5",
+    "module": "M18",
+    "stem": "A warehouse deploys a low-power radio mesh using IEEE 802.15.4 across about 50 meters. What technology is it using?",
+    "options": [
+      {"key": "A", "text": "ZigBee"},
+      {"key": "B", "text": "MQTT"},
+      {"key": "C", "text": "CoAP"},
+      {"key": "D", "text": "EtherNet/IP"}
+    ],
+    "answer": "A",
+    "explanation": "ZigBee uses IEEE 802.15.4 low-power radio, typically 10 to 100 meters."
+  },
+  {
+    "id": "m18-q6",
+    "module": "M18",
+    "stem": "A consumer camera automatically asks a home router to create an inbound internet mapping. Which router feature should defender disable?",
+    "options": [
+      {"key": "A", "text": "DTLS"},
+      {"key": "B", "text": "UPnP"},
+      {"key": "C", "text": "MFA"},
+      {"key": "D", "text": "FTE"}
+    ],
+    "answer": "B",
+    "explanation": "Disabling UPnP stops automatic IoT port-forwarding rules."
+  },
+  {
+    "id": "m18-q7",
+    "module": "M18",
+    "stem": "An appliance accepts its factory password forever. Which OWASP IoT weakness is present?",
+    "options": [
+      {"key": "A", "text": "Insufficient privacy protection"},
+      {"key": "B", "text": "Lack of device management"},
+      {"key": "C", "text": "Weak, guessable, or hardcoded passwords"},
+      {"key": "D", "text": "Lack of physical hardening"}
+    ],
+    "answer": "C",
+    "explanation": "Permanent factory credentials are weak, guessable, or hardcoded passwords."
+  },
+  {
+    "id": "m18-q8",
+    "module": "M18",
+    "stem": "Before installing a downloaded router image, firmware updater checks vendor digital signature. Which risk does this defend against?",
+    "options": [
+      {"key": "A", "text": "Lack of secure update mechanism"},
+      {"key": "B", "text": "Sybil attack"},
+      {"key": "C", "text": "RF jamming"},
+      {"key": "D", "text": "Open-loop control"}
+    ],
+    "answer": "A",
+    "explanation": "Firmware integrity verification protects secure update pipeline."
+  },
+  {
+    "id": "m18-q9",
+    "module": "M18",
+    "stem": "During disposal, a company wants retired sensors cleaned and unauthorized hardware denied connection. Which device-management defense matches?",
+    "options": [
+      {"key": "A", "text": "Device blacklisting and secure decommissioning"},
+      {"key": "B", "text": "Rolling window scheme"},
+      {"key": "C", "text": "MSSQL lateral movement"},
+      {"key": "D", "text": "Port 23 filtering only"}
+    ],
+    "answer": "A",
+    "explanation": "Device management includes blocking unknown hardware and securely wiping decommissioned units."
+  },
+  {
+    "id": "m18-q10",
+    "module": "M18",
+    "stem": "A device maker locks boot sequence, sets BIOS password, and seals USB/debug connectors. What weakness is being addressed?",
+    "options": [
+      {"key": "A", "text": "Insecure ecosystem interfaces"},
+      {"key": "B", "text": "Lack of physical hardening"},
+      {"key": "C", "text": "Insecure data transfer"},
+      {"key": "D", "text": "Outdated components"}
+    ],
+    "answer": "B",
+    "explanation": "Boot controls, BIOS passwords, and protected ports harden physical device access."
+  },
+  {
+    "id": "m18-q11",
+    "module": "M18",
+    "stem": "A tester clips onto unlabelled board pads to obtain a chip-level shell. What interface is tester most likely abusing?",
+    "options": [
+      {"key": "A", "text": "JTAG/UART"},
+      {"key": "B", "text": "MQTT broker"},
+      {"key": "C", "text": "OPC DA"},
+      {"key": "D", "text": "BACnet"}
+    ],
+    "answer": "A",
+    "explanation": "JTAG and UART test pads can provide direct memory and shell access."
+  },
+  {
+    "id": "m18-q12",
+    "module": "M18",
+    "stem": "A thief records one fixed gate-remote transmission and retransmits it later. Which defense changes secret value after each press?",
+    "options": [
+      {"key": "A", "text": "Data anonymization"},
+      {"key": "B", "text": "Rolling window scheme"},
+      {"key": "C", "text": "Device blacklisting"},
+      {"key": "D", "text": "Input filtering"}
+    ],
+    "answer": "B",
+    "explanation": "Rolling window schemes counter replay by changing code after every button press."
+  },
+  {
+    "id": "m18-q13",
+    "module": "M18",
+    "stem": "A wireless actuator survives intentional radio noise by moving rapidly among channels. What technique is this?",
+    "options": [
+      {"key": "A", "text": "FHSS"},
+      {"key": "B", "text": "DTLS"},
+      {"key": "C", "text": "TCP/IP"},
+      {"key": "D", "text": "DCOM"}
+    ],
+    "answer": "A",
+    "explanation": "Frequency Hopping Spread Spectrum counters signal jamming."
+  },
+  {
+    "id": "m18-q14",
+    "module": "M18",
+    "stem": "An analyst measures device response time for failed password attempts to infer how many characters match. Which side-channel technique is this?",
+    "options": [
+      {"key": "A", "text": "Power analysis"},
+      {"key": "B", "text": "Timing analysis"},
+      {"key": "C", "text": "Firmware emulation"},
+      {"key": "D", "text": "NAND rewriting"}
+    ],
+    "answer": "B",
+    "explanation": "Timing analysis uses response duration to reveal password-check progress."
+  },
+  {
+    "id": "m18-q15",
+    "module": "M18",
+    "stem": "After obtaining a .bin image, analyst needs automated extraction of embedded filesystem images. Which tool comes next?",
+    "options": [
+      {"key": "A", "text": "Firmwalker"},
+      {"key": "B", "text": "binwalk"},
+      {"key": "C", "text": "QEMU"},
+      {"key": "D", "text": "JTAGULATOR"}
+    ],
+    "answer": "B",
+    "explanation": "binwalk scans and extracts compressed inner firmware filesystems."
+  },
+  {
+    "id": "m18-q16",
+    "module": "M18",
+    "stem": "A researcher has mounted an extracted root filesystem and wants automated discovery of keys, passwords, and URLs. Which utility fits?",
+    "options": [
+      {"key": "A", "text": "Fuzzowski"},
+      {"key": "B", "text": "Firmwalker"},
+      {"key": "C", "text": "KillerBee"},
+      {"key": "D", "text": "Kamerka-GUI"}
+    ],
+    "answer": "B",
+    "explanation": "Firmwalker audits extracted firmware directories for secrets and URLs."
+  },
+  {
+    "id": "m18-q17",
+    "module": "M18",
+    "stem": "A lab must execute an extracted MIPS router binary on an x86 workstation. Which tool enables this dynamic test?",
+    "options": [
+      {"key": "A", "text": "QEMU"},
+      {"key": "B", "text": "RouterSploit"},
+      {"key": "C", "text": "CatSniffer"},
+      {"key": "D", "text": "NetworkMiner"}
+    ],
+    "answer": "A",
+    "explanation": "QEMU emulates foreign processor architectures such as MIPS and ARM."
+  },
+  {
+    "id": "m18-q18",
+    "module": "M18",
+    "stem": "A plant operator needs centralized monitoring and commands for pipelines spread across several states. Which ICS architecture suits?",
+    "options": [
+      {"key": "A", "text": "DCS"},
+      {"key": "B", "text": "SCADA"},
+      {"key": "C", "text": "SIS"},
+      {"key": "D", "text": "BPCS"}
+    ],
+    "answer": "B",
+    "explanation": "SCADA manages geographically distributed assets through remote links."
+  },
+  {
+    "id": "m18-q19",
+    "module": "M18",
+    "stem": "A refinery uses interconnected local controllers to manage processes inside one facility. What system is this?",
+    "options": [
+      {"key": "A", "text": "DCS"},
+      {"key": "B", "text": "SCADA"},
+      {"key": "C", "text": "RTU"},
+      {"key": "D", "text": "IED"}
+    ],
+    "answer": "A",
+    "explanation": "A DCS controls localized operations within one facility."
+  },
+  {
+    "id": "m18-q20",
+    "module": "M18",
+    "stem": "A controller reads temperature feedback and repeatedly adjusts heater output toward target value. Which loop is operating?",
+    "options": [
+      {"key": "A", "text": "Manual loop"},
+      {"key": "B", "text": "Open loop"},
+      {"key": "C", "text": "Closed loop"},
+      {"key": "D", "text": "Evil loop"}
+    ],
+    "answer": "C",
+    "explanation": "Closed loops use sensor feedback to adjust toward a set point."
+  },
+  {
+    "id": "m18-q21",
+    "module": "M18",
+    "stem": "Where should an industrial network place boundary zone containing proxies and database replication servers?",
+    "options": [
+      {"key": "A", "text": "Between Purdue Levels 0 and 1"},
+      {"key": "B", "text": "Between Purdue Levels 2 and 3"},
+      {"key": "C", "text": "Between Purdue Levels 4 and 5"},
+      {"key": "D", "text": "Between Purdue Levels 4 and 3"}
+    ],
+    "answer": "D",
+    "explanation": "IDMZ sits between Level 4 business logistics and Level 3 site operations."
+  },
+  {
+    "id": "m18-q22",
+    "module": "M18",
+    "stem": "Within Purdue model, which level contains direct controllers such as PLCs, RTUs, and variable-frequency drives?",
+    "options": [
+      {"key": "A", "text": "Level 0"},
+      {"key": "B", "text": "Level 1"},
+      {"key": "C", "text": "Level 2"},
+      {"key": "D", "text": "Level 3"}
+    ],
+    "answer": "B",
+    "explanation": "PLCs, RTUs, and VFDs are Level 1 basic intelligent controls."
+  },
+  {
+    "id": "m18-q23",
+    "module": "M18",
+    "stem": "A reactor exceeds safe pressure while normal control software fails. Which independent system must force safe shutdown?",
+    "options": [
+      {"key": "A", "text": "BPCS"},
+      {"key": "B", "text": "HMI"},
+      {"key": "C", "text": "SIS"},
+      {"key": "D", "text": "MES"}
+    ],
+    "answer": "C",
+    "explanation": "SIS independently overrides failed basic controls during dangerous conditions."
+  },
+  {
+    "id": "m18-q24",
+    "module": "M18",
+    "stem": "An assessor finds TCP port 502 on an industrial endpoint and wants protocol-specific discovery. Which Nmap script should be used?",
+    "options": [
+      {"key": "A", "text": "s7-info.nse"},
+      {"key": "B", "text": "bacnet-info.nse"},
+      {"key": "C", "text": "modbus-discover.nse"},
+      {"key": "D", "text": "fox-info.nse"}
+    ],
+    "answer": "C",
+    "explanation": "Modbus uses TCP 502, and modbus-discover.nse probes it."
+  },
+  {
+    "id": "m18-q25",
+    "module": "M18",
+    "stem": "A building controls audit needs enumerate HVAC controllers speaking BACnet. Which port and transport should scanner target?",
+    "options": [
+      {"key": "A", "text": "TCP 102"},
+      {"key": "B", "text": "TCP 502"},
+      {"key": "C", "text": "UDP 47808"},
+      {"key": "D", "text": "TCP 1911"}
+    ],
+    "answer": "C",
+    "explanation": "BACnet uses UDP port 47808."
+  },
+  {
+    "id": "m18-q26",
+    "module": "M18",
+    "stem": "A malicious field controller infects engineer laptop only when engineer connects to inspect ladder logic. What attack is this?",
+    "options": [
+      {"key": "A", "text": "Evil PLC attack"},
+      {"key": "B", "text": "Sybil attack"},
+      {"key": "C", "text": "Replay attack"},
+      {"key": "D", "text": "Timing attack"}
+    ],
+    "answer": "A",
+    "explanation": "An Evil PLC weaponizes controller-to-engineering-workstation connection."
+  },
+  {
+    "id": "m18-q27",
+    "module": "M18",
+    "stem": "Malware changes PLC I/O mapping, causes unsafe motion, yet reports normal readings to operators. What has been implanted?",
+    "options": [
+      {"key": "A", "text": "PLC rootkit"},
+      {"key": "B", "text": "Firmware integrity verifier"},
+      {"key": "C", "text": "Industrial DMZ"},
+      {"key": "D", "text": "Automated password manager"}
+    ],
+    "answer": "A",
+    "explanation": "PLC rootkits alter I/O pin mapping while feeding false all-clear signals."
+  },
+  {
+    "id": "m18-q28",
+    "module": "M18",
+    "stem": "Investigators see MSSQL port 1433 lateral movement, then unauthorized IEC 60870-5-104 commands switch electrical equipment. Which COSMICENERGY component performs lateral movement?",
+    "options": [
+      {"key": "A", "text": "LIGHTWORK"},
+      {"key": "B", "text": "PIEHOP"},
+      {"key": "C", "text": "FuxNet"},
+      {"key": "D", "text": "INDUSTROYER.V2"}
+    ],
+    "answer": "B",
+    "explanation": "PIEHOP moves laterally through MSSQL port 1433; LIGHTWORK injects grid commands."
+  },
+  {
+    "id": "m18-q29",
+    "module": "M18",
+    "stem": "An infrastructure incident leaves controllers permanently unusable because malware rewrote NAND flash blocks. Which malware is responsible?",
+    "options": [
+      {"key": "A", "text": "Mirai"},
+      {"key": "B", "text": "COSMICENERGY"},
+      {"key": "C", "text": "FuxNet"},
+      {"key": "D", "text": "PIEHOP"}
+    ],
+    "answer": "C",
+    "explanation": "FuxNet destructively rewrites NAND flash to brick controllers."
+  },
+  {
+    "id": "m18-q30",
+    "module": "M18",
+    "stem": "Before actively touching plant equipment, assessor searches Shodan for port:502 and checks CIRT.net for vendor defaults. Which OT methodology phase is underway?",
+    "options": [
+      {"key": "A", "text": "Information gathering"},
+      {"key": "B", "text": "Vulnerability scanning"},
+      {"key": "C", "text": "Gain remote access"},
+      {"key": "D", "text": "Maintain access"}
+    ],
+    "answer": "A",
+    "explanation": "Passive searches with Shodan and default-password research are information gathering."
+  }
+]
