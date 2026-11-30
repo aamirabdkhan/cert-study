@@ -53,11 +53,110 @@ test('launch counts total cards across decks and quiz count from quiz index', ()
     flashcards: '/certs/ceh/flashcards',
     quizzes: '/certs/ceh/quizzes',
     exam: '/certs/ceh/exam',
+    recall: '/certs/ceh/recall',
+    misses: '/certs/ceh/misses',
   });
 });
 
-test('launch counts handle empty decks and quizzes without crashing', () => {
-  const hub = buildHubData(cert, notes, { flashcards: {}, quizzes: {}, exams: 0 });
+test('launch counts handle empty decks, quizzes, exams, recall, and misses without crashing', () => {
+  const hub = buildHubData(cert, notes, {
+    flashcards: {},
+    quizzes: {},
+    exams: [],
+    recall: [],
+    misses: [],
+  });
   assert.equal(hub.launch.flashcards, 0);
   assert.equal(hub.launch.quizzes, 0);
+  assert.equal(hub.launch.exams, 0);
+  assert.equal(hub.launch.examQuestions, null);
+  assert.equal(hub.launch.recall, 0);
+  assert.equal(hub.launch.misses, 0);
+});
+
+test('launch counts exams, recall prompts, and miss-log cards from loaded collections', () => {
+  const hub = buildHubData(cert, notes, {
+    flashcards: 0,
+    quizzes: 0,
+    exams: [
+      {
+        id: 'day7',
+        title: 'Practice Exam #1',
+        dayLabel: 'Day 7',
+        count: 2,
+        questions: [
+          { id: 'q1', module: 'M01', stem: 's1', options: [{ key: 'A', text: 'a' }], answer: 'A' },
+          { id: 'q2', module: 'M02', stem: 's2', options: [{ key: 'A', text: 'a' }], answer: 'A' },
+        ],
+      },
+      {
+        id: 'day14-set1',
+        title: 'Practice Exam #2',
+        dayLabel: 'Day 14',
+        count: 2,
+        questions: [
+          { id: 'q3', module: 'M03', stem: 's3', options: [{ key: 'A', text: 'a' }], answer: 'A' },
+          { id: 'q4', module: 'M04', stem: 's4', options: [{ key: 'A', text: 'a' }], answer: 'A' },
+        ],
+      },
+    ],
+    recall: [
+      {
+        id: 'day1',
+        title: 'Day 1 Recall',
+        day: 1,
+        prompts: [
+          { n: 1, prompt: 'CIA triad' },
+          { n: 2, prompt: '5 hacking phases' },
+        ],
+        trapWarnings: [],
+      },
+      {
+        id: 'day2',
+        title: 'Day 2 Recall',
+        day: 2,
+        prompts: [{ n: 1, prompt: 'OSINT' }],
+        trapWarnings: [],
+      },
+    ],
+    misses: [
+      { front: 'MAC spoofing', back: 'Authentication attack', fact: 'MAC spoofing', trap: 'swap' },
+      { front: 'Fraggle', back: 'UDP echo', fact: 'Fraggle', trap: 'swap' },
+    ],
+  });
+
+  assert.equal(hub.launch.exams, 2);
+  assert.equal(hub.launch.examQuestions, 2);
+  assert.equal(hub.launch.recall, 3);
+  assert.equal(hub.launch.misses, 2);
+});
+
+test('launch examQuestions becomes null when exam lengths differ', () => {
+  const hub = buildHubData(cert, notes, {
+    flashcards: 0,
+    quizzes: 0,
+    exams: [
+      {
+        id: 'short',
+        title: 'Short',
+        dayLabel: 'Day 1',
+        count: 1,
+        questions: [{ id: 'q1', module: 'M01', stem: 's1', options: [], answer: 'A' }],
+      },
+      {
+        id: 'long',
+        title: 'Long',
+        dayLabel: 'Day 2',
+        count: 2,
+        questions: [
+          { id: 'q1', module: 'M01', stem: 's1', options: [], answer: 'A' },
+          { id: 'q2', module: 'M02', stem: 's2', options: [], answer: 'A' },
+        ],
+      },
+    ],
+  });
+  assert.equal(hub.launch.exams, 2);
+  assert.equal(hub.launch.examQuestions, null);
+  assert.equal(hub.launch.recall, 0);
+  assert.equal(hub.launch.misses, 0);
 });

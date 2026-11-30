@@ -5,10 +5,17 @@ interface Props { cert: CertManifest; hub: HubData; }
 const { cert, hub } = Astro.props;
 const plural = (n: number, one: string, many = `${one}s`) =>
   `${n.toLocaleString()} ${n === 1 ? one : many}`;
+const examSummary = hub.launch.exams === 0
+  ? plural(0, 'set')
+  : hub.launch.examQuestions !== null
+    ? `${plural(hub.launch.exams, 'set')} · ${hub.launch.examQuestions} Q · 4:00:00`
+    : `${plural(hub.launch.exams, 'set')} · 4:00:00`;
 const launch = [
   { k: 'Flashcards', s: plural(hub.launch.flashcards, 'card'), href: hub.launch.routes.flashcards, live: false },
   { k: 'Quizzes', s: plural(hub.launch.quizzes, 'set'), href: hub.launch.routes.quizzes, live: false },
-  { k: 'Practice Exam', s: `${plural(hub.launch.exams, 'set')} · 125 Q · 4:00:00`, href: hub.launch.routes.exam, live: true },
+  { k: 'Practice Exam', s: examSummary, href: hub.launch.routes.exam, live: true },
+  { k: 'Recall Drill', s: plural(hub.launch.recall, 'prompt'), href: hub.launch.routes.recall, live: false },
+  { k: 'Miss-Log', s: plural(hub.launch.misses, 'miss', 'misses'), href: hub.launch.routes.misses, live: false },
 ];
 ---
 <section class="hub-head">
@@ -21,7 +28,7 @@ const launch = [
   </div>
 </section>
 
-<nav class="launch">
+<nav class="launch" aria-label="Study tools">
   {launch.map((l) => (
     <a class="row" href={l.href}>
       <span class="k">{l.k}{l.live && <span class="live-dot" aria-hidden="true"></span>}</span>

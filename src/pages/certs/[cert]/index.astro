@@ -5,8 +5,11 @@ import Nav from '../../../components/Nav.astro';
 import CertHub from '../../../components/CertHub.astro';
 import { loadCert } from '../../../lib/certs.ts';
 import { loadDecks } from '../../../lib/flashcards.ts';
+import { loadExams } from '../../../lib/exams.ts';
 import { buildHubData } from '../../../lib/hub.ts';
+import { loadMissLog } from '../../../lib/misslog.ts';
 import { loadQuizzes } from '../../../lib/quizzes.ts';
+import { loadRecallSheets } from '../../../lib/recall.ts';
 
 export async function getStaticPaths() {
   const all = await getCollection('certs');
@@ -23,7 +26,9 @@ const manifest = loadCert(cert!);
 const hub = buildHubData(manifest, notes, {
   flashcards: loadDecks(cert!),
   quizzes: loadQuizzes(cert!),
-  exams: 0,
+  exams: loadExams(cert!),
+  recall: loadRecallSheets(cert!),
+  misses: loadMissLog(cert!),
 });
 ---
 <Base title={`${manifest.title} — study`} description={manifest.subtitle}>
