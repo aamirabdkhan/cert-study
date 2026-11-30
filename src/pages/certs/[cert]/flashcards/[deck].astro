@@ -3,9 +3,13 @@ import Base from '../../../../layouts/Base.astro';
 import Flashcards from '../../../../components/Flashcards.astro';
 import { allCertIds, loadCert } from '../../../../lib/certs.ts';
 import { loadDecks, selectDeck } from '../../../../lib/flashcards.ts';
+import { isPublished, publishedSlugs } from '../../../../lib/publish.ts';
 
-export function getStaticPaths() {
-  return allCertIds().flatMap((cert) => Object.keys(loadDecks(cert)).map((deck) => ({ params: { cert, deck } })));
+export async function getStaticPaths() {
+  const published = await publishedSlugs();
+  return allCertIds()
+    .filter((cert) => isPublished(cert, published))
+    .flatMap((cert) => Object.keys(loadDecks(cert)).map((deck) => ({ params: { cert, deck } })));
 }
 
 const { cert, deck } = Astro.params;

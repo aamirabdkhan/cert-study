@@ -6,19 +6,25 @@ import NoteMeta from '../../../components/NoteMeta.astro';
 import Backlinks from '../../../components/Backlinks.astro';
 import { notePageProps } from '../../../lib/note-page.ts';
 import { parseNote } from '../../../lib/notes.ts';
+import { isNotePublished, publishedSlugs } from '../../../lib/publish.ts';
 
 export async function getStaticPaths() {
-  const all = await getCollection('certs');
-  return all.map((e) => {
+  const [all, published] = await Promise.all([getCollection('certs'), publishedSlugs()]);
+  return all.flatMap((e) => {
     const cert = e.id.split('/')[0];
     const slug = e.id.split('/').pop()!;
-    return { params: { cert, slug }, props: { entryId: e.id } };
+    if (!isNotePublished(cert, slug, published)) return [];
+    return [{ params: { cert, slug }, props: { entryId: e.id } }];
   });
 }
 
 const { cert, slug } = Astro.params;
-const all = await getCollection('certs');
-const certNotes = all.filter((e) => e.id.split('/')[0] === cert);
+const [all, published] = await Promise.all([getCollection('certs'), publishedSlugs()]);
+const certNotes = all.filter((e) => {
+  if (e.id.split('/')[0] !== cert) return false;
+  const noteSlug = e.id.split('/').pop()!;
+  return isNotePublished(cert!, noteSlug, published);
+});
 const notes = certNotes.map((e) => ({ slug: e.id.split('/').pop()!, body: e.body ?? '', data: e.data as any }));
 const props = notePageProps(slug!, notes);
 if (!props) return new Response(null, { status: 404 });

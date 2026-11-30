@@ -3,9 +3,11 @@ import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Nav from '../../components/Nav.astro';
 import { loadCert } from '../../lib/certs.ts';
+import { isPublished, publishedSlugs } from '../../lib/publish.ts';
 
-const all = await getCollection('certs');
-const certIds = [...new Set(all.map((e) => e.id.split('/')[0]))];
+const [all, published] = await Promise.all([getCollection('certs'), publishedSlugs()]);
+const certIds = [...new Set(all.map((e) => e.id.split('/')[0]))]
+  .filter((id) => isPublished(id, published));
 const certs = certIds.map((id) => loadCert(id));
 ---
 <Base title="Certifications" description="Certifications with study notes, flashcards, quizzes and exams.">
