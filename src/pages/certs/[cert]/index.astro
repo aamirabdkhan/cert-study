@@ -1,37 +1,19 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import Nav from '../../../components/Nav.astro';
-import CertHub from '../../../components/CertHub.astro';
-import { loadCert } from '../../../lib/certs.ts';
-import { loadDecks } from '../../../lib/flashcards.ts';
-import { loadExams } from '../../../lib/exams.ts';
-import { buildHubData } from '../../../lib/hub.ts';
-import { loadMissLog } from '../../../lib/misslog.ts';
-import { loadQuizzes } from '../../../lib/quizzes.ts';
-import { loadRecallSheets } from '../../../lib/recall.ts';
+import ModuleBoard from '../../../components/study/ModuleBoard.astro';
+import { readStudyIndex } from '../../../lib/study/load.ts';
+
+export const prerender = true;
 
 export async function getStaticPaths() {
-  const all = await getCollection('certs');
-  const certIds = [...new Set(all.map((e) => e.id.split('/')[0]))];
-  return certIds.map((cert) => ({ params: { cert } }));
+  const index = readStudyIndex();
+  return index.cert ? [{ params: { cert: index.cert }, props: { index } }] : [];
 }
 
-const { cert } = Astro.params;
-const all = await getCollection('certs');
-const notes = all
-  .filter((e) => e.id.split('/')[0] === cert)
-  .map((e) => ({ slug: e.id.split('/').pop()! }));
-const manifest = loadCert(cert!);
-const hub = buildHubData(manifest, notes, {
-  flashcards: loadDecks(cert!),
-  quizzes: loadQuizzes(cert!),
-  exams: loadExams(cert!),
-  recall: loadRecallSheets(cert!),
-  misses: loadMissLog(cert!),
-});
+const { index } = Astro.props;
 ---
-<Base title={`${manifest.title} — study`} description={manifest.subtitle}>
+<Base title={`${index.cert.toUpperCase()} study board`} description="Module-by-module study board.">
   <Nav slot="nav" />
-  <CertHub cert={manifest} hub={hub} />
+  <ModuleBoard index={index} />
 </Base>

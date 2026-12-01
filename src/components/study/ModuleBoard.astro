@@ -1,0 +1,27 @@
+---
+import type { StudyIndex } from '../../lib/study/index-build.ts';
+interface Props { index: StudyIndex; }
+const { index } = Astro.props;
+const count = (n: number, label: string) => `${n} ${label}`;
+---
+<section class="board" aria-labelledby="board-title">
+  <header class="board-head">
+    <p class="lbl">Study board · {index.cert.toUpperCase()}</p><h1 id="board-title">Modules</h1><p>Choose a module. Read, review, then test each section.</p>
+  </header>
+  <ol class="module-list">
+    {index.modules.map((module, index) => {
+      const cards = module.sections.reduce((total, section) => total + section.deck.count, 0);
+      const quizzes = module.sections.reduce((total, section) => total + section.quiz.count, 0);
+      const state = module.sections.length === 0 ? 'start' : index === 0 ? 'resume' : 'start';
+      return <li><a class="module-row" href={`/certs/${index.cert}/${module.id}`}>
+        <span class="module-number mono">{String(index + 1).padStart(2, '0')}</span>
+        <span class="module-main"><span class="module-meta lbl">Day {String(module.day).padStart(2, '0')} · {module.code}</span><span class="module-title">{module.title}</span>
+          <span class="task-row" aria-label={`${module.title} tasks`}><span>◌ {count(module.sections.length, 'read')}</span><span>▤ {count(cards, 'cards')}</span><span>? {count(quizzes, 'quiz')}</span><span>◇ {module.exam ? 'exam' : 'no exam'}</span><span class="due mono" data-due-module={module.id}>0 due</span></span>
+        </span><span class:list={['state', state]}>{state}</span>
+      </a></li>;
+    })}
+  </ol>
+</section>
+<style>
+  .board-head { padding: var(--s4) 0 var(--s5); border-bottom: .5px solid var(--line); }.board-head h1 { margin: var(--s2) 0; }.board-head p:last-child { margin: 0; color: var(--mut); }.module-list { padding: 0; margin: 0; list-style: none; }.module-row { display: grid; grid-template-columns: 2.5ch minmax(0, 1fr) auto; gap: var(--s3); padding: var(--s4) 0; border-bottom: .5px solid var(--line); text-decoration: none; }.module-number { color: var(--mut); font-size: .75rem; padding-top: 2px; }.module-main { min-width: 0; display: grid; gap: 2px; }.module-meta { font-size: .61rem; }.module-title { font-family: var(--font-display); font-weight: 650; line-height: 1.25; }.task-row { display: flex; flex-wrap: wrap; gap: 2px var(--s3); color: var(--mut); font: .67rem var(--font-mono); line-height: 1.45; }.task-row span { white-space: nowrap; }.task-row .due { color: var(--fg); }.due::before { content: ''; display: inline-block; width: 5px; height: 5px; margin: 0 4px 1px 0; border-radius: 50%; background: var(--accent); }.state { align-self: center; color: var(--mut); font: .64rem var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }.state.resume { color: var(--fg); }.state.resume::before { content: '• '; color: var(--accent); }@media (max-width: 420px) { .module-row { gap: var(--s2); grid-template-columns: 2.25ch minmax(0, 1fr) auto; }.task-row { gap: 2px var(--s2); font-size: .61rem; }.state { font-size: .58rem; } }
+</style>

@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "cert": "fixture-cert",
+  "modules": [
+    {
+      "id": "m01",
+      "code": "M01",
+      "title": "Fixture module",
+      "day": 1,
+      "noteRoute": "/vault/fixture-module",
+      "sections": []
+    }
+  ]
+}

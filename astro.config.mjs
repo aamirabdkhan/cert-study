@@ -63,6 +63,14 @@ export default defineConfig({
   adapter: vercel({ webAnalytics: { enabled: true } }),
   integrations: [sitemap(), react()],
   image: { service: passthroughImageService() },
+  redirects: {
+    '/certs/[cert]/flashcards': '/certs/[cert]',
+    '/certs/[cert]/flashcards/[deck]': '/certs/[cert]',
+    '/certs/[cert]/quizzes': '/certs/[cert]',
+    '/certs/[cert]/quizzes/[quiz]': '/certs/[cert]',
+    '/certs/ceh/m01-introduction': '/certs/ceh/m01',
+    '/certs/ceh/m02-footprinting': '/certs/ceh/m02',
+  },
   markdown: {
     remarkPlugins: [remarkMermaid, remarkMath, remarkStripEmoji, [remarkWikilinks, { index: wikilinkIndex }], remarkCallouts],
     rehypePlugins: [rehypeKatex, rehypeResponsiveTables],

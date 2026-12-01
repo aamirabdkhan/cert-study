@@ -1,14 +1,10 @@
 ---
-import { getCollection } from 'astro:content';
-import { buildResolvedSections, buildSectionNav } from '../lib/vault/nav.ts';
-import { readSiteJson } from '../lib/vault/site-build.ts';
-
 const path = Astro.url.pathname;
-const entries = await getCollection('vault');
-const sections = buildResolvedSections(readSiteJson(), entries.map((e) => e.id));
+const certMatch = path.match(/^\/certs\/([^/]+)/);
+const boardHref = certMatch ? `/certs/${certMatch[1]}` : '/certs';
 const links = [
-  { href: '/certs', label: 'Certs' },
-  ...buildSectionNav(sections).map((s) => ({ href: s.href, label: s.title })),
+  { href: boardHref, label: 'Board' },
+  { href: boardHref, label: 'Review' },
   { href: '/about', label: 'About' },
 ];
 ---
@@ -16,13 +12,13 @@ const links = [
   <a href="/" class="brand">Aamir&rsquo;s&nbsp;Vault</a>
   <nav>
     {links.map((l) => (
-      <a href={l.href} class:list={['lbl', { active: path.startsWith(l.href) }]}>{l.label}</a>
+      <a href={l.href} class:list={['lbl', { active: l.label === 'Board' && path === l.href }]}>{l.label}</a>
     ))}
   </nav>
 </header>
 <style>
   .nav { display: flex; align-items: center; justify-content: space-between; gap: var(--s4);
-    max-width: var(--maxw); margin: 0 auto; padding: var(--s4); border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+    max-width: var(--maxw); margin: 0 auto; padding: var(--s4); border-bottom: .5px solid var(--line); flex-wrap: wrap; }
   .brand { font-family: var(--font-display); font-weight: 700; text-decoration: none; letter-spacing: -0.01em; }
   .nav nav { display: flex; gap: var(--s4); flex-wrap: wrap; }
   .nav nav a { text-decoration: none; padding: var(--s2) 0; }

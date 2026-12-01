@@ -1,6 +1,5 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { parseTsvDeck } from './flashcards.ts';
 import { parseQuizNote } from './mcq.ts';
 import { slugify } from './notes.ts';
 
@@ -24,6 +23,13 @@ export interface IngestOptions {
   tsvDir?: string;
   quizDir?: string;
   outDir: string;
+}
+
+function parseTsvDeck(raw: string): { front: string; back: string }[] {
+  return raw.split(/\r?\n/).flatMap((line) => {
+    const [front, back] = line.split('\t');
+    return front?.trim() && back?.trim() ? [{ front: front.trim(), back: back.trim() }] : [];
+  });
 }
 
 /** Normalize a vault/Anki TSV export into clean `front\tback` lines for `parseTsvDeck`. */
