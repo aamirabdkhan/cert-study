@@ -37,3 +37,23 @@ test('handleTree 401s without a session and returns mock notes with MOCK_VAULT=1
   assert.ok(data.notes.length > 0);
   delete process.env.MOCK_VAULT;
 });
+
+test('handleLogout 401s without a session and 200s with one', async () => {
+  const { handleLogout } = await import('./handlers.ts');
+  assert.equal(handleLogout(new Request('https://x/admin')).status, 401);
+  assert.equal(handleLogout(withCookie(sessionToken())).status, 200);
+});
+
+test('handlePublish 400s a malformed manifest even in MOCK_VAULT mode', async () => {
+  const { handlePublish } = await import('./handlers.ts');
+  process.env.MOCK_VAULT = '1';
+  const res = await handlePublish(
+    new Request('https://x', {
+      method: 'POST',
+      headers: { cookie: `${COOKIE_NAME}=${sessionToken()}` },
+      body: JSON.stringify({ manifest: { version: 2 }, manifestSha: null }),
+    }),
+  );
+  delete process.env.MOCK_VAULT;
+  assert.equal(res.status, 400);
+});

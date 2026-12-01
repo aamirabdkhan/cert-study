@@ -1,5 +1,6 @@
 // Admin request handlers — plain (Request) => Response functions so they are
 // unit-testable without Astro. The Astro API routes are thin wrappers.
+import { loadManifest } from '../vault/resolve.ts';
 import { COOKIE_NAME, isValidSession, safeEqual, sessionToken } from './auth.ts';
 import { gh, VAULT_REPO, VAULT_BRANCH, requireToken } from './github.ts';
 import {
@@ -60,7 +61,8 @@ export async function handleLogin(request: Request): Promise<Response> {
   return json({ ok: true }, 200, { 'Set-Cookie': cookie });
 }
 
-export function handleLogout(): Response {
+export function handleLogout(request: Request): Response {
+  if (!requireSession(request)) return json({ error: 'unauthorized' }, 401);
   const cookie = `${COOKIE_NAME}=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0`;
   return json({ ok: true }, 200, { 'Set-Cookie': cookie });
 }
@@ -92,6 +94,12 @@ export async function handlePublish(request: Request): Promise<Response> {
     body = (await request.json()) as typeof body;
   } catch {
     return json({ error: 'invalid body' }, 400);
+  }
+  // Validate the manifest in every mode so a malformed body is a 400 even in mock.
+  try {
+    loadManifest(body?.manifest);
+  } catch (err) {
+    return json({ error: err instanceof Error ? err.message : 'invalid manifest' }, 400);
   }
   if (useMock()) return json({ ok: true, dispatched: false, mock: true });
   const res = await savePublish(makeDeps(), body);
