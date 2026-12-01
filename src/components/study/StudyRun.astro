@@ -2,12 +2,13 @@
 import type { StudyModule } from '../../lib/study/index-build.ts';
 import type { StudyIndex } from '../../lib/study/index-build.ts';
 import { DueCounts } from './DueCounts.tsx';
+import { SignIn } from '../auth/SignIn.tsx';
 interface Props { cert: string; module: StudyModule; index: StudyIndex; }
 const { cert, module, index } = Astro.props;
 const moduleLinks = [module.recall && { label: 'Recall drill', href: `/certs/${cert}/recall` }, module.misses && { label: 'Miss-log', href: `/certs/${cert}/misses` }, module.exam && { label: 'Practice exam', href: `/certs/${cert}/exam/${module.exam.slug}` }].filter(Boolean) as { label: string; href: string }[];
 ---
 <section class="run" aria-labelledby="run-title">
-  <header class="run-head"><p class="lbl">Day {String(module.day).padStart(2, '0')} · Module {module.code.replace(/^M/i, '').padStart(2, '0')}</p><h1 id="run-title">{module.title}</h1><div class="progress mono" data-progress-module={module.id}>0 / {module.sections.length} sections done</div></header>
+  <header class="run-head"><p class="lbl">Day {String(module.day).padStart(2, '0')} · Module {module.code.replace(/^M/i, '').padStart(2, '0')}</p><h1 id="run-title">{module.title}</h1><div class="progress mono" data-progress-module={module.id}>0 / {module.sections.length} sections done</div><SignIn client:load /></header>
   <div class="run-grid"><div class="sections">
     {module.sections.length === 0 ? <p class="empty">Sections will appear here when this module is published.</p> : module.sections.map((section, index) => <section class="section-block" aria-labelledby={`${module.id}-${section.id}-title`}><p class="lbl">Hour {index + 1}</p><h2 id={`${module.id}-${section.id}-title`}>{section.title}</h2><a class="note-link" href={`${module.noteRoute}#${section.id}`}>Read full note <span aria-hidden="true">→</span></a><div class="task-links"><a href={`/certs/${cert}/${module.id}/${section.id}/flashcards`}><span>Flashcards</span><span class="mono">{section.deck.count} cards · <b data-due-module={module.id} data-due-section={section.id}>0 due</b></span></a><a href={`${module.noteRoute}#${section.id}`}><span>Quiz</span><span class="mono">{section.quiz.count} questions · <b data-done-module={module.id} data-done-section={section.id}>0 done</b></span></a></div></section>)}
     {moduleLinks.length > 0 && <footer class="module-tools"><p class="lbl">Module tools</p>{moduleLinks.map((link) => <a href={link.href}>{link.label} <span aria-hidden="true">→</span></a>)}</footer>}

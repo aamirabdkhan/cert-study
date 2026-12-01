@@ -21,11 +21,14 @@ test('astro.config.mjs enables Vercel Web Analytics on the adapter', () => {
   );
 });
 
-test('docs/SETUP.md documents the vault publishing env vars and omits Supabase', () => {
+test('docs/SETUP.md documents vault and optional publishable Supabase env vars', () => {
   for (const envName of ['VAULT_TOKEN', 'DASHBOARD_PASSWORD', 'SESSION_SECRET', 'DEPLOY_HOOK_URL']) {
     assert.ok(setupDoc.includes(envName), `missing env var ${envName}`);
   }
   assert.ok(setupDoc.includes('.publish/manifest.json'), 'missing manifest reference');
   assert.ok(setupDoc.includes('.publish/site.json'), 'missing site.json reference');
-  assert.ok(!/supabase_url|supabase_anon_key|cert_study_published/i.test(setupDoc), 'Supabase refs must be gone');
+  for (const envName of ['PUBLIC_SUPABASE_URL', 'PUBLIC_SUPABASE_ANON_KEY', 'PUBLIC_GOOGLE_CLIENT_ID']) {
+    assert.ok(setupDoc.includes(envName), `missing public sync env var ${envName}`);
+  }
+  assert.ok(!setupDoc.includes('SUPABASE_SERVICE_ROLE_KEY'), 'service-role keys must not be documented for browser sync');
 });

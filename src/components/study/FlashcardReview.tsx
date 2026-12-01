@@ -2,6 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import type { Card } from '../../lib/study/deck.ts';
 import { initialState, review, type Rating } from '../../lib/srs/schedule.ts';
 import { localStorageBackend, type SrsBackend } from '../../lib/srs/store.ts';
+import { getSupabaseClient } from '../../lib/auth/supabase-client.ts';
+import { chooseSyncedBackend } from '../auth/sync.ts';
+import { SignIn } from '../auth/SignIn.tsx';
 import { createReviewSession, nextCard, type ReviewSession } from './review-core.ts';
 import '../../styles/flashcard.css';
 
@@ -24,7 +27,7 @@ function intervalHint(days: number): string {
   return `${Number.isInteger(days) ? days : days.toFixed(1)}d`;
 }
 
-export function FlashcardReview({ cards, noteHref }: { cards: Card[]; noteHref: string }) {
+export function FlashcardReview({ cards, noteHref, cert }: { cards: Card[]; noteHref: string; cert: string }) {
   const backend = useRef<SrsBackend>();
   const history = useRef<{ session: ReviewSession; cardId: string; previous: ReturnType<SrsBackend['getAll']>[string] | undefined }[]>([]);
   const toastTimer = useRef<ReturnType<typeof setTimeout>>();
@@ -51,9 +54,18 @@ export function FlashcardReview({ cards, noteHref }: { cards: Card[]; noteHref: 
   };
 
   useEffect(() => {
-    backend.current = localStorageBackend();
+    const local = localStorageBackend();
+    backend.current = local;
     reset('ALL', true);
-    return () => { if (toastTimer.current) clearTimeout(toastTimer.current); };
+    const select = async (userId: string | null) => {
+      backend.current = await chooseSyncedBackend(getSupabaseClient(), userId, local, cert);
+      reset('ALL', true);
+    };
+    const client = getSupabaseClient();
+    if (client) void client.auth.getSession().then(({ data }) => select(data.session?.user.id ?? null));
+    const onAuth = (event: Event) => void select((event as CustomEvent<string | null>).detail);
+    window.addEventListener('cert-sync-auth', onAuth);
+    return () => { window.removeEventListener('cert-sync-auth', onAuth); if (toastTimer.current) clearTimeout(toastTimer.current); };
     // Mount only: hydrate from local storage and shuffle after client render.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -105,6 +117,7 @@ export function FlashcardReview({ cards, noteHref }: { cards: Card[]; noteHref: 
   return <section className="flashcard-review" aria-label="Flashcard review">
     <header className="flashcard-head">
       {hasTiers && <div className="filter-tray" role="group" aria-label="Card tier filter">{(['ALL', 'CORE', 'SKIM'] as Filter[]).map((item) => <button type="button" className={filter === item ? 'active' : ''} onClick={() => switchFilter(item)}>{item}</button>)}</div>}
+      <SignIn />
       <span className="flashcard-counter">{current ? Math.min(position + 1, activeCards().length) : 0} / {activeCards().length}</span>
     </header>
     {current ? <>

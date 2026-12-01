@@ -1,13 +1,14 @@
 ---
 import type { StudyIndex } from '../../lib/study/index-build.ts';
 import { DueCounts } from './DueCounts.tsx';
+import { SignIn } from '../auth/SignIn.tsx';
 interface Props { index: StudyIndex; }
 const { index } = Astro.props;
 const count = (n: number, label: string) => `${n} ${label}`;
 ---
 <section class="board" aria-labelledby="board-title">
   <header class="board-head">
-    <p class="lbl">Study board · {index.cert.toUpperCase()}</p><h1 id="board-title">Modules</h1><p>Choose a module. Read, review, then test each section.</p>
+    <p class="lbl">Study board · {index.cert.toUpperCase()}</p><h1 id="board-title">Modules</h1><p>Choose a module. Read, review, then test each section.</p><SignIn client:load />
   </header>
   <ol class="module-list">
     {index.modules.map((module, index) => {

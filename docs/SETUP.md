@@ -35,6 +35,9 @@ All server-side; never commit real values. See `.env.example` for names.
 | `DEPLOY_HOOK_URL` | Vercel deploy hook (Settings → Git → Deploy Hooks) fired on publish/rebuild. |
 | `VAULT_REPO` | Optional; defaults to `lindowsync/obsidiansync`. |
 | `VAULT_BRANCH` | Optional; defaults to `main`. |
+| `PUBLIC_SUPABASE_URL` | Optional public URL for SRS sync. |
+| `PUBLIC_SUPABASE_ANON_KEY` | Optional publishable Supabase anon key for SRS sync. |
+| `PUBLIC_GOOGLE_CLIENT_ID` | Optional publishable Google OAuth client ID. |
 
 With **no** `VAULT_TOKEN`, local `npm run build`/`npm run dev` use a bundled fixture
 vault (and `MOCK_VAULT=1` serves a fixture tree in the admin) — so development needs no
@@ -55,3 +58,20 @@ npm run build         # pulls the vault (or fixture) then builds
   and system folders (`.obsidian`, `.trash`, …) are hard-blocked; links to unpublished
   notes are neutralized so private titles don't leak.
 - Supabase has been removed — publishing no longer depends on any database.
+
+## Optional SRS sync with Google
+
+No account is needed to study: without the two Supabase values, cards stay only in
+browser local storage and no Supabase client is used.
+
+1. In Google Cloud Console, create an OAuth **Web application** client. Add local
+   development and production redirect URLs, including `http://localhost:4321` and
+   `https://cert-study-plum.vercel.app`.
+2. In the Vision Supabase project, open **Authentication → Providers → Google** and
+   enable it. Copy Google client ID and secret there; do not put the secret in this repo.
+3. In Vercel, set `PUBLIC_SUPABASE_URL`, `PUBLIC_SUPABASE_ANON_KEY`, and
+   `PUBLIC_GOOGLE_CLIENT_ID`. These are publishable browser values. Never set a
+   Supabase service-role key in this site.
+4. Run [`docs/sql/cert_srs.sql`](sql/cert_srs.sql) in the **Vision** project SQL editor.
+   It enables RLS so each authenticated user can only read/write rows with their own
+   `auth.uid()`.
