@@ -12,11 +12,14 @@
     "ingest": "node --import tsx scripts/ingest.ts"
   },
   "dependencies": {
+    "@astrojs/react": "4.2.0",
     "@astrojs/sitemap": "^3.3.0",
     "@astrojs/vercel": "^8.1.3",
     "@supabase/supabase-js": "^2.120.0",
     "astro": "^5.6.1",
     "katex": "^0.16.21",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
     "rehype-katex": "^7.0.1",
     "remark-math": "^6.0.0",
     "shiki": "^1.29.2",

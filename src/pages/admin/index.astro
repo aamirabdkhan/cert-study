@@ -1,17 +1,13 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Nav from '../../components/Nav.astro';
-import AdminPanel from '../../components/AdminPanel.astro';
-import { getPublicSupabaseConfig } from '../../lib/admin.ts';
-
-const publicConfig = getPublicSupabaseConfig();
+import PublishTree from '../../components/admin/PublishTree.tsx';
+import '../../styles/admin.css';
 ---
-
-<Base title="Admin" description="Manage published certifications and notes.">
+<Base title="Admin" description="Publish control for the vault.">
   <Nav slot="nav" />
-  <AdminPanel
-    configured={publicConfig !== null}
-    supabaseUrl={publicConfig?.url ?? ''}
-    supabaseAnonKey={publicConfig?.anonKey ?? ''}
-  />
+  <div class="lbl">Admin · Publish Control</div>
+  <h1>Publish manifest</h1>
+  <p class="pt-intro">Toggle which vault notes and folders ship in production, then publish to rebuild the site.</p>
+  <PublishTree client:load />
 </Base>

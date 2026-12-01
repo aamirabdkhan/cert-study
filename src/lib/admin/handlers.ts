@@ -78,6 +78,13 @@ export async function handleTree(request: Request): Promise<Response> {
   }
 }
 
+export async function handleRebuild(request: Request): Promise<Response> {
+  if (!requireSession(request)) return json({ error: 'unauthorized' }, 401);
+  if (useMock()) return json({ ok: true, dispatched: false, mock: true });
+  const dispatched = await triggerDeployHook(process.env.DEPLOY_HOOK_URL);
+  return json({ ok: true, dispatched });
+}
+
 export async function handlePublish(request: Request): Promise<Response> {
   if (!requireSession(request)) return json({ error: 'unauthorized' }, 401);
   let body: { manifest?: unknown; manifestSha?: unknown };
