@@ -11,12 +11,12 @@ const count = (n: number, label: string) => `${n} ${label}`;
     <p class="lbl">Study board · {index.cert.toUpperCase()}</p><h1 id="board-title">Modules</h1><p>Choose a module. Read, review, then test each section.</p><SignIn client:load />
   </header>
   <ol class="module-list">
-    {index.modules.map((module, index) => {
+    {index.modules.map((module, i) => {
       const cards = module.sections.reduce((total, section) => total + section.deck.count, 0);
       const quizzes = module.sections.reduce((total, section) => total + section.quiz.count, 0);
-      const state = module.sections.length === 0 ? 'start' : index === 0 ? 'resume' : 'start';
+      const state = module.sections.length === 0 ? 'start' : i === 0 ? 'resume' : 'start';
       return <li><a class="module-row" href={`/certs/${index.cert}/${module.id}`}>
-        <span class="module-number mono">{String(index + 1).padStart(2, '0')}</span>
+        <span class="module-number mono">{String(i + 1).padStart(2, '0')}</span>
         <span class="module-main"><span class="module-meta lbl">Day {String(module.day).padStart(2, '0')} · {module.code}</span><span class="module-title">{module.title}</span>
           <span class="task-row" aria-label={`${module.title} tasks`}><span>◌ {count(module.sections.length, 'read')}</span><span>▤ {count(cards, 'cards')}</span><span>? {count(quizzes, 'quiz')}</span><span>◇ {module.exam ? 'exam' : 'no exam'}</span><span class="due mono" data-due-module={module.id}>0 due</span></span>
         </span><span class:list={['state', state]}>{state}</span>
