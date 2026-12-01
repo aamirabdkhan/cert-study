@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Nav from '../../components/Nav.astro';
-import PublishTree from '../../components/admin/PublishTree.tsx';
+import AdminApp from '../../components/admin/AdminApp.tsx';
 import '../../styles/admin.css';
 ---
 <Base title="Admin" description="Publish control for the vault.">
@@ -9,5 +9,5 @@ import '../../styles/admin.css';
   <div class="lbl">Admin · Publish Control</div>
   <h1>Publish manifest</h1>
   <p class="pt-intro">Toggle which vault notes and folders ship in production, then publish to rebuild the site.</p>
-  <PublishTree client:load />
+  <AdminApp client:load />
 </Base>
