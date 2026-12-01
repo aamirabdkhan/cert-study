@@ -1,9 +1,10 @@
 import { readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
+import path from 'node:path';
 import type { StudyIndex, StudyModule } from './index-build.ts';
 
-const defaultIndex: StudyIndex = { version: 1, cert: '', modules: [] };
-const defaultPath = fileURLToPath(new URL('../../content/vault/_study.json', import.meta.url));
+const defaultIndex: StudyIndex = { version: 1, cert: '', decks: {}, modules: [] };
+// `import.meta.url` points into Astro's build output after bundling; cwd stays repo root.
+const defaultPath = path.resolve(process.cwd(), 'src/content/vault/_study.json');
 
 export function readStudyIndex(path = defaultPath): StudyIndex {
   try {

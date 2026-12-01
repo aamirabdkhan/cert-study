@@ -8,6 +8,8 @@ export interface Card {
   section: string;
   front: string;
   back: string;
+  tier?: 'CORE' | 'SKIM';
+  topic?: string;
 }
 
 export function cardId(module: string, section: string, front: string): string {

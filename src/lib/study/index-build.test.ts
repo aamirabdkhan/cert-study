@@ -22,6 +22,9 @@ test('buildStudyIndex groups cards and quiz counts by note section', () => {
 
   assert.equal(index.version, 1);
   assert.equal(index.cert, 'ceh');
+  assert.deepEqual(index.decks['m01/h1']?.map(({ front, back }) => ({ front, back })), [
+    { front: 'one', back: 'one answer' }, { front: 'two', back: 'two answer' }, { front: 'three', back: 'three answer' },
+  ]);
   assert.deepEqual(index.modules[0]?.sections.map(({ id, deck, quiz }) => ({ id, deck: deck.count, quiz: quiz.count })), [
     { id: 'h1', deck: 3, quiz: 5 },
     { id: 'h2', deck: 2, quiz: 0 },

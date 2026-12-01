@@ -21,10 +21,11 @@ test('source no longer imports removed flat flashcard or quiz loaders', () => {
   assert.deepEqual(offenders, []);
 });
 
-test('redirect map preserves old flat study paths and module note slugs', () => {
+test('redirect map uses static-safe old study paths and module note slugs', () => {
   const config = readFileSync(path.resolve('astro.config.mjs'), 'utf8');
 
-  assert.match(config, /['"]\/certs\/\[cert\]\/flashcards['"]/);
-  assert.match(config, /['"]\/certs\/\[cert\]\/quizzes['"]/);
+  assert.match(config, /['"]\/certs\/ceh\/flashcards['"]/);
+  assert.match(config, /['"]\/certs\/ceh\/quizzes['"]/);
+  assert.doesNotMatch(config, /\[deck\]|\[quiz\]/);
   assert.match(config, /['"]\/certs\/ceh\/m01-introduction['"]/);
 });

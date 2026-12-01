@@ -4,8 +4,8 @@ import Nav from '../../../../components/Nav.astro';
 import StudyRun from '../../../../components/study/StudyRun.astro';
 import { readStudyIndex } from '../../../../lib/study/load.ts';
 export const prerender = true;
-export async function getStaticPaths() { const index = readStudyIndex(); return index.modules.map((module) => ({ params: { cert: index.cert, module: module.id }, props: { module } })); }
+export async function getStaticPaths() { const index = readStudyIndex(); return index.modules.map((module) => ({ params: { cert: index.cert, module: module.id }, props: { module, index } })); }
 const { cert } = Astro.params;
-const { module } = Astro.props;
+const { module, index } = Astro.props;
 ---
-<Base title={`${module.code} · ${module.title}`} description={`Study run for ${module.title}.`}><Nav slot="nav" /><StudyRun cert={cert!} module={module} /></Base>
+<Base title={`${module.code} · ${module.title}`} description={`Study run for ${module.title}.`}><Nav slot="nav" /><StudyRun cert={cert!} module={module} index={index} /></Base>

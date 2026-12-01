@@ -16,6 +16,7 @@ test('readStudyIndex returns empty default when index file is missing', () => {
   assert.deepEqual(readStudyIndex('/tmp/cert-study-no-study-index.json'), {
     version: 1,
     cert: '',
+    decks: {},
     modules: [],
   });
 });

@@ -1,7 +1,9 @@
 ---
 import type { StudyModule } from '../../lib/study/index-build.ts';
-interface Props { cert: string; module: StudyModule; }
-const { cert, module } = Astro.props;
+import type { StudyIndex } from '../../lib/study/index-build.ts';
+import { DueCounts } from './DueCounts.tsx';
+interface Props { cert: string; module: StudyModule; index: StudyIndex; }
+const { cert, module, index } = Astro.props;
 const moduleLinks = [module.recall && { label: 'Recall drill', href: `/certs/${cert}/recall` }, module.misses && { label: 'Miss-log', href: `/certs/${cert}/misses` }, module.exam && { label: 'Practice exam', href: `/certs/${cert}/exam/${module.exam.slug}` }].filter(Boolean) as { label: string; href: string }[];
 ---
 <section class="run" aria-labelledby="run-title">
@@ -11,6 +13,7 @@ const moduleLinks = [module.recall && { label: 'Recall drill', href: `/certs/${c
     {moduleLinks.length > 0 && <footer class="module-tools"><p class="lbl">Module tools</p>{moduleLinks.map((link) => <a href={link.href}>{link.label} <span aria-hidden="true">→</span></a>)}</footer>}
   </div><aside class="today" aria-label="Today's run"><p class="lbl">Today’s run</p><ol>{module.sections.map((section, index) => <li><span class="check" aria-hidden="true"></span><span><b>{String(index + 1).padStart(2, '0')}</b> {section.title}</span></li>)}{module.recall && <li><span class="check" aria-hidden="true"></span><span>Recall drill</span></li>}{module.misses && <li><span class="check" aria-hidden="true"></span><span>Miss-log review</span></li>}{module.exam && <li><span class="check" aria-hidden="true"></span><span>Practice exam</span></li>}</ol></aside></div>
 </section>
+<DueCounts client:load index={index} />
 <style>
   .run-head { padding: var(--s4) 0 var(--s5); border-bottom: .5px solid var(--line); }.run-head h1 { margin: var(--s2) 0 var(--s4); }.progress { color: var(--mut); font-size: .72rem; }.run-grid { display: grid; gap: var(--s6); padding-top: var(--s5); }.sections { min-width: 0; }.section-block { padding: var(--s4) 0 var(--s5); border-bottom: .5px solid var(--line); }.section-block:first-child { padding-top: 0; }.section-block h2 { margin: var(--s2) 0; font-size: 1.25rem; }.note-link { color: var(--mut); font-size: .9rem; }.task-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2); margin-top: var(--s4); }.task-links a { min-width: 0; padding: var(--s3) 0; border-top: .5px solid var(--line); text-decoration: none; display: grid; gap: 2px; font-family: var(--font-display); font-weight: 650; }.task-links .mono { min-width: 0; color: var(--mut); font-size: .64rem; overflow-wrap: anywhere; }.task-links b { color: var(--fg); font-weight: 500; }.task-links b::before { content: ''; display: inline-block; width: 5px; height: 5px; margin: 0 4px 1px 0; border-radius: 50%; background: var(--accent); }.today { border-top: .5px solid var(--line); border-bottom: .5px solid var(--line); padding: var(--s4) 0; }.today ol { list-style: none; padding: 0; margin: var(--s3) 0 0; display: grid; gap: var(--s2); }.today li { display: flex; gap: var(--s2); align-items: flex-start; font-size: .88rem; line-height: 1.35; }.today b { color: var(--mut); font: .66rem var(--font-mono); }.check { width: 13px; height: 13px; border: .5px solid var(--dim); border-radius: 50%; flex: 0 0 auto; margin-top: 1px; }.module-tools { margin-top: var(--s5); padding-top: var(--s4); }.module-tools a { display: flex; justify-content: space-between; padding: var(--s3) 0; border-bottom: .5px solid var(--line); text-decoration: none; font-family: var(--font-display); font-weight: 650; }.empty { color: var(--mut); margin: 0; padding: var(--s5) 0; }@media (min-width: 700px) { .run-grid { grid-template-columns: minmax(0, 1fr) 180px; align-items: start; }.today { position: sticky; top: var(--s4); } }@media (max-width: 360px) { .task-links { gap: var(--s1); }.task-links a { font-size: .9rem; } }
 </style>

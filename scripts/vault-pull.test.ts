@@ -103,6 +103,8 @@ test('pullVault writes study index for published vault modules only', async () =
 
   assert.equal(h1.deck.count, 2);
   assert.equal(h1.quiz.count, 2);
+  assert.equal(study.decks['m01/h1'][0].front, 'What is ethical hacking?');
+  assert.equal(study.decks['m01/h1'][0].back, 'Authorized security testing.');
   assert.ok(!study.modules.some((entry: { code: string }) => entry.code === 'M02'));
 });
 

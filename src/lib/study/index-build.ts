@@ -23,6 +23,7 @@ export interface StudySectionEntry {
 export interface StudyIndex {
   version: 1;
   cert: string;
+  decks: Record<string, Card[]>;
   modules: StudyModule[];
 }
 
@@ -47,9 +48,15 @@ export interface BuildInput {
 }
 
 export function buildStudyIndex(input: BuildInput): StudyIndex {
+  const decks: Record<string, Card[]> = {};
+  for (const module of input.modules) {
+    if (!module.published) continue;
+    for (const card of module.cards) (decks[`${module.id}/${card.section}`] ??= []).push(card);
+  }
   return {
     version: 1,
     cert: input.cert,
+    decks,
     modules: input.modules.filter((module) => module.published).map((module) => {
       const cardsBySection = new Map<string, Card[]>();
       for (const card of module.cards) {

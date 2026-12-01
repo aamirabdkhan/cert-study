@@ -64,10 +64,9 @@ export default defineConfig({
   integrations: [sitemap(), react()],
   image: { service: passthroughImageService() },
   redirects: {
-    '/certs/[cert]/flashcards': '/certs/[cert]',
-    '/certs/[cert]/flashcards/[deck]': '/certs/[cert]',
-    '/certs/[cert]/quizzes': '/certs/[cert]',
-    '/certs/[cert]/quizzes/[quiz]': '/certs/[cert]',
+    // Static output cannot materialize wildcard redirect params without paths.
+    '/certs/ceh/flashcards': '/certs/ceh',
+    '/certs/ceh/quizzes': '/certs/ceh',
     '/certs/ceh/m01-introduction': '/certs/ceh/m01',
     '/certs/ceh/m02-footprinting': '/certs/ceh/m02',
   },
