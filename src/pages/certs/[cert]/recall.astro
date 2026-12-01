@@ -2,14 +2,10 @@
 import Base from '../../../layouts/Base.astro';
 import RecallDrill from '../../../components/RecallDrill.astro';
 import { allCertIds, loadCert } from '../../../lib/certs.ts';
-import { isPublished, publishedSlugs } from '../../../lib/publish.ts';
 import { loadRecallSheets } from '../../../lib/recall.ts';
 
 export async function getStaticPaths() {
-  const published = await publishedSlugs();
-  return allCertIds()
-    .filter((cert) => isPublished(cert, published))
-    .map((cert) => ({ params: { cert } }));
+  return allCertIds().map((cert) => ({ params: { cert } }));
 }
 
 const { cert } = Astro.params;

@@ -8,25 +8,19 @@ import { loadDecks } from '../../../lib/flashcards.ts';
 import { loadExams } from '../../../lib/exams.ts';
 import { buildHubData } from '../../../lib/hub.ts';
 import { loadMissLog } from '../../../lib/misslog.ts';
-import { isNotePublished, isPublished, publishedSlugs } from '../../../lib/publish.ts';
 import { loadQuizzes } from '../../../lib/quizzes.ts';
 import { loadRecallSheets } from '../../../lib/recall.ts';
 
 export async function getStaticPaths() {
-  const [all, published] = await Promise.all([getCollection('certs'), publishedSlugs()]);
-  const certIds = [...new Set(all.map((e) => e.id.split('/')[0]))]
-    .filter((cert) => isPublished(cert, published));
+  const all = await getCollection('certs');
+  const certIds = [...new Set(all.map((e) => e.id.split('/')[0]))];
   return certIds.map((cert) => ({ params: { cert } }));
 }
 
 const { cert } = Astro.params;
-const [all, published] = await Promise.all([getCollection('certs'), publishedSlugs()]);
+const all = await getCollection('certs');
 const notes = all
-  .filter((e) => {
-    if (e.id.split('/')[0] !== cert) return false;
-    const slug = e.id.split('/').pop()!;
-    return isNotePublished(cert!, slug, published);
-  })
+  .filter((e) => e.id.split('/')[0] === cert)
   .map((e) => ({ slug: e.id.split('/').pop()! }));
 const manifest = loadCert(cert!);
 const hub = buildHubData(manifest, notes, {

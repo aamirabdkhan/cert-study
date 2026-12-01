@@ -3,14 +3,12 @@ import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Nav from '../../components/Nav.astro';
 import { noteToRoute } from '../../lib/notes.ts';
-import { isNotePublished, publishedSlugs } from '../../lib/publish.ts';
 
-const [all, published] = await Promise.all([getCollection('certs'), publishedSlugs()]);
+const all = await getCollection('certs');
 const notes = all
   .flatMap((e) => {
     const cert = e.id.split('/')[0];
     const slug = e.id.split('/').pop()!;
-    if (!isNotePublished(cert, slug, published)) return [];
     const title = (e.data as any)?.title
       ?? slug.replace(/[-_]+/g, ' ').replace(/\b\w/g, (c: string) => c.toUpperCase());
     return [{ cert, slug, title, href: noteToRoute(cert, slug) }];

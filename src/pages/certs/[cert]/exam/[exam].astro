@@ -3,13 +3,9 @@ import Base from '../../../../layouts/Base.astro';
 import ExamRunner from '../../../../components/ExamRunner.astro';
 import { allCertIds, loadCert } from '../../../../lib/certs.ts';
 import { loadExam, loadExams } from '../../../../lib/exams.ts';
-import { isPublished, publishedSlugs } from '../../../../lib/publish.ts';
 
 export async function getStaticPaths() {
-  const published = await publishedSlugs();
-  return allCertIds()
-    .filter((cert) => isPublished(cert, published))
-    .flatMap((cert) =>
+  return allCertIds().flatMap((cert) =>
       loadExams(cert).map((exam) => ({ params: { cert, exam: exam.id } })),
     );
 }

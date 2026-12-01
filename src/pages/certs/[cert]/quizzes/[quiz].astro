@@ -2,15 +2,11 @@
 import Base from '../../../../layouts/Base.astro';
 import Quiz from '../../../../components/Quiz.astro';
 import { allCertIds, loadCert } from '../../../../lib/certs.ts';
-import { isPublished, publishedSlugs } from '../../../../lib/publish.ts';
 import { selectQuiz } from '../../../../lib/quiz.ts';
 import { loadQuizzes } from '../../../../lib/quizzes.ts';
 
 export async function getStaticPaths() {
-  const published = await publishedSlugs();
-  return allCertIds()
-    .filter((cert) => isPublished(cert, published))
-    .flatMap((cert) => Object.keys(loadQuizzes(cert)).map((quiz) => ({ params: { cert, quiz } })));
+  return allCertIds().flatMap((cert) => Object.keys(loadQuizzes(cert)).map((quiz) => ({ params: { cert, quiz } })));
 }
 
 const { cert, quiz } = Astro.params;
