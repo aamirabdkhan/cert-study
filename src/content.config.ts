@@ -14,4 +14,13 @@ const certs = defineCollection({
   }),
 });
 
-export const collections = { certs };
+const vault = defineCollection({
+  loader: glob({ base: './src/content/vault', pattern: '**/*.md' }),
+  schema: z.object({
+    title: z.string().optional(),
+    tags: z.array(z.string()).optional().default([]),
+    created: z.union([z.string(), z.date()]).transform(String).optional(),
+  }),
+});
+
+export const collections = { certs, vault };

@@ -1,0 +1,31 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import { vaultNoteToRoute } from '../../lib/vault/route.ts';
+
+const notes = (await getCollection('vault'))
+  .map((e) => {
+    const title =
+      (e.data as { title?: string }).title ??
+      e.id.split('/').pop()!.replace(/[-_]+/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+    return { title, href: vaultNoteToRoute(`${e.id}.md`), folder: e.id.split('/').slice(0, -1).join('/') };
+  })
+  .sort((a, b) => a.title.localeCompare(b.title));
+---
+<Base title="Notes" description="Published notes from the vault.">
+  <Nav slot="nav" />
+  <div class="lbl">Vault</div>
+  <h1>Notes</h1>
+  <ul class="notes">
+    {notes.map((n) => (
+      <li><a href={n.href}>{n.title}</a> {n.folder && <span class="lbl">{n.folder}</span>}</li>
+    ))}
+  </ul>
+</Base>
+<style>
+  .notes { list-style: none; padding: 0; margin-top: var(--s4); }
+  .notes li { display: flex; align-items: baseline; gap: var(--s3); padding: var(--s3) 0; border-bottom: 1px solid var(--line-soft); }
+  .notes li a { text-decoration: none; }
+  .notes li .lbl { margin-left: auto; }
+</style>
