@@ -9,7 +9,7 @@ const astroConfig = readFileSync(
 );
 
 const setupDoc = readFileSync(
-  fileURLToPath(new URL('../../docs/P4-SETUP.md', import.meta.url)),
+  fileURLToPath(new URL('../../docs/SETUP.md', import.meta.url)),
   'utf8',
 );
 
@@ -21,17 +21,11 @@ test('astro.config.mjs enables Vercel Web Analytics on the adapter', () => {
   );
 });
 
-test('docs/P4-SETUP.md documents namespaced table, env vars, /admin redirect, and @vercel/analytics note', () => {
-  assert.ok(setupDoc.includes('cert_study_published'), 'missing cert_study_published table');
-  for (const envName of ['SUPABASE_URL', 'SUPABASE_ANON_KEY', 'ADMIN_EMAIL', 'DEPLOY_HOOK_URL']) {
+test('docs/SETUP.md documents the vault publishing env vars and omits Supabase', () => {
+  for (const envName of ['VAULT_TOKEN', 'DASHBOARD_PASSWORD', 'SESSION_SECRET', 'DEPLOY_HOOK_URL']) {
     assert.ok(setupDoc.includes(envName), `missing env var ${envName}`);
   }
-  assert.ok(
-    setupDoc.includes('/admin') && /redirect\s+url/i.test(setupDoc),
-    'missing /admin redirect URL guidance',
-  );
-  assert.ok(
-    setupDoc.includes('@vercel/analytics'),
-    'missing @vercel/analytics note explaining adapter injection',
-  );
+  assert.ok(setupDoc.includes('.publish/manifest.json'), 'missing manifest reference');
+  assert.ok(setupDoc.includes('.publish/site.json'), 'missing site.json reference');
+  assert.ok(!/supabase_url|supabase_anon_key|cert_study_published/i.test(setupDoc), 'Supabase refs must be gone');
 });
