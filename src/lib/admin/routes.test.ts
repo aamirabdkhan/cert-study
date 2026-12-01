@@ -1,0 +1,39 @@
+import { test } from 'node:test';
+import assert from 'node:assert';
+
+process.env.SESSION_SECRET = 'routes-test-secret';
+process.env.DASHBOARD_PASSWORD = 'hunter2';
+
+const { requireSession, handleLogin, handleTree } = await import('./handlers.ts');
+const { sessionToken, COOKIE_NAME } = await import('./auth.ts');
+
+const withCookie = (val: string) =>
+  new Request('https://x/admin', { headers: { cookie: `${COOKIE_NAME}=${val}` } });
+
+test('requireSession rejects missing/invalid cookies, accepts a real token', () => {
+  assert.equal(requireSession(new Request('https://x/admin')), false);
+  assert.equal(requireSession(withCookie('bogus')), false);
+  assert.equal(requireSession(withCookie(sessionToken())), true);
+});
+
+test('handleLogin 401s a wrong password and sets a cookie on the right one', async () => {
+  const bad = await handleLogin(
+    new Request('https://x', { method: 'POST', body: JSON.stringify({ password: 'wrong' }) }),
+  );
+  assert.equal(bad.status, 401);
+  const ok = await handleLogin(
+    new Request('https://x', { method: 'POST', body: JSON.stringify({ password: 'hunter2' }) }),
+  );
+  assert.equal(ok.status, 200);
+  assert.match(ok.headers.get('set-cookie') ?? '', new RegExp(`${COOKIE_NAME}=`));
+});
+
+test('handleTree 401s without a session and returns mock notes with MOCK_VAULT=1', async () => {
+  assert.equal((await handleTree(new Request('https://x/admin'))).status, 401);
+  process.env.MOCK_VAULT = '1';
+  const res = await handleTree(withCookie(sessionToken()));
+  assert.equal(res.status, 200);
+  const data = (await res.json()) as { notes: string[] };
+  assert.ok(data.notes.length > 0);
+  delete process.env.MOCK_VAULT;
+});
