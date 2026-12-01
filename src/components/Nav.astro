@@ -1,9 +1,14 @@
 ---
+import { getCollection } from 'astro:content';
+import { buildResolvedSections, buildSectionNav } from '../lib/vault/nav.ts';
+import { readSiteJson } from '../lib/vault/site-build.ts';
+
 const path = Astro.url.pathname;
+const entries = await getCollection('vault');
+const sections = buildResolvedSections(readSiteJson(), entries.map((e) => e.id));
 const links = [
   { href: '/certs', label: 'Certs' },
-  { href: '/vault', label: 'Notes' },
-  { href: '/library', label: 'Library' },
+  ...buildSectionNav(sections).map((s) => ({ href: s.href, label: s.title })),
   { href: '/about', label: 'About' },
 ];
 ---
@@ -17,9 +22,9 @@ const links = [
 </header>
 <style>
   .nav { display: flex; align-items: center; justify-content: space-between; gap: var(--s4);
-    max-width: var(--maxw); margin: 0 auto; padding: var(--s4); border-bottom: 1px solid var(--line); }
+    max-width: var(--maxw); margin: 0 auto; padding: var(--s4); border-bottom: 1px solid var(--line); flex-wrap: wrap; }
   .brand { font-family: var(--font-display); font-weight: 700; text-decoration: none; letter-spacing: -0.01em; }
-  .nav nav { display: flex; gap: var(--s4); }
+  .nav nav { display: flex; gap: var(--s4); flex-wrap: wrap; }
   .nav nav a { text-decoration: none; padding: var(--s2) 0; }
   .nav nav a.active { color: var(--fg); border-bottom: 2px solid var(--accent); }
 </style>

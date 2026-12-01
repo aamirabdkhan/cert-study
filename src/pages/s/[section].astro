@@ -1,0 +1,36 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import { buildResolvedSections } from '../../lib/vault/nav.ts';
+import { readSiteJson } from '../../lib/vault/site-build.ts';
+import { vaultNoteToRoute } from '../../lib/vault/route.ts';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('vault');
+  const sections = buildResolvedSections(readSiteJson(), entries.map((e) => e.id));
+  return sections.map((s) => ({ params: { section: s.id }, props: { section: s } }));
+}
+
+const { section } = Astro.props;
+---
+<Base title={section.title} description={`${section.title} — notes.`}>
+  <Nav slot="nav" />
+  <div class="lbl">Section</div>
+  <h1>{section.title}</h1>
+  {section.notes.length === 0 ? (
+    <p class="empty">No published notes in this section yet.</p>
+  ) : (
+    <ul class="notes">
+      {section.notes.map((n) => (
+        <li><a href={vaultNoteToRoute(n.path)}>{n.title}</a></li>
+      ))}
+    </ul>
+  )}
+</Base>
+<style>
+  .notes { list-style: none; padding: 0; margin-top: var(--s4); }
+  .notes li { padding: var(--s3) 0; border-bottom: 1px solid var(--line-soft); }
+  .notes li a { text-decoration: none; }
+  .empty { color: var(--mut); }
+</style>
