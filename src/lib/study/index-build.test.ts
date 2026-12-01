@@ -56,3 +56,18 @@ test('buildStudyIndex emits an empty deck for a note section without cards', () 
 
   assert.deepEqual(index.modules[0]?.sections[1]?.deck, { count: 0, cardIds: [] });
 });
+
+test('buildStudyIndex carries section quiz questions for the interactive route', () => {
+  const index = buildStudyIndex({
+    cert: 'ceh',
+    modules: [{
+      published: true, id: 'm01', code: 'M01', title: 'Introduction', day: 1,
+      noteRoute: '/vault/m01', noteMarkdown: '## Hour 1: First', cards: [],
+      quizCounts: { h1: { count: 1, questions: [{ question: 'Pick one', choices: ['A', 'B'], correctIndex: 1 }] } },
+    }],
+  });
+
+  assert.deepEqual(index.modules[0]?.sections[0]?.quiz, {
+    count: 1, questions: [{ question: 'Pick one', choices: ['A', 'B'], correctIndex: 1 }],
+  });
+});

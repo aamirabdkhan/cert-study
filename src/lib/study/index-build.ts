@@ -17,7 +17,13 @@ export interface StudySectionEntry {
   id: string;
   title: string;
   deck: { count: number; cardIds: string[] };
-  quiz: { count: number; slug?: string };
+  quiz: { count: number; questions: StudyQuizQuestion[] };
+}
+
+export interface StudyQuizQuestion {
+  question: string;
+  choices: string[];
+  correctIndex: number;
 }
 
 export interface StudyIndex {
@@ -36,7 +42,7 @@ export interface BuildModuleInput {
   noteRoute: string;
   noteMarkdown: string;
   cards: Card[];
-  quizCounts: Record<string, number | { count: number; slug?: string }>;
+  quizCounts: Record<string, number | { count: number; questions: StudyQuizQuestion[] }>;
   exam?: { slug: string };
   recall?: { slug: string };
   misses?: boolean;
@@ -79,7 +85,7 @@ export function buildStudyIndex(input: BuildInput): StudyIndex {
               id: section.id,
               title: section.title,
               deck: { count: cards.length, cardIds: cards.map((card) => card.cardId) },
-              quiz: typeof quiz === 'number' ? { count: quiz } : quiz,
+              quiz: typeof quiz === 'number' ? { count: quiz, questions: [] } : quiz,
             };
           }),
         ...(module.exam ? { exam: module.exam } : {}),

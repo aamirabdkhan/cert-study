@@ -19,6 +19,10 @@ test('dueCount intersects requested card IDs and ignores unknown stored rows', (
   assert.equal(dueCount({ due: state(10), later: state(11), old: state(1) }, ['due', 'later'], 10), 1);
 });
 
+test('dueCount counts a duplicate card ID once', () => {
+  assert.equal(dueCount({ due: state(10) }, ['due', 'due'], 10), 1);
+});
+
 test('throwing local storage falls back to session memory', () => {
   const saved = globalThis.localStorage;
   Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: { getItem() { throw new Error('blocked'); }, setItem() { throw new Error('blocked'); } } });

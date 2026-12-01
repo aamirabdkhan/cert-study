@@ -103,9 +103,39 @@ test('pullVault writes study index for published vault modules only', async () =
 
   assert.equal(h1.deck.count, 2);
   assert.equal(h1.quiz.count, 2);
+  assert.deepEqual(h1.quiz.questions, [
+    { question: 'What is ethical hacking?', choices: ['Authorized security testing', 'Unauthorized access'], correctIndex: 0 },
+    { question: 'What does CIA stand for?', choices: ['Confidentiality, integrity, availability', 'Control, inspection, audit'], correctIndex: 0 },
+  ]);
   assert.equal(study.decks['m01/h1'][0].front, 'What is ethical hacking?');
   assert.equal(study.decks['m01/h1'][0].back, 'Authorized security testing.');
   assert.ok(!study.modules.some((entry: { code: string }) => entry.code === 'M02'));
+});
+
+test('pullVault excludes manifest-blocked deck and quiz files from the public study index', async () => {
+  const v = fs.mkdtempSync(path.join(os.tmpdir(), 'vault-study-gate-'));
+  const dayDir = 'CEH/Day - 1';
+  const moduleNote = `${dayDir}/M01 Introduction (hourly).md`;
+  fs.mkdirSync(path.join(v, '.publish'), { recursive: true });
+  fs.mkdirSync(path.join(v, dayDir), { recursive: true });
+  fs.writeFileSync(path.join(v, '.publish/manifest.json'), JSON.stringify({
+    version: 1,
+    published: [dayDir],
+    excluded: [`${dayDir}/H2 Anki.tsv`, `${dayDir}/M01 Session 2 Quiz.md`],
+  }));
+  fs.writeFileSync(path.join(v, moduleNote), '# M01 Introduction (hourly)\n\n## Hour 1: Public\n\n## Hour 2: Private assets');
+  fs.writeFileSync(path.join(v, dayDir, 'H1 Anki.tsv'), 'Public front\tPublic back\n');
+  fs.writeFileSync(path.join(v, dayDir, 'H2 Anki.tsv'), 'Private front\tPrivate back\n');
+  fs.writeFileSync(path.join(v, dayDir, 'M01 Session 2 Quiz.md'), '**1. Private question**\n- [x] Private answer\n');
+
+  const out = tmpOut();
+  await pullVault({ vaultDir: v, outDir: out });
+  const study = JSON.parse(fs.readFileSync(path.join(out, '_study.json'), 'utf8'));
+  const module = study.modules[0];
+  assert.equal(module.sections.find((section: { id: string }) => section.id === 'h1').deck.count, 1);
+  assert.equal(module.sections.find((section: { id: string }) => section.id === 'h2').deck.count, 0);
+  assert.equal(module.sections.find((section: { id: string }) => section.id === 'h2').quiz.count, 0);
+  assert.equal(study.decks['m01/h2'], undefined);
 });
 
 test('pullVault writes an empty default _site.json when none exists', async () => {

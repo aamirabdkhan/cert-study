@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { test } from 'node:test';
 
@@ -28,4 +28,21 @@ test('redirect map uses static-safe old study paths and module note slugs', () =
   assert.match(config, /['"]\/certs\/ceh\/quizzes['"]/);
   assert.doesNotMatch(config, /\[deck\]|\[quiz\]/);
   assert.match(config, /['"]\/certs\/ceh\/m01-introduction['"]/);
+  assert.match(config, /['"]\/certs\/ceh\/flashcards\/[^'"]+['"]/);
+  assert.match(config, /['"]\/certs\/ceh\/quizzes\/[^'"]+['"]/);
+  assert.match(config, /['"]\/certs\/ceh\/flashcards\/m01-introduction['"]/);
+  assert.match(config, /['"]\/certs\/ceh\/flashcards\/m02-footprinting['"]/);
+  assert.match(config, /['"]\/certs\/ceh\/quizzes\/m01-session-1-quiz['"]/);
+  assert.match(config, /['"]\/certs\/ceh\/quizzes\/m02-session-1-quiz['"]/);
+  assert.match(config, /['"]\/certs\/ceh\/m01-session-1-quiz['"]/);
+});
+
+test('study routes expose section quizzes and aggregate review', () => {
+  assert.ok(existsSync(path.resolve('src/pages/certs/[cert]/[module]/[section]/quiz.astro')));
+  assert.ok(existsSync(path.resolve('src/pages/certs/[cert]/review.astro')));
+  assert.ok(readFileSync(path.resolve('src/components/study/StudyRun.astro'), 'utf8').includes('/${cert}/${module.id}/${section.id}/quiz'));
+  assert.match(readFileSync(path.resolve('src/components/Nav.astro'), 'utf8'), /\/review/);
+  assert.match(readFileSync(path.resolve('src/components/study/StudyRun.astro'), 'utf8'), /\/recall/);
+  assert.match(readFileSync(path.resolve('src/components/study/StudyRun.astro'), 'utf8'), /\/misses/);
+  assert.match(readFileSync(path.resolve('src/components/study/StudyRun.astro'), 'utf8'), /\/exam/);
 });

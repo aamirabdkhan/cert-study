@@ -2,9 +2,10 @@
 const path = Astro.url.pathname;
 const certMatch = path.match(/^\/certs\/([^/]+)/);
 const boardHref = certMatch ? `/certs/${certMatch[1]}` : '/certs';
+const reviewHref = certMatch ? `/certs/${certMatch[1]}/review` : '/certs';
 const links = [
   { href: boardHref, label: 'Board' },
-  { href: boardHref, label: 'Review' },
+  { href: reviewHref, label: 'Review' },
   { href: '/about', label: 'About' },
 ];
 ---

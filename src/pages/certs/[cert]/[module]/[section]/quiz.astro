@@ -1,0 +1,30 @@
+---
+import Base from '../../../../../layouts/Base.astro';
+import Nav from '../../../../../components/Nav.astro';
+import Quiz from '../../../../../components/Quiz.astro';
+import { readStudyIndex } from '../../../../../lib/study/load.ts';
+
+export const prerender = true;
+
+export async function getStaticPaths() {
+  const index = readStudyIndex();
+  return index.modules.flatMap((module) => module.sections.map((section) => ({
+    params: { cert: index.cert, module: module.id, section: section.id },
+    props: { module, section },
+  })));
+}
+
+const { module, section } = Astro.props;
+const questions = section.quiz.questions.map((question, index) => ({
+  n: index + 1,
+  stem: question.question,
+  options: question.choices,
+  answer: question.correctIndex >= 0 ? question.choices[question.correctIndex] ?? null : null,
+  keyConcept: '',
+}));
+---
+<Base title={`${module.code} · ${section.title} quiz`} description={`Quiz for ${section.title}.`}>
+  <Nav slot="nav" />
+  <Quiz questions={questions} title={section.title} quiz={`${module.code} · ${section.id.toUpperCase()}`} storageKey={`cert-study:quiz:${Astro.params.cert}:${module.id}:${section.id}`} />
+  <p><a href={`/certs/${Astro.params.cert}/${module.id}`}>← Back to study run</a></p>
+</Base>

@@ -28,5 +28,5 @@ export function localStorageBackend(): SrsBackend {
 }
 
 export function dueCount(all: Record<string, SrsState>, cardIds: string[], now: number): number {
-  return cardIds.reduce((count, cardId) => count + (all[cardId]?.due <= now ? 1 : 0), 0);
+  return [...new Set(cardIds)].reduce((count, cardId) => count + (all[cardId]?.due <= now ? 1 : 0), 0);
 }

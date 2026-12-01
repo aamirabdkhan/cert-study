@@ -40,8 +40,8 @@ export function parseQuizNote(markdown: string): Quiz {
   const blocks = /\*\*(\d+)\.\s*([\s\S]*?)\*\*\s*\n([\s\S]*?)(?=\n\s*\*\*\d+\.|\n#{1,6}\s|$)/g;
 
   for (const match of questionSection.matchAll(blocks)) {
-    const options = [...match[3].matchAll(/^\s*-\s*\[[ xX]\]\s*(.+?)\s*$/gm)]
-      .map((option) => option[1]);
+    const checkedOptions = [...match[3].matchAll(/^\s*-\s*\[([ xX])\]\s*(.+?)\s*$/gm)];
+    const options = checkedOptions.map((option) => option[2]);
     if (!options.length) continue;
 
     const n = Number(match[1]);
@@ -50,7 +50,7 @@ export function parseQuizNote(markdown: string): Quiz {
       n,
       stem: match[2].trim(),
       options,
-      answer: key?.answer ?? null,
+      answer: key?.answer ?? checkedOptions.find((option) => option[1].toLowerCase() === 'x')?.[2] ?? null,
       keyConcept: key?.keyConcept ?? '',
     });
   }

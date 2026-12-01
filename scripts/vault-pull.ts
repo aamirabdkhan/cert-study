@@ -24,7 +24,7 @@ export interface PullResult {
   siteConfigWritten: boolean;
 }
 
-function studyModules(vaultDir: string, all: string[], notes: string[]): BuildModuleInput[] {
+function studyModules(vaultDir: string, all: string[], notes: string[], manifest: ReturnType<typeof loadManifest>): BuildModuleInput[] {
   return notes
     .filter((note) => /\(hourly\)\.md$/i.test(note))
     .map((note) => {
@@ -39,7 +39,7 @@ function studyModules(vaultDir: string, all: string[], notes: string[]): BuildMo
         .replace(/\s*\(hourly\)$/i, '')
         .trim();
       const day = Number(moduleDir.match(/(?:^|\/)Day\s*-\s*(\d+)(?:\/|$)/i)?.[1] ?? 0);
-      const moduleFiles = all.filter((file) => file.startsWith(`${moduleDir}/`));
+      const moduleFiles = all.filter((file) => file.startsWith(`${moduleDir}/`) && !isHardBlocked(file) && resolvePublishState(file, manifest));
       const cards = moduleFiles.flatMap((file) => {
         const section = sectionIdForDeckFile(path.posix.basename(file));
         if (!section || !/\.tsv$/i.test(file)) return [];
@@ -57,7 +57,15 @@ function studyModules(vaultDir: string, all: string[], notes: string[]): BuildMo
         for (const [slug, quiz] of Object.entries(quizIndex)) {
           const prior = quizCounts[section];
           const count = typeof prior === 'number' ? prior : prior?.count ?? 0;
-          quizCounts[section] = { count: count + quiz.questions.length, slug };
+          const questions = typeof prior === 'number' ? [] : prior?.questions ?? [];
+          quizCounts[section] = {
+            count: count + quiz.questions.length,
+            questions: [...questions, ...quiz.questions.map((question) => ({
+              question: question.stem,
+              choices: question.options,
+              correctIndex: question.answer ? question.options.indexOf(question.answer) : -1,
+            }))],
+          };
         }
       }
       return { published: true, id, code, title, day, noteRoute: vaultNoteToRoute(note), noteMarkdown, cards, quizCounts };
@@ -158,7 +166,7 @@ export async function pullVault(opts: { vaultDir: string; outDir: string }): Pro
   fs.writeFileSync(path.join(outDir, '_site.json'), JSON.stringify(siteConfig, null, 2) + '\n');
 
   // SF1 keeps old hub loaders until SF2; this normalized index is new source for study pages.
-  const study = buildStudyIndex({ cert: 'ceh', modules: studyModules(vaultDir, all, notes) });
+  const study = buildStudyIndex({ cert: 'ceh', modules: studyModules(vaultDir, all, notes, manifest) });
   fs.writeFileSync(path.join(outDir, '_study.json'), JSON.stringify(study, null, 2) + '\n');
 
   return { written, attachments: [...attachments], neutralized, siteConfigWritten: true };

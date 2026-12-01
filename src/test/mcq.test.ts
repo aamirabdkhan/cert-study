@@ -49,3 +49,12 @@ test('parseQuizNote flags a blank answer-key cell with null', () => {
 
   assert.equal(quiz.questions[0]?.answer, null);
 });
+
+test('parseQuizNote uses a checked quiz option when no answer key exists', () => {
+  const quiz = parseQuizNote(`**1. Pick correct**
+- [ ] Wrong
+- [x] Right
+`);
+
+  assert.equal(quiz.questions[0]?.answer, 'Right');
+});
