@@ -1,0 +1,55 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { cardId, type Card } from './deck.ts';
+import { buildStudyIndex } from './index-build.ts';
+
+const card = (section: string, front: string): Card => ({
+  cardId: cardId('m01', section, front), module: 'm01', section, front, back: `${front} answer`,
+});
+
+test('buildStudyIndex groups cards and quiz counts by note section', () => {
+  const index = buildStudyIndex({
+    cert: 'ceh',
+    modules: [{
+      published: true,
+      id: 'm01', code: 'M01', title: 'Introduction', day: 1,
+      noteRoute: '/vault/certifications/ceh/day-01/hourly',
+      noteMarkdown: '## Hour 2: Second\n\n## Hour 1: First',
+      cards: [card('h1', 'one'), card('h1', 'two'), card('h1', 'three'), card('h2', 'four'), card('h2', 'five')],
+      quizCounts: { h1: 5 },
+    }],
+  });
+
+  assert.equal(index.version, 1);
+  assert.equal(index.cert, 'ceh');
+  assert.deepEqual(index.modules[0]?.sections.map(({ id, deck, quiz }) => ({ id, deck: deck.count, quiz: quiz.count })), [
+    { id: 'h1', deck: 3, quiz: 5 },
+    { id: 'h2', deck: 2, quiz: 0 },
+  ]);
+});
+
+test('buildStudyIndex drops unpublished modules', () => {
+  const index = buildStudyIndex({
+    cert: 'ceh',
+    modules: [{
+      published: false,
+      id: 'm02', code: 'M02', title: 'Private', day: 2, noteRoute: '/vault/private', noteMarkdown: '## Hour 1: Hidden',
+      cards: [card('h1', 'hidden')], quizCounts: { h1: 1 },
+    }],
+  });
+
+  assert.deepEqual(index.modules, []);
+});
+
+test('buildStudyIndex emits an empty deck for a note section without cards', () => {
+  const index = buildStudyIndex({
+    cert: 'ceh',
+    modules: [{
+      published: true,
+      id: 'm01', code: 'M01', title: 'Introduction', day: 1, noteRoute: '/vault/m01',
+      noteMarkdown: '## Hour 1: First\n## Hour 2: No deck', cards: [card('h1', 'one')], quizCounts: {},
+    }],
+  });
+
+  assert.deepEqual(index.modules[0]?.sections[1]?.deck, { count: 0, cardIds: [] });
+});

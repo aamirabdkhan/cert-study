@@ -94,6 +94,18 @@ test('pullVault writes _site.json from the vault .publish/site.json', async () =
   assert.equal(site.sections[0].title, 'S');
 });
 
+test('pullVault writes study index for published vault modules only', async () => {
+  const out = tmpOut();
+  await pullVault({ vaultDir: FIXTURE, outDir: out });
+  const study = JSON.parse(fs.readFileSync(path.join(out, '_study.json'), 'utf8'));
+  const module = study.modules.find((entry: { code: string }) => entry.code === 'M01');
+  const h1 = module.sections.find((section: { id: string }) => section.id === 'h1');
+
+  assert.equal(h1.deck.count, 2);
+  assert.equal(h1.quiz.count, 2);
+  assert.ok(!study.modules.some((entry: { code: string }) => entry.code === 'M02'));
+});
+
 test('pullVault writes an empty default _site.json when none exists', async () => {
   const v = fs.mkdtempSync(path.join(os.tmpdir(), 'vault-nosite-'));
   fs.mkdirSync(path.join(v, '.publish'), { recursive: true });

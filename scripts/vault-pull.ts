@@ -11,12 +11,57 @@ import { neutralizeLinks } from '../src/lib/vault/links.ts';
 import { loadSiteConfig } from '../src/lib/vault/sections.ts';
 import { transformNote } from '../src/lib/vault/transform.ts';
 import { resolveVaultDir } from '../src/lib/vault/fetch.ts';
+import { vaultNoteToRoute } from '../src/lib/vault/route.ts';
+import { parseAnkiTsv } from '../src/lib/study/deck.ts';
+import { buildStudyIndex, type BuildModuleInput } from '../src/lib/study/index-build.ts';
+import { sectionIdForDeckFile } from '../src/lib/study/sections.ts';
+import { buildQuizIndex } from '../src/lib/quiz.ts';
 
 export interface PullResult {
   written: string[];
   attachments: string[];
   neutralized: number;
   siteConfigWritten: boolean;
+}
+
+function studyModules(vaultDir: string, all: string[], notes: string[]): BuildModuleInput[] {
+  return notes
+    .filter((note) => /\(hourly\)\.md$/i.test(note))
+    .map((note) => {
+      const moduleDir = path.posix.dirname(note);
+      const noteMarkdown = fs.readFileSync(path.join(vaultDir, note), 'utf8');
+      const filename = path.posix.basename(note, '.md');
+      const codeMatch = filename.match(/\bM(\d+)\b/i);
+      const code = `M${codeMatch?.[1] ?? '00'}`;
+      const id = code.toLowerCase();
+      const title = (noteMarkdown.match(/^#\s+(.+)$/m)?.[1] ?? filename)
+        .replace(/^M\d+\s*/i, '')
+        .replace(/\s*\(hourly\)$/i, '')
+        .trim();
+      const day = Number(moduleDir.match(/(?:^|\/)Day\s*-\s*(\d+)(?:\/|$)/i)?.[1] ?? 0);
+      const moduleFiles = all.filter((file) => file.startsWith(`${moduleDir}/`));
+      const cards = moduleFiles.flatMap((file) => {
+        const section = sectionIdForDeckFile(path.posix.basename(file));
+        if (!section || !/\.tsv$/i.test(file)) return [];
+        return parseAnkiTsv(fs.readFileSync(path.join(vaultDir, file), 'utf8'), id, section);
+      });
+      const quizCounts: BuildModuleInput['quizCounts'] = {};
+      for (const file of moduleFiles) {
+        const session = path.posix.basename(file).match(/\bSession\s+(\d+)\s+Quiz\.md$/i);
+        if (!session) continue;
+        const section = `h${session[1]}`;
+        const quizIndex = buildQuizIndex(
+          { [`/certs/ceh/quizzes/${path.posix.basename(file)}`]: fs.readFileSync(path.join(vaultDir, file), 'utf8') },
+          'ceh',
+        );
+        for (const [slug, quiz] of Object.entries(quizIndex)) {
+          const prior = quizCounts[section];
+          const count = typeof prior === 'number' ? prior : prior?.count ?? 0;
+          quizCounts[section] = { count: count + quiz.questions.length, slug };
+        }
+      }
+      return { published: true, id, code, title, day, noteRoute: vaultNoteToRoute(note), noteMarkdown, cards, quizCounts };
+    });
 }
 
 export async function pullVault(opts: { vaultDir: string; outDir: string }): Promise<PullResult> {
@@ -111,6 +156,10 @@ export async function pullVault(opts: { vaultDir: string; outDir: string }): Pro
     siteConfig = { version: 1 as const, sections: [] };
   }
   fs.writeFileSync(path.join(outDir, '_site.json'), JSON.stringify(siteConfig, null, 2) + '\n');
+
+  // SF1 keeps old hub loaders until SF2; this normalized index is new source for study pages.
+  const study = buildStudyIndex({ cert: 'ceh', modules: studyModules(vaultDir, all, notes) });
+  fs.writeFileSync(path.join(outDir, '_study.json'), JSON.stringify(study, null, 2) + '\n');
 
   return { written, attachments: [...attachments], neutralized, siteConfigWritten: true };
 }
