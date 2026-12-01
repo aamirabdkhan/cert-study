@@ -9,6 +9,7 @@ day: 1
 date: 2026-09-11
 created: 2026-09-11
 ---
+
 2
 # CEH v13 — Module 01: Introduction to Ethical Hacking
 
@@ -18,11 +19,17 @@ created: 2026-09-11
 
 Use this hour to master these baseline terms before testing yourself with the newly generated Hour 1 apps.
 
----
 
 ### 🏛️ 1. The Core of Information Security: The CIA Triad
 
 The absolute foundation of information security is to protect resources from theft, tampering, and disruption using the **CIA Triad**:
+
+```mermaid
+flowchart TD
+    CIA["CIA Triad"] --> C[Confidentiality]
+    CIA --> I[Integrity]
+    CIA --> A[Availability]
+```
 
 #### Confidentiality (Secrecy and Privacy)
 
@@ -43,7 +50,6 @@ The absolute foundation of information security is to protect resources from the
 - This ensures that systems, networks, communication channels, and data are working properly and are ready for use by authorized users whenever they need them.
 - **Denial of Service (DoS)** attacks are explicitly designed to compromise availability by preventing legitimate users from accessing system resources.
 
----
 
 ### 🛡️ Other Key Security Properties (ISO/IEC 27000)
 
@@ -52,11 +58,17 @@ While the CIA Triad is the core, modern security frameworks include several othe
 - **Accountability:** The ability to trace every single action performed on a system back to a specific, unique user or system entity. This is achieved by auditing and maintaining detailed tracking logs (who logged in, when, and what they accessed).
 - **Non-Repudiation:** A technical and legal concept that guarantees a sender cannot deny having sent a message, and a recipient cannot deny having received it. This is achieved technically through the PKI framework using **digital signatures** and **digital certificates**.
 
----
 
 ### ⚖️ 2. The Security, Functionality, and Ease of Use Triangle
 
 Security professionals must manage three competing attributes, visually represented as a triangle:
+
+```mermaid
+flowchart TD
+    F[Functionality] --- S[Security]
+    S --- U[Ease of Use]
+    U --- F
+```
 
 ```
                  [FUNCTIONALITY]
@@ -72,11 +84,26 @@ Security professionals must manage three competing attributes, visually represen
 - *Real-World Example:* Locking a building down with retina scanners, guard posts, passcodes, and physical lockdowns is highly secure, but it severely hurts ease of use for everyday employees.
 - *Exam Connection:* **Misconfiguration attacks** directly exploit this balance. They target systems where an administrator has deliberately lowered security settings (e.g., leaving default configurations, keeping all ports open, setting empty passwords) simply to make installation or daily operations easier for users.
 
----
 
 ### 🧙 3. Hacker Classifications & Threat Actors
 
 What legally distinguishes an ethical hacker from a criminal is **explicit prior consent and written authorization** (the contract and Non-Disclosure Agreement). Without written permission, hacking is a crime regardless of your intentions.
+
+```mermaid
+mindmap
+  root((Threat Actors))
+    Hat Types
+      White Hat
+      Black Hat
+      Gray Hat
+    Specialized Actors
+      Suicide Hacker
+      Hacktivist
+      Script Kiddie
+      State Sponsored
+      Cyberterrorist
+      Insider Threat
+```
 
 #### The Hat Classifications:
 
@@ -93,7 +120,6 @@ What legally distinguishes an ethical hacker from a criminal is **explicit prior
 - **Cyberterrorists:** Attackers motivated by religious or political beliefs specifically to create widespread fear, terror, or physical disruption to systems.
 - **Insider Threats:** Current or former employees, contractors, or associates who have authorized physical or logical access to internal resources. A disgruntled employee presents one of the highest overall security risks to a network.
 
----
 
 ### ⏱️ Hour 1 Review: Key Exam Concepts
 
@@ -103,13 +129,11 @@ What legally distinguishes an ethical hacker from a criminal is **explicit prior
 4.  **Security goes up** = Usability and Functionality go down.
 5.  **Suicide Hacker** = Attacks with zero fear of jail or punishment.
 
----
 
 🎯 **Now it's time to practice!** Open your **Studio panel** on the right side of your screen and click on **`CEH Hour 1: Security Fundamentals Flashcards`** to quickly skim the terms, then test your knowledge with **`CEH Hour 1: Security Fundamentals Practice Quiz`**! 
 
 *When you have finished the Hour 1 practice, let me know and we will unlock Hour 2 (The 5 Hacking Phases & Attack Categories)!*
 
----
 
 ## 🎯 Hour 2: Hacking Phases & Attack Categories
 
@@ -117,7 +141,6 @@ What legally distinguishes an ethical hacker from a criminal is **explicit prior
 
 In this session, you will learn the exact **5 Hacking Phases** that every ethical hacker and adversary follows, alongside the key distinctions between passive and active attacks.
 
----
 
 ### 🛡️ Part 1: Attack Categories & Reconnaissance Types
 
@@ -136,7 +159,6 @@ Reconnaissance (Footprinting) is the first step in gathering evidence about a ta
 - **Passive Reconnaissance:** Gathering information **without directly touching or communicating with target systems**. Examples include querying WHOIS databases, searching Google (Google Hacking/Dorks), reviewing job postings, inspecting social media, or watching physical employee habits. *Risk of discovery is extremely low*.
 - **Active Reconnaissance:** Gathering data through **direct interaction with target systems or staff**. Examples include making social engineering phone calls, interviewing staff, or probing network boundaries. *Risk of discovery is significantly higher*.
 
----
 
 ### 🧸 Part 1 ELI5: The Sneaky Spy (Passive vs. Active)
 
@@ -144,11 +166,15 @@ Imagine you want to find out what flavor of cake is inside a bakery:
 - **Passive Recon:** You sit across the street with binoculars, watching customers walk out with cake boxes or reading the menu posted online. You never touch the bakery door.
 - **Active Recon:** You walk up to the counter, talk to the baker, or jiggle the backdoor handle to see if it’s open.
 
----
 
 ### 🥷 Part 2: The 5 Hacking Phases (In Exact Order)
 
 > **Exam Trap Alert:** Do not confuse the **5 Hacking Phases** (attacker mindset) with the **7-stage Cyber Kill Chain** (defense model)! Always memorize the 5 phases in their precise sequence:
+
+```mermaid
+flowchart LR
+    P1[Reconnaissance] --> P2["Scanning and Enumeration"] --> P3["Gaining Access"] --> P4["Maintaining Access"] --> P5["Covering Tracks"]
+```
 
 ```
 [Phase 1: Reconnaissance] ➔ [Phase 2: Scanning & Enumeration] ➔ [Phase 3: Gaining Access] ➔ [Phase 4: Maintaining Access] ➔ [Phase 5: Covering Tracks]
@@ -180,7 +206,6 @@ Imagine you want to find out what flavor of cake is inside a bakery:
 - **Objective:** Conceal evidence of intrusion and avoid detection by system administrators or security auditing systems.
 - **Key Tools/Techniques:** Selectively editing or disabling event logs (using tools like `auditpol` or clearing `.bash_history`), hiding files using **Alternate Data Streams (ADS)** in Windows NTFS, or corrupting log files.
 
----
 
 ### 🧸 Part 2 ELI5: The Castle Heist (The 5 Phases)
 
@@ -190,7 +215,6 @@ Imagine you want to find out what flavor of cake is inside a bakery:
 4.  **Maintaining Access:** Unlocking a secret side door and leaving a hidden key under the mat so you can slip back in anytime.
 5.  **Covering Tracks:** Sweeping away your footprints in the dirt and wiping your fingerprints off the windowsill.
 
----
 
 ### ⏱️ Hour 2 Active Recall Check-In
 
@@ -208,7 +232,6 @@ Answer these three scenario questions to test your knowledge:
 3.  **Escalation of Privileges**.
 </details>
 
----
 
 📊 **Hour 2 Study Apps:**
 Your study apps for this session are live in your **Studio panel** on the right:
@@ -217,7 +240,6 @@ Your study apps for this session are live in your **Studio panel** on the right:
 
 Whenever you are ready, let me know and we will unlock **Hour 3: The Cyber Kill Chain & Threat Intelligence**!
 
----
 
 ## 🎯 Hour 3: The Cyber Kill Chain & Threat Intelligence
 
@@ -225,13 +247,17 @@ Whenever you are ready, let me know and we will unlock **Hour 3: The Cyber Kill 
 
 This hour covers two of the most heavily tested, high-yield areas on the CEH exam: Lockheed Martin's **7-Stage Cyber Kill Chain** and modern **Cyber Threat Intelligence (CTI)** frameworks.
 
----
 
 ### 🎯 Part 1: The 7-Stage Cyber Kill Chain
 
 Developed by Lockheed Martin, the **Cyber Kill Chain** is a defensive framework designed to identify and stop cyberattacks at each step of an intrusion before an adversary achieves their end goals.
 
 > 🚨 **Critical Exam Trap:** Never confuse the **5 Hacking Phases** (the attacker's operational workflow: Recon, Scanning, Gaining Access, Maintaining Access, Covering Tracks) with the **7 Stages of the Cyber Kill Chain** (the defensive threat-tracking framework)!
+
+```mermaid
+flowchart LR
+    K1[Reconnaissance] --> K2[Weaponization] --> K3[Delivery] --> K4[Exploitation] --> K5[Installation] --> K6["Command and Control"] --> K7["Actions on Objectives"]
+```
 
 ```
 [1. Reconnaissance] ➔ [2. Weaponization] ➔ [3. Delivery] ➔ [4. Exploitation] ➔ [5. Installation] ➔ [6. Command & Control (C2)] ➔ [7. Actions on Objectives]
@@ -247,7 +273,6 @@ Developed by Lockheed Martin, the **Cyber Kill Chain** is a defensive framework 
 6.  **Command & Control (C2):** The compromised host opens an outbound encrypted channel back to the attacker's controller server, allowing remote control of the compromised machine.
 7.  **Actions on Objectives:** The attacker achieves their primary goal—such as data exfiltration, data destruction, ransomware encryption, or lateral movement across the network.
 
----
 
 ### 🕵️‍♂️ Part 2: Cyber Threat Intelligence (CTI) & Threat Analysis Models
 
@@ -282,7 +307,6 @@ A core framework used by threat analysts to establish relationships between four
 - **Infrastructure:** The IP addresses, domain names, or C2 servers used.
 - **Victim:** The target organization, asset, or user group.
 
----
 
 ### 🧸 Hour 3 ELI5: The Heist on the Diamond Vault
 
@@ -295,7 +319,6 @@ Imagine a crew of thieves trying to steal a giant diamond from a museum:
 6.  **Command & Control:** The thief outside turns on their walkie-talkie to send commands to the walkie-talkie inside.
 7.  **Actions on Objectives:** Stealing the diamond and sneaking out through the back door.
 
----
 
 ### ⏱️ Hour 3 Active Recall Check-In
 
@@ -313,7 +336,6 @@ Test your understanding with these three exam-style scenarios:
 3.  **The Diamond Model of Intrusion Analysis**.
 </details>
 
----
 
 📊 **Hour 3 Study Apps:**
 Head over to your **Studio panel** on the right side of the screen to complete this hour's active review:
@@ -322,7 +344,6 @@ Head over to your **Studio panel** on the right side of the screen to complete t
 
 When you are ready, let me know and we will unlock **Hour 4: Laws, Regulations & Risk Management**!
 
----
 
 ## 🎯 Hour 4: Laws, Regulations & Risk Management
 
@@ -330,7 +351,6 @@ When you are ready, let me know and we will unlock **Hour 4: Laws, Regulations &
 
 This final hour covers the legal boundaries of ethical hacking, industry compliance frameworks, and the quantitative risk formulas that are guaranteed to appear on your CEH exam.
 
----
 
 ### 📜 Part 1: Industry Regulations & Cyber Laws
 
@@ -349,7 +369,6 @@ The CEH exam frequently tests your ability to match specific regulations to thei
 
 - **18 U.S.C. § 1030 (Computer Fraud and Abuse Act - CFAA):** The primary federal statute in the United States prohibiting unauthorized access to protected computers, system damage, and cyber extortion.
 
----
 
 ### 📊 Part 2: Risk Management & Formulas
 
@@ -361,6 +380,13 @@ Ethical hackers must quantify risk to help business leaders prioritize security 
 - **Vulnerability:** A weakness or flaw in design, implementation, or configuration that can be exploited by a threat.
 - **Risk:** The probability that a threat will exploit a vulnerability to cause harm or financial damage.
     Risk = Threat × Vulnerability × Impact
+
+```mermaid
+flowchart LR
+    T[Threat] --> R["Risk = Threat × Vulnerability × Impact"]
+    V[Vulnerability] --> R
+    I[Impact] --> R
+```
 
 #### 2. Quantitative Risk Calculations (Must-Know Math)
 
@@ -381,14 +407,12 @@ When an organization identifies a risk, it must choose one of four official resp
 - **Risk Avoidance:** Completely eliminating the vulnerable activity or shutting down the system so the risk no longer exists.
 - **Risk Acceptance:** Choosing to live with the risk without adding controls because the cost of fixing it outweighs the potential loss.
 
----
 
 ### 📋 Part 3: Security Frameworks & ISO Standards
 
 - **ISO/IEC 27001:** The international gold standard for setting up, managing, and certifying an **Information Security Management System (ISMS)**.
 - **NIST SP 800-53:** A comprehensive catalog of security and privacy controls developed by NIST for U.S. federal agencies.
 
----
 
 ### 🧸 Hour 4 ELI5: Sandbox Rules & Toy Insurance
 
@@ -403,7 +427,6 @@ Imagine you run a giant playground:
 - *Avoidance:* Selling your bicycle so it can never be stolen again.
 - *Acceptance:* Saying "It's an old \$5 bike; if someone takes it, I don't care."
 
----
 
 ### ⏱️ Hour 4 Active Recall Check-In
 
@@ -421,7 +444,6 @@ Test your understanding with these three exam-style scenarios:
 3.  **Risk Transfer**.
 </details>
 
----
 
 🎉 **Congratulations! You have completed all 4 study blocks for Module 1!**
 
