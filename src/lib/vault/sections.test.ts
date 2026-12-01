@@ -43,3 +43,11 @@ test('loadSiteConfig tolerates undefined and rejects a section missing a title',
   assert.deepEqual(loadSiteConfig(undefined), { version: 1, sections: [] });
   assert.throws(() => loadSiteConfig({ version: 1, sections: [{ id: 'x', children: [] }] }), /title/);
 });
+
+test('loadSiteConfig de-duplicates ids when titles slugify the same', () => {
+  const cfg = loadSiteConfig({ version: 1, sections: [
+    { title: 'Foo!' }, { title: 'Foo' },
+  ] });
+  const ids = cfg.sections.map((s) => s.id);
+  assert.equal(new Set(ids).size, ids.length, 'ids must be unique');
+});

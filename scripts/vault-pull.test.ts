@@ -103,3 +103,14 @@ test('pullVault writes an empty default _site.json when none exists', async () =
   const site = JSON.parse(fs.readFileSync(path.join(out, '_site.json'), 'utf8'));
   assert.deepEqual(site, { version: 1, sections: [] });
 });
+
+test('pullVault falls back to default _site.json when site.json is schema-malformed', async () => {
+  const v = fs.mkdtempSync(path.join(os.tmpdir(), 'vault-badsite-'));
+  fs.mkdirSync(path.join(v, '.publish'), { recursive: true });
+  fs.writeFileSync(path.join(v, '.publish/manifest.json'), JSON.stringify({ version: 1, published: [], excluded: [] }));
+  fs.writeFileSync(path.join(v, '.publish/site.json'), JSON.stringify({ version: 1, sections: [{ id: 'x', children: [] }] })); // missing title
+  const out = tmpOut();
+  await pullVault({ vaultDir: v, outDir: out }); // must not throw
+  const site = JSON.parse(fs.readFileSync(path.join(out, '_site.json'), 'utf8'));
+  assert.deepEqual(site, { version: 1, sections: [] });
+});

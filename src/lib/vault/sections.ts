@@ -40,12 +40,17 @@ export function loadSiteConfig(json: unknown): SiteConfig {
   const obj = json as Record<string, unknown>;
   const sections = (obj.sections ?? []) as unknown;
   if (!Array.isArray(sections)) throw new Error('site.json: sections must be an array');
+  const taken = new Set<string>();
   const out: Section[] = sections.map((s) => {
     const sec = s as Record<string, unknown>;
     if (typeof sec.title !== 'string' || sec.title.length === 0) {
       throw new Error('site.json: every section needs a title');
     }
-    const id = typeof sec.id === 'string' && sec.id ? sec.id : slugifyId(sec.title);
+    const base = typeof sec.id === 'string' && sec.id ? sec.id : slugifyId(sec.title);
+    let id = base;
+    let n = 2;
+    while (taken.has(id)) id = `${base}-${n++}`; // keep /s/<id> paths unique
+    taken.add(id);
     return { id, title: sec.title, children: normChildren(sec.children) };
   });
   return { version: 1, sections: out };

@@ -103,7 +103,13 @@ export async function pullVault(opts: { vaultDir: string; outDir: string }): Pro
   if (fs.existsSync(sitePath)) {
     try { siteRaw = JSON.parse(fs.readFileSync(sitePath, 'utf8')); } catch { siteRaw = undefined; }
   }
-  const siteConfig = loadSiteConfig(siteRaw);
+  // A schema-malformed site.json must not break the build — fall back to default.
+  let siteConfig;
+  try {
+    siteConfig = loadSiteConfig(siteRaw);
+  } catch {
+    siteConfig = { version: 1 as const, sections: [] };
+  }
   fs.writeFileSync(path.join(outDir, '_site.json'), JSON.stringify(siteConfig, null, 2) + '\n');
 
   return { written, attachments: [...attachments], neutralized, siteConfigWritten: true };
