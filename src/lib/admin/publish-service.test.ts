@@ -69,5 +69,34 @@ test('savePublish returns ok with dispatched:false when the rebuild hook fails',
     baseDeps({ gh, triggerHook: async () => false }),
     { manifest: { version: 1, published: ['X'], excluded: [] }, manifestSha: null },
   );
-  assert.deepEqual(res, { ok: true, sha: 'new', dispatched: false });
+  assert.deepEqual(res, { ok: true, sha: 'new', siteSha: null, dispatched: false });
+});
+
+test('savePublish writes site.json too when a valid site is provided', async () => {
+  const puts: string[] = [];
+  const gh = (async (p: string, _t: string, init?: RequestInit) => {
+    if (init?.method === 'PUT') { puts.push(p); return { content: { sha: `sha-${puts.length}` } }; }
+    return {};
+  }) as unknown as PublishDeps['gh'];
+  const res = await savePublish(baseDeps({ gh }), {
+    manifest: { version: 1, published: [], excluded: [] }, manifestSha: null,
+    site: { version: 1, sections: [{ id: 's', title: 'S', children: [] }] }, siteSha: null,
+  });
+  assert.ok('ok' in res && res.ok);
+  assert.ok(puts.some((p) => p.includes('manifest.json')));
+  assert.ok(puts.some((p) => p.includes('site.json')));
+});
+
+test('savePublish rejects a malformed site with 400 and never PUTs', async () => {
+  let put = false;
+  const gh = (async (_p: string, _t: string, init?: RequestInit) => {
+    if (init?.method === 'PUT') put = true;
+    return {};
+  }) as unknown as PublishDeps['gh'];
+  const res = await savePublish(baseDeps({ gh }), {
+    manifest: { version: 1, published: [], excluded: [] }, manifestSha: null,
+    site: { version: 1, sections: [{ id: 'x', children: [] }] }, siteSha: null, // missing title
+  });
+  assert.equal('status' in res && res.status, 400);
+  assert.equal(put, false);
 });

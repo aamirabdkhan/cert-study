@@ -17,3 +17,15 @@ export const mockManifest: Manifest = {
 };
 
 export const mockManifestSha = 'mock-sha';
+
+export const mockSite = {
+  version: 1 as const,
+  sections: [
+    {
+      id: 'cert-writeups',
+      title: 'Cert Writeups',
+      children: [{ type: 'folder' as const, path: 'Cert Writeups/OSCP' }],
+    },
+  ],
+};
+export const mockSiteSha = 'mock-site-sha';

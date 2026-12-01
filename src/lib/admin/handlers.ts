@@ -9,7 +9,7 @@ import {
   triggerDeployHook,
   type PublishDeps,
 } from './publish-service.ts';
-import { mockNotes, mockManifest, mockManifestSha } from './mock.ts';
+import { mockNotes, mockManifest, mockManifestSha, mockSite, mockSiteSha } from './mock.ts';
 
 function cookieValue(request: Request, name: string): string | undefined {
   const raw = request.headers.get('cookie');
@@ -70,7 +70,13 @@ export function handleLogout(request: Request): Response {
 export async function handleTree(request: Request): Promise<Response> {
   if (!requireSession(request)) return json({ error: 'unauthorized' }, 401);
   if (useMock()) {
-    return json({ notes: mockNotes, manifest: mockManifest, manifestSha: mockManifestSha });
+    return json({
+      notes: mockNotes,
+      manifest: mockManifest,
+      manifestSha: mockManifestSha,
+      site: mockSite,
+      siteSha: mockSiteSha,
+    });
   }
   try {
     return json(await listVaultTree(makeDeps()));
