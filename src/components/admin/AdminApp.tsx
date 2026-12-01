@@ -236,13 +236,13 @@ export default function AdminApp() {
   }
   async function rebuild() {
     setStatus({ kind: 'working' });
-    const res = await fetch('/api/admin/rebuild', { method: 'POST' });
+    const res = await fetch('/api/admin/rebuild', { method: 'POST', headers: { 'Content-Type': 'application/json' } });
     const d = await res.json().catch(() => ({}));
     setStatus(res.ok ? { kind: 'done', msg: d.dispatched ? 'Rebuild triggered.' : 'Set DEPLOY_HOOK_URL to rebuild.' }
       : { kind: 'error', msg: d.error ?? `HTTP ${res.status}` });
   }
   async function logout() {
-    await fetch('/api/admin/logout', { method: 'POST' });
+    await fetch('/api/admin/logout', { method: 'POST', headers: { 'Content-Type': 'application/json' } });
     setAuthed(false); setNotes(null); setManifest(null); setSite(null);
   }
 

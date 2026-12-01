@@ -102,8 +102,12 @@ export async function handlePublish(request: Request): Promise<Response> {
     return json({ error: 'invalid body' }, 400);
   }
   // Validate the manifest in every mode so a malformed body is a 400 even in mock.
+  // The client sends a normalized Manifest with NO version field; loadManifest's
+  // version gate is for the untrusted on-disk file, so stamp version:1 first.
   try {
-    loadManifest(body?.manifest);
+    const rawM = body?.manifest;
+    if (typeof rawM !== 'object' || rawM === null) throw new Error('manifest: not an object');
+    loadManifest({ version: 1, ...(rawM as Record<string, unknown>) });
   } catch (err) {
     return json({ error: err instanceof Error ? err.message : 'invalid manifest' }, 400);
   }

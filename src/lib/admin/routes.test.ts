@@ -57,3 +57,18 @@ test('handlePublish 400s a malformed manifest even in MOCK_VAULT mode', async ()
   delete process.env.MOCK_VAULT;
   assert.equal(res.status, 400);
 });
+
+test('handlePublish accepts the versionless client manifest (regression: unsupported version undefined)', async () => {
+  const { handlePublish } = await import('./handlers.ts');
+  process.env.MOCK_VAULT = '1';
+  const res = await handlePublish(
+    new Request('https://x', {
+      method: 'POST',
+      headers: { cookie: `${COOKIE_NAME}=${sessionToken()}` },
+      // exactly what AdminApp sends — a normalized Manifest with NO version field
+      body: JSON.stringify({ manifest: { published: ['Notes'], excluded: [] }, manifestSha: null }),
+    }),
+  );
+  delete process.env.MOCK_VAULT;
+  assert.equal(res.status, 200);
+});
