@@ -9,6 +9,7 @@ import remarkCallouts from './src/lib/remark-callouts.ts';
 import rehypeResponsiveTables from './src/lib/rehype-tables.ts';
 import remarkWikilinks from './src/lib/remark-wikilinks.ts';
 import remarkStripEmoji from './src/lib/remark-strip-emoji.ts';
+import remarkMermaid from './src/lib/remark-mermaid.ts';
 import { slugify } from './src/lib/notes.ts';
 import { readdirSync } from 'node:fs';
 
@@ -45,7 +46,7 @@ export default defineConfig({
   integrations: [sitemap(), react()],
   image: { service: passthroughImageService() },
   markdown: {
-    remarkPlugins: [remarkMath, remarkStripEmoji, [remarkWikilinks, { index: wikilinkIndex }], remarkCallouts],
+    remarkPlugins: [remarkMermaid, remarkMath, remarkStripEmoji, [remarkWikilinks, { index: wikilinkIndex }], remarkCallouts],
     rehypePlugins: [rehypeKatex, rehypeResponsiveTables],
     shikiConfig: { themes: { light: 'github-light', dark: 'github-dark' } },
   },
