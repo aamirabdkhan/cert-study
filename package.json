@@ -8,7 +8,7 @@
     "build": "node --import tsx scripts/vault-pull.ts && astro build",
     "vault:pull": "node --import tsx scripts/vault-pull.ts",
     "preview": "astro preview",
-    "test": "node --import tsx --test \"src/**/*.test.ts\"",
+    "test": "node --import tsx --test \"src/**/*.test.ts\" \"scripts/**/*.test.ts\"",
     "ingest": "node --import tsx scripts/ingest.ts"
   },
   "dependencies": {

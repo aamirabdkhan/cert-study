@@ -5,7 +5,7 @@
 // and writes the survivors into cert-study's gitignored vault content dir.
 import fs from 'node:fs';
 import path from 'node:path';
-import { loadManifest, resolvePublishState } from '../src/lib/vault/resolve.ts';
+import { loadManifest, resolvePublishState, isHardBlocked } from '../src/lib/vault/resolve.ts';
 import { walkVault, isEligibleNote, isAttachment, findEmbeds } from '../src/lib/vault/scan.ts';
 import { neutralizeLinks } from '../src/lib/vault/links.ts';
 import { transformNote } from '../src/lib/vault/transform.ts';
@@ -28,9 +28,11 @@ export async function pullVault(opts: { vaultDir: string; outDir: string }): Pro
   const all = walkVault(vaultDir);
   const notes = all.filter((p) => resolvePublishState(p, manifest) && isEligibleNote(vaultDir, p));
 
-  // index every attachment by lowercase basename for embed resolution
+  // index every attachment by lowercase basename for embed resolution;
+  // hard-blocked paths (.obsidian, .trash, …) are never indexed, so they can
+  // never be copied into public output even if a published note embeds them.
   const attachIndex = new Map<string, string[]>();
-  for (const p of all.filter(isAttachment)) {
+  for (const p of all.filter((p) => isAttachment(p) && !isHardBlocked(p))) {
     const base = path.posix.basename(p).toLowerCase();
     if (!attachIndex.has(base)) attachIndex.set(base, []);
     attachIndex.get(base)!.push(p);
@@ -60,7 +62,12 @@ export async function pullVault(opts: { vaultDir: string; outDir: string }): Pro
   const isTargetPublished = (target: string, isEmbed: boolean): boolean => {
     const raw = target.trim().toLowerCase();
     const t = raw.replace(/\.md$/, '').replace(/^(\.\.\/)+|^\.\//, '');
-    if (noteKeys.has(t) || noteKeys.has(path.posix.basename(t))) return true;
+    // noteKeys holds each published note's full path AND its bare basename, so
+    // noteKeys.has(t) resolves both an Obsidian short link ("foo") and a full
+    // path ("public/foo"). We must NOT additionally fall back to basename(t):
+    // that would treat [[Private/foo]] as published because some published
+    // Public/foo.md shares the basename "foo", leaking a link to a private note.
+    if (noteKeys.has(t)) return true;
     if (isEmbed && (attachKeys.has(raw) || attachKeys.has(path.posix.basename(raw)))) return true;
     return false;
   };

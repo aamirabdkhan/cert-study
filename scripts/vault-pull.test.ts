@@ -45,3 +45,38 @@ test('pullVault completes when a published note references a missing embed', asy
   assert.ok(res.written.includes('note.md'));
   assert.ok(fs.existsSync(path.join(out, 'note.md')));
 });
+
+test('pullVault never copies a hard-blocked attachment even if a published note embeds it', async () => {
+  const v = fs.mkdtempSync(path.join(os.tmpdir(), 'vault-hb-'));
+  fs.mkdirSync(path.join(v, '.publish'), { recursive: true });
+  fs.mkdirSync(path.join(v, '.obsidian'), { recursive: true });
+  fs.writeFileSync(
+    path.join(v, '.publish/manifest.json'),
+    JSON.stringify({ version: 1, published: ['note.md'], excluded: [] }),
+  );
+  fs.writeFileSync(path.join(v, 'note.md'), '# Note\n\n![[secret.png]]\n');
+  fs.writeFileSync(path.join(v, '.obsidian/secret.png'), 'SECRET');
+  const out = tmpOut();
+  const res = await pullVault({ vaultDir: v, outDir: out });
+  assert.ok(!res.attachments.some((a) => a.includes('.obsidian')), 'no hard-blocked attachment indexed');
+  assert.ok(!fs.existsSync(path.join(out, '.obsidian/secret.png')));
+  assert.ok(!fs.existsSync(path.join(out, 'secret.png')));
+});
+
+test('a link to an unpublished note is neutralized despite a published note sharing its basename', async () => {
+  const v = fs.mkdtempSync(path.join(os.tmpdir(), 'vault-col-'));
+  fs.mkdirSync(path.join(v, '.publish'), { recursive: true });
+  fs.mkdirSync(path.join(v, 'Public'), { recursive: true });
+  fs.mkdirSync(path.join(v, 'Private'), { recursive: true });
+  fs.writeFileSync(
+    path.join(v, '.publish/manifest.json'),
+    JSON.stringify({ version: 1, published: ['Public/foo.md'], excluded: [] }),
+  );
+  fs.writeFileSync(path.join(v, 'Public/foo.md'), '# Foo\n\nsee [[Private/foo]] here\n');
+  fs.writeFileSync(path.join(v, 'Private/foo.md'), 'secret body');
+  const out = tmpOut();
+  const res = await pullVault({ vaultDir: v, outDir: out });
+  const body = fs.readFileSync(path.join(out, 'Public/foo.md'), 'utf8');
+  assert.ok(!body.includes('[['), 'link to private note must be neutralized, not survive');
+  assert.ok(res.neutralized >= 1);
+});
