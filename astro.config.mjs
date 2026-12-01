@@ -11,6 +11,7 @@ import remarkWikilinks from './src/lib/remark-wikilinks.ts';
 import remarkStripEmoji from './src/lib/remark-strip-emoji.ts';
 import remarkMermaid from './src/lib/remark-mermaid.ts';
 import { slugify } from './src/lib/notes.ts';
+import { vaultNoteSlug } from './src/lib/vault/route.ts';
 import { readdirSync } from 'node:fs';
 
 // Build a slug -> route index so wikilinks resolve at compile time.
@@ -34,6 +35,23 @@ function buildWikilinkIndex() {
     };
     walk(`${base}/${cert}`);
   }
+  // Vault notes: key by basename slug -> their nested /vault route, so
+  // published note-to-note wikilinks (e.g. quiz links) resolve. Don't clobber
+  // an existing cert entry of the same basename.
+  const vaultBase = 'src/content/vault';
+  const walkVault = (dir, rel) => {
+    let entries = [];
+    try { entries = readdirSync(dir, { withFileTypes: true }); } catch { return; }
+    for (const e of entries) {
+      const childRel = rel ? `${rel}/${e.name}` : e.name;
+      if (e.isDirectory()) walkVault(`${dir}/${e.name}`, childRel);
+      else if (e.name.endsWith('.md')) {
+        const key = slugify(e.name);
+        if (!index.has(key)) index.set(key, `/vault/${vaultNoteSlug(childRel)}`);
+      }
+    }
+  };
+  walkVault(vaultBase, '');
   return index;
 }
 const wikilinkIndex = buildWikilinkIndex();
