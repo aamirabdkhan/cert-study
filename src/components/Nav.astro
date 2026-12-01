@@ -1,9 +1,11 @@
 ---
 const path = Astro.url.pathname;
 const certMatch = path.match(/^\/certs\/([^/]+)/);
-const boardHref = certMatch ? `/certs/${certMatch[1]}` : '/certs';
+const roadmapHref = certMatch ? `/certs/${certMatch[1]}` : '/certs';
+const boardHref = certMatch ? `/certs/${certMatch[1]}/board` : '/certs';
 const reviewHref = certMatch ? `/certs/${certMatch[1]}/review` : '/certs';
 const links = [
+  { href: roadmapHref, label: 'Roadmap' },
   { href: boardHref, label: 'Board' },
   { href: reviewHref, label: 'Review' },
   { href: '/about', label: 'About' },
@@ -13,7 +15,7 @@ const links = [
   <a href="/" class="brand">Aamir&rsquo;s&nbsp;Vault</a>
   <nav>
     {links.map((l) => (
-      <a href={l.href} class:list={['lbl', { active: l.label === 'Board' && path === l.href }]}>{l.label}</a>
+      <a href={l.href} class:list={['lbl', { active: path === l.href }]}>{l.label}</a>
     ))}
   </nav>
 </header>

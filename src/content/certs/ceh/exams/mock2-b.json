@@ -1,0 +1,1583 @@
+{
+  "id": "mock2-b",
+  "title": "Mock Exam #2 — Part B",
+  "dayLabel": "Mock 2B · M01–M20",
+  "count": 63,
+  "questions": [
+    {
+      "id": "mock2-q63",
+      "module": "M16",
+      "stem": "Which WarChalking symbol chalked near a building indicates an open, unencrypted Wi-Fi node, and which discovery utility exports GPS-mapped signal strengths to Google Earth `.kml` files?",
+      "options": [
+        {
+          "key": "A",
+          "text": "`)(` and `inSSIDer`"
+        },
+        {
+          "key": "B",
+          "text": "`(X)` and `asleap`"
+        },
+        {
+          "key": "C",
+          "text": "`[O]` and `reaver`"
+        },
+        {
+          "key": "D",
+          "text": "`(W)` and `airdecap-ng`"
+        }
+      ],
+      "answer": "A",
+      "explanation": "In WarChalking, `)(` denotes an open node (`(W)` = WEP, `(X)` = restricted), and `inSSIDer` logs dBm signal strength and exports GPS KML files."
+    },
+    {
+      "id": "mock2-q64",
+      "module": "M09",
+      "stem": "Employees receive forwarded emails warning of an imaginary catastrophic hard-drive worm that asks everyone to notify all colleagues immediately. Although no malware or credential theft is present, productivity and mail queues suffer. What threat is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Scareware"
+        },
+        {
+          "key": "B",
+          "text": "Clone phishing"
+        },
+        {
+          "key": "C",
+          "text": "Spimming"
+        },
+        {
+          "key": "D",
+          "text": "Hoax letters"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Hoax letters spread false virus warnings that waste employee time and clog network resources without directly stealing credentials like phishing or scareware."
+    },
+    {
+      "id": "mock2-q65",
+      "module": "M04",
+      "stem": "While reviewing `nbtstat` output from a Windows subnet, an auditor notices an entry showing `<WORKGROUP><1D>` registered as `GROUP`. Which network role does the `<1D>` suffix denote?",
+      "options": [
+        {
+          "key": "A",
+          "text": "File and printer sharing Server service"
+        },
+        {
+          "key": "B",
+          "text": "Primary Domain Controller"
+        },
+        {
+          "key": "C",
+          "text": "Master Browser for the subnet"
+        },
+        {
+          "key": "D",
+          "text": "Messenger alert service"
+        }
+      ],
+      "answer": "C",
+      "explanation": "NetBIOS suffix `<1D>` [GROUP] identifies the Master Browser for the local subnet, whereas `<1B>` [UNIQUE] is the Domain Master Browser/PDC."
+    },
+    {
+      "id": "mock2-q66",
+      "module": "M10",
+      "stem": "Why do network architects deploy Egress Filtering on perimeter routers in addition to Ingress Filtering during DDoS defense?",
+      "options": [
+        {
+          "key": "A",
+          "text": "To verify outbound packets match internal IP blocks and stop compromised internal bots from launching spoofed attacks outward"
+        },
+        {
+          "key": "B",
+          "text": "To limit incoming ICMP echo requests to 1,000 packets per second"
+        },
+        {
+          "key": "C",
+          "text": "To trigger `null0` BGP black-holing at the upstream ISP"
+        },
+        {
+          "key": "D",
+          "text": "To drop incoming packets carrying unallocated public bogon source addresses"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Egress filtering checks outbound packets leaving the organization so internal infected hosts cannot spoof source IPs or flood external targets."
+    },
+    {
+      "id": "mock2-q67",
+      "module": "M12",
+      "stem": "Rather than patching `AmsiScanBuffer()`, an attacker overwrites `amsiInitFailed()` in memory with boolean `True` (`1`) before running a PowerShell script. What happens when AMSI begins its scan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The engine assumes AMSI failed to initialize and skips scanning the script"
+        },
+        {
+          "key": "B",
+          "text": "AMSI strips `0x90` NOP bytes from the script buffer"
+        },
+        {
+          "key": "C",
+          "text": "Windows Defender blocks all `.ps1` execution across the domain"
+        },
+        {
+          "key": "D",
+          "text": "PowerShell automatically launches the legacy .NET 2.0 runtime"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Forcing `amsiInitFailed()` to return `True` (1) tricks the host process into believing AMSI failed to load so script inspection is skipped."
+    },
+    {
+      "id": "mock2-q68",
+      "module": "M06",
+      "stem": "How does a user-mode software keylogger capture keystrokes across Windows applications without relying on a physical USB dongle or a kernel driver?",
+      "options": [
+        {
+          "key": "A",
+          "text": "By poisoning UDP port 5355 LLMNR queries"
+        },
+        {
+          "key": "B",
+          "text": "By overwriting the Master Boot Record (MBR)"
+        },
+        {
+          "key": "C",
+          "text": "By hooking Windows input messages using the `SetWindowsHookEx` API"
+        },
+        {
+          "key": "D",
+          "text": "By creating an NTFS Alternate Data Stream"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Application-hooking software keyloggers intercept Windows keyboard events using APIs such as `SetWindowsHookEx`."
+    },
+    {
+      "id": "mock2-q69",
+      "module": "M18",
+      "stem": "In the Purdue Reference Model (ISA-95 / PERA), which level houses Manufacturing Execution Systems (MES), batch schedules, and long-term time-series Data Historians?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Level 3 — Site Operations & Production Systems"
+        },
+        {
+          "key": "B",
+          "text": "Level 5 — Enterprise Corporate Network"
+        },
+        {
+          "key": "C",
+          "text": "Level 1 — Basic Controls"
+        },
+        {
+          "key": "D",
+          "text": "Level 0 — Physical Process"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Level 3 (Site Operations) manages production workflows, MES/MOMS, and Data Historians, sitting just below the IDMZ."
+    },
+    {
+      "id": "mock2-q70",
+      "module": "M15",
+      "stem": "When running `sqlmap`, what does specifying `--technique=S` instruct the tool to test?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Second-order SQL injection stored for delayed batch execution"
+        },
+        {
+          "key": "B",
+          "text": "Time-based blind `sleep()` delays"
+        },
+        {
+          "key": "C",
+          "text": "Single-quote tautology authentication bypass"
+        },
+        {
+          "key": "D",
+          "text": "Stacked queries (appending a semicolon to execute separate SQL statements)"
+        }
+      ],
+      "answer": "D",
+      "explanation": "In `sqlmap` (`BEUSTQ`), `S` selects Stacked queries, while `B` is Boolean, `E` is Error, `U` is UNION, `T` is Time-based, and `Q` is Inline Query."
+    },
+    {
+      "id": "mock2-q71",
+      "module": "M12",
+      "stem": "Why does the ICMP specification (RFC 792) allow covert tunneling tools such as `ICMPTX` to exfiltrate files and carry remote shell traffic inside ordinary ping packets?",
+      "options": [
+        {
+          "key": "A",
+          "text": "ICMP automatically encrypts its payload inside an ESP Tunnel header"
+        },
+        {
+          "key": "B",
+          "text": "ICMP Echo packets bypass Stateful Multilayer Inspection by setting the `END_HEADERS` flag"
+        },
+        {
+          "key": "C",
+          "text": "ICMP Echo requests run on UDP port 53 and pass DNSSEC checks"
+        },
+        {
+          "key": "D",
+          "text": "RFC 792 places no content restrictions on the ICMP Echo payload data field"
+        }
+      ],
+      "answer": "D",
+      "explanation": "RFC 792 imposes no restriction on the contents of the ICMP Echo payload field, enabling `ICMPTX` to tunnel arbitrary data inside pings."
+    },
+    {
+      "id": "mock2-q72",
+      "module": "M12",
+      "stem": "Which defensive testing tool automates firewall evasion test suites against perimeter defenses to uncover HTTP inspection bypasses, distinct from `Traffic IQ Professional`'s virtual interface traffic replay?",
+      "options": [
+        {
+          "key": "A",
+          "text": "AmsiTrigger"
+        },
+        {
+          "key": "B",
+          "text": "SniffingBear"
+        },
+        {
+          "key": "C",
+          "text": "HTTP Evader"
+        },
+        {
+          "key": "D",
+          "text": "Ghostwriting.sh"
+        }
+      ],
+      "answer": "C",
+      "explanation": "`HTTP Evader` automatically executes evasion test cases against firewalls to discover inspection bypasses."
+    },
+    {
+      "id": "mock2-q73",
+      "module": "M05",
+      "stem": "Which NIST automation specification does the National Vulnerability Database (NVD) use to standardize vulnerability checklists, Common Platform Enumeration (CPE) product IDs, and patch metadata?",
+      "options": [
+        {
+          "key": "A",
+          "text": "CWE Weakness Dictionary"
+        },
+        {
+          "key": "B",
+          "text": "FIRST Exploit Maturity"
+        },
+        {
+          "key": "C",
+          "text": "SCAP (Security Content Automation Protocol)"
+        },
+        {
+          "key": "D",
+          "text": "CVSS Supplemental Metrics"
+        }
+      ],
+      "answer": "C",
+      "explanation": "NVD uses SCAP (Security Content Automation Protocol) to synchronize CVE/CVSS/CWE/CPE data and standardized security checklists."
+    },
+    {
+      "id": "mock2-q74",
+      "module": "M20",
+      "stem": "Which cryptanalysis model gives the attacker zero plaintext samples and forces them to work solely from intercepted encrypted messages, making it the hardest classical attack?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Chosen-Plaintext Attack (CPA)"
+        },
+        {
+          "key": "B",
+          "text": "Chosen-Ciphertext Attack (CCA)"
+        },
+        {
+          "key": "C",
+          "text": "Ciphertext-Only Attack (COA)"
+        },
+        {
+          "key": "D",
+          "text": "Known-Plaintext Attack (KPA)"
+        }
+      ],
+      "answer": "C",
+      "explanation": "A Ciphertext-Only Attack (COA) relies strictly on intercepted ciphertext with no known or chosen plaintext pairs, making it the most difficult model."
+    },
+    {
+      "id": "mock2-q75",
+      "module": "M15",
+      "stem": "Even when developers apply positive input validation, which special SQL wildcard characters inside `LIKE` search clauses must be escaped to avoid unintended pattern matching?",
+      "options": [
+        {
+          "key": "A",
+          "text": "`_`, `%`, and `[`"
+        },
+        {
+          "key": "B",
+          "text": "`0x`, `char()`, and `NULL`"
+        },
+        {
+          "key": "C",
+          "text": "`/*`, `*/`, and `||`"
+        },
+        {
+          "key": "D",
+          "text": "`@`, `$`, and `!`"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Wildcard characters used in SQL `LIKE` clauses (`_`, `%`, `[`) must be strictly escaped alongside using parameterized queries."
+    },
+    {
+      "id": "mock2-q76",
+      "module": "M07",
+      "stem": "Which virus type alters filesystem directory table pointers so that launching any legitimate user application automatically executes the virus code before the intended program?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Stealth virus"
+        },
+        {
+          "key": "B",
+          "text": "Cluster virus"
+        },
+        {
+          "key": "C",
+          "text": "Boot sector virus"
+        },
+        {
+          "key": "D",
+          "text": "Macro virus"
+        }
+      ],
+      "answer": "B",
+      "explanation": "A Cluster virus modifies directory pointers so the OS executes the virus first whenever any program is launched."
+    },
+    {
+      "id": "mock2-q77",
+      "module": "M14",
+      "stem": "Which command-line web profiler analyzes a target URL using more than 1,800 plugins to identify CMS platforms, JavaScript libraries, and backend server technologies (`whatweb -v`)?",
+      "options": [
+        {
+          "key": "A",
+          "text": "SoapUI"
+        },
+        {
+          "key": "B",
+          "text": "WhatWeb"
+        },
+        {
+          "key": "C",
+          "text": "ExifTool"
+        },
+        {
+          "key": "D",
+          "text": "Gobuster"
+        }
+      ],
+      "answer": "B",
+      "explanation": "WhatWeb identifies web technologies, CMS platforms, and frameworks using over 1,800 plugins (`whatweb -v <url>`)."
+    },
+    {
+      "id": "mock2-q78",
+      "module": "M20",
+      "stem": "In Cipher Block Chaining (CBC) decryption, a single bit flips inside ciphertext block C2 during transit. How does this corruption affect decryption?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It scrambles plaintext block P2 completely and flips corresponding bits in P3 before subsequent blocks recover"
+        },
+        {
+          "key": "B",
+          "text": "It exposes visual outlines of repeated plaintext blocks like ECB mode"
+        },
+        {
+          "key": "C",
+          "text": "It prevents error propagation completely because blocks are encrypted with independent counters"
+        },
+        {
+          "key": "D",
+          "text": "It leaves P2 intact and corrupts every remaining block through the end of the file"
+        }
+      ],
+      "answer": "A",
+      "explanation": "CBC suffers bounded error propagation: corrupting ciphertext block C2 destroys P2 and flips matching bits in P3, after which later blocks decrypt cleanly."
+    },
+    {
+      "id": "mock2-q79",
+      "module": "M07",
+      "stem": "An antivirus engine flags an unexecuted binary based on suspicious PE section names and unusual dangerous API imports without running it in a sandbox. Which specific detection method is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Code emulation"
+        },
+        {
+          "key": "B",
+          "text": "Dynamic heuristic analysis"
+        },
+        {
+          "key": "C",
+          "text": "Integrity checking"
+        },
+        {
+          "key": "D",
+          "text": "Static heuristic analysis"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Static heuristic analysis inspects unexecuted binary code for suspicious patterns and traits, whereas dynamic heuristics and code emulation execute code in a sandbox/virtual CPU."
+    },
+    {
+      "id": "mock2-q80",
+      "module": "M05",
+      "stem": "A security engineer must evaluate a fragile legacy medical network where active exploit probes could crash clinical monitors. Which scanning method safely observes live traffic without injecting packets, despite seeing only active flows?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Credentialed scanning"
+        },
+        {
+          "key": "B",
+          "text": "Fuzz testing"
+        },
+        {
+          "key": "C",
+          "text": "Cluster scanning"
+        },
+        {
+          "key": "D",
+          "text": "Passive scanning"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Passive scanning sniffs network traffic silently with zero risk of crashing fragile systems, though it only sees active conversations."
+    },
+    {
+      "id": "mock2-q81",
+      "module": "M20",
+      "stem": "Which encrypted email standard relies on a centralized, hierarchical PKI of Certificate Authorities issuing X.509 certificates, in contrast to PGP's decentralized Web of Trust?",
+      "options": [
+        {
+          "key": "A",
+          "text": "S/MIME"
+        },
+        {
+          "key": "B",
+          "text": "BCTextEncoder"
+        },
+        {
+          "key": "C",
+          "text": "VeraCrypt"
+        },
+        {
+          "key": "D",
+          "text": "HMAC-SHA-256"
+        }
+      ],
+      "answer": "A",
+      "explanation": "S/MIME uses a formal hierarchical PKI with CA-issued X.509 certificates, whereas PGP relies on peer-to-peer Web of Trust signing."
+    },
+    {
+      "id": "mock2-q82",
+      "module": "M14",
+      "stem": "A banking portal wants to allow its own dashboard pages to embed a widget inside an `<iframe>` while blocking all external third-party domains from framing it for clickjacking. Which `X-Frame-Options` directive meets this requirement?",
+      "options": [
+        {
+          "key": "A",
+          "text": "X-Frame-Options: DENY"
+        },
+        {
+          "key": "B",
+          "text": "X-Frame-Options: ALLOW-ALL"
+        },
+        {
+          "key": "C",
+          "text": "X-Frame-Options: SAMEORIGIN"
+        },
+        {
+          "key": "D",
+          "text": "SameSite=None"
+        }
+      ],
+      "answer": "C",
+      "explanation": "`X-Frame-Options: SAMEORIGIN` permits framing only by pages from the same origin, whereas `DENY` blocks all framing unconditionally."
+    },
+    {
+      "id": "mock2-q83",
+      "module": "M17",
+      "stem": "A privacy audit reveals a mobile fitness app secretly collects and transmits precise GPS coordinates and contact phone numbers without user notice or consent. Under OWASP Mobile Top 10 (2024), which risk applies?",
+      "options": [
+        {
+          "key": "A",
+          "text": "M9: Insecure Data Storage"
+        },
+        {
+          "key": "B",
+          "text": "M6: Inadequate Privacy Controls"
+        },
+        {
+          "key": "C",
+          "text": "M7: Insufficient Binary Protections"
+        },
+        {
+          "key": "D",
+          "text": "M10: Insufficient Cryptography"
+        }
+      ],
+      "answer": "B",
+      "explanation": "OWASP Mobile M6 (Inadequate Privacy Controls) covers unauthorized collection or leakage of PII such as location data and phone numbers."
+    },
+    {
+      "id": "mock2-q84",
+      "module": "M13",
+      "stem": "While `Kyubi` specifically targets missing trailing slashes in Nginx `location` `alias` directives, which Python tool audits Nginx servers more broadly for misconfigurations and outdated versions using a pathlist?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Uniscan"
+        },
+        {
+          "key": "B",
+          "text": "NginxPwner"
+        },
+        {
+          "key": "C",
+          "text": "ID Serve"
+        },
+        {
+          "key": "D",
+          "text": "httprecon"
+        }
+      ],
+      "answer": "B",
+      "explanation": "`NginxPwner` checks Nginx servers broadly for misconfigurations and outdated versions using a pathlist, whereas `Kyubi` targets alias traversal."
+    },
+    {
+      "id": "mock2-q85",
+      "module": "M14",
+      "stem": "A login form returns the exact same generic error text `'Invalid username or password'` for every failed login attempt. How can an attacker still perform username enumeration against this endpoint?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Sending an HTTP `TRACE` request to read `Via` headers"
+        },
+        {
+          "key": "B",
+          "text": "Injecting `X-Frame-Options: DENY` into the request header"
+        },
+        {
+          "key": "C",
+          "text": "Polling `http://169.254.169.254/` via the login form"
+        },
+        {
+          "key": "D",
+          "text": "Measuring subtle response-time differences caused by the server computing a password hash only for valid usernames"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Even with identical error messages, timing differences expose valid usernames because hashing a password for an existing account takes milliseconds longer."
+    },
+    {
+      "id": "mock2-q86",
+      "module": "M11",
+      "stem": "Why would an attacker attempting TCP/IP session hijacking inject IP packets configured with Source Routing when the client and server reside on different subnets?",
+      "options": [
+        {
+          "key": "A",
+          "text": "To remove all TCP sequence and acknowledgment numbers like UDP"
+        },
+        {
+          "key": "B",
+          "text": "To force return traffic along a path passing through the attacker's machine so sequence numbers can be sniffed"
+        },
+        {
+          "key": "C",
+          "text": "To bypass `SameSite` cookie restrictions inside the browser DOM"
+        },
+        {
+          "key": "D",
+          "text": "To trigger an immediate `CLOSED` state using an `RST` flag"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Source-routed IP packets dictate the transit path across networks, allowing an off-path attacker to steer return traffic through their host for sniffing and desync."
+    },
+    {
+      "id": "mock2-q87",
+      "module": "M06",
+      "stem": "Which legacy Windows feature should administrators configure with a strong startup key to encrypt the local Security Account Manager (SAM) database on disk while migrating authentication away from LM and NTLM?",
+      "options": [
+        {
+          "key": "A",
+          "text": "SYSKEY"
+        },
+        {
+          "key": "B",
+          "text": "auditpol"
+        },
+        {
+          "key": "C",
+          "text": "wevtutil"
+        },
+        {
+          "key": "D",
+          "text": "Unattend.xml"
+        }
+      ],
+      "answer": "A",
+      "explanation": "SYSKEY encrypts the local SAM account database on disk, while disabling LM/NTLM and adopting Argon2/bcrypt/PBKDF2 hardens password hashing."
+    },
+    {
+      "id": "mock2-q88",
+      "module": "M03",
+      "stem": "A government threat-intelligence center deploys an elaborate decoy environment designed specifically to study black-hat motivations and emerging zero-day tools rather than defending a corporate production subnet. Which honeypot type is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Pure honeypot"
+        },
+        {
+          "key": "B",
+          "text": "Research honeypot"
+        },
+        {
+          "key": "C",
+          "text": "Production low-interaction honeypot"
+        },
+        {
+          "key": "D",
+          "text": "Layer 2 tar pit"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Research honeypots are complex decoys operated by military, government, or security researchers to gather threat intelligence on adversary TTPs."
+    },
+    {
+      "id": "mock2-q89",
+      "module": "M07",
+      "stem": "How does CEH distinguish a Remote Access Trojan (RAT) from a traditional Backdoor?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A RAT always spreads autonomously as a network worm, whereas a backdoor requires a human click"
+        },
+        {
+          "key": "B",
+          "text": "A RAT provides a graphical client interface (GUI) for full screen, file, and webcam control, whereas a backdoor is a hidden authentication-bypass entry point usually lacking a GUI"
+        },
+        {
+          "key": "C",
+          "text": "A RAT lives only inside RAM via `memfd_create`, whereas a backdoor infects only the MBR"
+        },
+        {
+          "key": "D",
+          "text": "A RAT can only run over port 31337, whereas a backdoor uses port 443"
+        }
+      ],
+      "answer": "B",
+      "explanation": "RATs give attackers a full GUI to remotely control screens, files, and peripherals, while backdoors silently bypass authentication without a rich GUI."
+    },
+    {
+      "id": "mock2-q90",
+      "module": "M08",
+      "stem": "During a lawful interception setup, an administrator distinguishes between silently recording voice/data streams and injecting forged packets into a live session. How are these two actions classified?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Passive wiretapping uses `arpspoof`; active wiretapping uses `SPAN`"
+        },
+        {
+          "key": "B",
+          "text": "Passive wiretapping records traffic unaltered; active wiretapping alters or injects data mid-stream"
+        },
+        {
+          "key": "C",
+          "text": "Passive wiretapping requires `bpduguard`; active wiretapping requires `DAI`"
+        },
+        {
+          "key": "D",
+          "text": "Passive wiretapping operates at Layer 7; active wiretapping operates at Layer 1"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Passive wiretapping secretly listens and records communications without modification, whereas active wiretapping modifies or injects traffic (MITM)."
+    },
+    {
+      "id": "mock2-q91",
+      "module": "M06",
+      "stem": "Which C# utility from the GhostPack suite runs with switches such as `-group=system` or `-group=user` to perform automated local host safety checks on services, sessions, and Defender configurations?",
+      "options": [
+        {
+          "key": "A",
+          "text": "WES-NG"
+        },
+        {
+          "key": "B",
+          "text": "PowerView"
+        },
+        {
+          "key": "C",
+          "text": "Seatbelt"
+        },
+        {
+          "key": "D",
+          "text": "SharpHound"
+        }
+      ],
+      "answer": "C",
+      "explanation": "GhostPack Seatbelt (`Seatbelt.exe -group=system`) performs automated local host enumeration of services, logon sessions, and security controls."
+    },
+    {
+      "id": "mock2-q92",
+      "module": "M20",
+      "stem": "How do Shor's algorithm and Grover's algorithm threaten modern cryptography differently when executed on a large-scale quantum computer?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Grover's replaces Diffie-Hellman with photon polarization while Shor's generates OTP pads"
+        },
+        {
+          "key": "B",
+          "text": "Shor's accelerates symmetric AES brute-forcing quadratically, while Grover's calculates X.509 CRL lists"
+        },
+        {
+          "key": "C",
+          "text": "Both algorithms only weaken MD5 hash collision resistance without affecting RSA"
+        },
+        {
+          "key": "D",
+          "text": "Shor's breaks asymmetric schemes like RSA and ECC via fast factoring/discrete logs, while Grover's halves symmetric brute-force bit strength"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Shor's algorithm breaks public-key cryptosystems (RSA/ECC/DH), while Grover's algorithm speeds up brute-force searches (halving symmetric effective key bits)."
+    },
+    {
+      "id": "mock2-q93",
+      "module": "M07",
+      "stem": "An administrator reboots a workstation after detecting a PowerShell-based fileless malware infection in RAM, assuming volatile memory erasure solves the breach. Why can the fileless payload still return on startup?",
+      "options": [
+        {
+          "key": "A",
+          "text": "RAM chips preserve PowerShell base64 strings across cold power cycles"
+        },
+        {
+          "key": "B",
+          "text": "Wireshark automatically replays the initial phishing macro upon login"
+        },
+        {
+          "key": "C",
+          "text": "Attackers persist via WMI event subscriptions or registry autorun keys that re-inject the payload into RAM at boot"
+        },
+        {
+          "key": "D",
+          "text": "Windows Defender restores deleted LOLBins from the `.rsrc` PE section"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Fileless attacks commonly establish persistence using WMI event subscriptions, scheduled tasks, or registry Run keys that re-trigger memory injection after reboot."
+    },
+    {
+      "id": "mock2-q94",
+      "module": "M02",
+      "stem": "Rather than connecting actively to port 80 with Telnet or Netcat, a passive reconnaissance analyst inspects captured wire traffic and naturally triggered HTTP 500 error pages to determine the backend server version. Which technique is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Passive banner grabbing"
+        },
+        {
+          "key": "B",
+          "text": "Active banner grabbing"
+        },
+        {
+          "key": "C",
+          "text": "Session splicing"
+        },
+        {
+          "key": "D",
+          "text": "Firewalking"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Passive banner grabbing identifies software versions by sniffing existing traffic or examining error messages without sending active probes."
+    },
+    {
+      "id": "mock2-q95",
+      "module": "M01",
+      "stem": "An ISO/IEC 27000 compliance team requires centralized audit trails guaranteeing that every configuration change on production servers can be traced back to a single unique user identity. Which security property does this enforce?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Confidentiality"
+        },
+        {
+          "key": "B",
+          "text": "Availability"
+        },
+        {
+          "key": "C",
+          "text": "Usability"
+        },
+        {
+          "key": "D",
+          "text": "Accountability"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Accountability ensures every action on a system is logged and traceable back to a specific user or entity."
+    },
+    {
+      "id": "mock2-q96",
+      "module": "M09",
+      "stem": "During a traffic stop and arrest, a suspect hands police a stolen identity card and gives another citizen's real name and date of birth to evade criminal charges. How is this classified?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Child identity theft"
+        },
+        {
+          "key": "B",
+          "text": "Criminal identity theft"
+        },
+        {
+          "key": "C",
+          "text": "Medical identity theft"
+        },
+        {
+          "key": "D",
+          "text": "Synthetic identity theft"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Criminal identity theft occurs when an arrested individual presents another person's stolen identity to law enforcement to escape charges."
+    },
+    {
+      "id": "mock2-q97",
+      "module": "M12",
+      "stem": "How do attackers exploit Windows Control Panel Applets (`.cpl`) via CPL Side-Loading or `CPLResourceRunner` to evade application controls?",
+      "options": [
+        {
+          "key": "A",
+          "text": "They disguise a malicious DLL with a `.cpl` extension so Windows Control Panel loads its entry point natively without standard `.exe` inspection"
+        },
+        {
+          "key": "B",
+          "text": "They downgrade PowerShell to version 2.0 inside the Control Panel registry"
+        },
+        {
+          "key": "C",
+          "text": "They hook `AmsiScanBuffer()` in memory to return `AMSI_RESULT_CLEAN`"
+        },
+        {
+          "key": "D",
+          "text": "They inject two 802.1Q VLAN headers into local ethernet frames"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Renaming a malicious DLL to `.cpl` (or using `CPLResourceRunner`) causes Windows Control Panel to load and execute the code directly."
+    },
+    {
+      "id": "mock2-q98",
+      "module": "M16",
+      "stem": "How does a Honeypot AP placed by an attacker in a public venue lure victims without necessarily cloning a single specific corporate SSID?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It exploits 4G LTE AES-CTR user-plane traffic via a fake cell tower"
+        },
+        {
+          "key": "B",
+          "text": "It jams the 6 GHz band using a 20-antenna CPB-2920 hardware jammer"
+        },
+        {
+          "key": "C",
+          "text": "It uses a high-gain antenna to broadcast a stronger signal than legitimate APs so devices auto-connect to the strongest hotspot"
+        },
+        {
+          "key": "D",
+          "text": "It sends SNMP shutdown commands directly to the venue's core Ethernet switch"
+        }
+      ],
+      "answer": "C",
+      "explanation": "A Honeypot AP radiates a stronger signal via a high-gain antenna to trick nearby client devices into associating automatically."
+    },
+    {
+      "id": "mock2-q99",
+      "module": "M02",
+      "stem": "A financial crime unit needs an OSINT investigation tool built around the Entity-Link-Property (ELP) methodology to map fraud rings, rather than Maltego's automated transform graphs. Which tool matches?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Metasploit Auxiliary Scanner"
+        },
+        {
+          "key": "B",
+          "text": "IBM Security i2 Analyst's Notebook"
+        },
+        {
+          "key": "C",
+          "text": "tcpdump"
+        },
+        {
+          "key": "D",
+          "text": "Kismet"
+        }
+      ],
+      "answer": "B",
+      "explanation": "IBM Security i2 Analyst's Notebook uses Entity-Link-Property (ELP) methodology for fraud and law enforcement pattern analysis."
+    },
+    {
+      "id": "mock2-q100",
+      "module": "M08",
+      "stem": "Which side-channel DNS cache poisoning attack targets resolvers such as `dnsmasq`, `unbound`, and `BIND`, and which RFC standard defends against spoofing alongside DNSSEC and DoH/DoT?",
+      "options": [
+        {
+          "key": "A",
+          "text": "KRACK; mitigated by RFC 3912 WHOIS"
+        },
+        {
+          "key": "B",
+          "text": "IRDP spoofing; mitigated by RFC 791 MTU limits"
+        },
+        {
+          "key": "C",
+          "text": "SAD DNS; mitigated in part by RFC 7873 DNS cookies"
+        },
+        {
+          "key": "D",
+          "text": "VLAN Double Tagging; mitigated by RFC 3704"
+        }
+      ],
+      "answer": "C",
+      "explanation": "SAD DNS exploits side-channels in resolvers like `dnsmasq`, `unbound`, and `BIND`; countermeasures include DNSSEC, DoH/DoT, and RFC 7873 DNS cookies."
+    },
+    {
+      "id": "mock2-q101",
+      "module": "M08",
+      "stem": "To detect a silent sniffer on a corporate LAN, a security engineer sends ping requests to non-existent IP addresses across the subnet and monitors the internal DNS server. What indicator exposes the sniffer?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A spike in reverse DNS lookups from the sniffer's IP trying to resolve those fake addresses"
+        },
+        {
+          "key": "B",
+          "text": "An ICMP Port Unreachable error returned on UDP port 53"
+        },
+        {
+          "key": "C",
+          "text": "A sudden CAM table overflow placing the switch into fail-open mode"
+        },
+        {
+          "key": "D",
+          "text": "An `errdisable` shutdown triggered by BPDU Guard"
+        }
+      ],
+      "answer": "A",
+      "explanation": "In the DNS sniffer-detection method, sniffers configured to auto-resolve captured IPs generate reverse DNS lookup spikes for the decoy non-existent IPs."
+    },
+    {
+      "id": "mock2-q102",
+      "module": "M18",
+      "stem": "An assessor auditing Allen-Bradley and Rockwell factory controllers sees TCP/UDP port `44818` open. Which protocol and Nmap NSE script correspond to port `44818`?",
+      "options": [
+        {
+          "key": "A",
+          "text": "EtherNet/IP with `enip-info.nse`"
+        },
+        {
+          "key": "B",
+          "text": "Niagara Fox with `fox-info.nse`"
+        },
+        {
+          "key": "C",
+          "text": "Siemens S7 with `s7-info.nse`"
+        },
+        {
+          "key": "D",
+          "text": "Omron FINS with `omron-info.nse`"
+        }
+      ],
+      "answer": "A",
+      "explanation": "EtherNet/IP runs on TCP/UDP port 44818 and is enumerated with Nmap's `enip-info.nse` script (Omron FINS is 9600, Siemens S7 is 102)."
+    },
+    {
+      "id": "mock2-q103",
+      "module": "M02",
+      "stem": "Which global internet body oversees worldwide IP address block allocation and DNS root zone management, while regional registries such as ARIN and RIPE maintain local WHOIS databases?",
+      "options": [
+        {
+          "key": "A",
+          "text": "FIRST.Org"
+        },
+        {
+          "key": "B",
+          "text": "NIST"
+        },
+        {
+          "key": "C",
+          "text": "MITRE"
+        },
+        {
+          "key": "D",
+          "text": "IANA"
+        }
+      ],
+      "answer": "D",
+      "explanation": "The Internet Assigned Numbers Authority (IANA) manages global IP allocation and DNS root zones, delegating regional WHOIS registries to RIRs like ARIN and RIPE."
+    },
+    {
+      "id": "mock2-q104",
+      "module": "M17",
+      "stem": "While testing a USB-connected Android app dynamically, an assessor wants to capture raw system logs to check whether the app writes session tokens or credentials to debug output. Which ADB command records those logs?",
+      "options": [
+        {
+          "key": "A",
+          "text": "apktool d app.apk"
+        },
+        {
+          "key": "B",
+          "text": "adb shell pm list packages -3 -f"
+        },
+        {
+          "key": "C",
+          "text": "adb tcpip 5555"
+        },
+        {
+          "key": "D",
+          "text": "adb logcat > logcat.log"
+        }
+      ],
+      "answer": "D",
+      "explanation": "`adb logcat > logcat.log` dumps live Android system and application logs to a file for inspecting leaked credentials or tokens."
+    },
+    {
+      "id": "mock2-q105",
+      "module": "M13",
+      "stem": "During manual IIS hardening, besides editing `machine.config`, why must administrators restrict NTFS permissions on the IIS `metabase` and purge unused `ISAPI Filters` and `.bak` files?",
+      "options": [
+        {
+          "key": "A",
+          "text": "To enable Kernel Mode execution for `w3wp.exe` worker processes"
+        },
+        {
+          "key": "B",
+          "text": "To allow Nginx Cache Loader to populate memory on boot"
+        },
+        {
+          "key": "C",
+          "text": "To prevent configuration tampering, extension-handler exploits, and disclosure of sensitive backup copies"
+        },
+        {
+          "key": "D",
+          "text": "To disable HTTP-to-HTTPS automatic redirection"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Securing the IIS `metabase` with NTFS rights, removing unused ISAPI Filters, and deleting leftover `.bak`/`.zip`/`.txt` files prevents config tampering and leaks."
+    },
+    {
+      "id": "mock2-q106",
+      "module": "M04",
+      "stem": "When hardening a Linux NFS server configured in `/etc/exports`, which defensive control prevents a remote client logged in as local `root` from retaining root privileges over the mounted share?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Enabling `RestrictNullSessAccess`"
+        },
+        {
+          "key": "B",
+          "text": "Disabling `VRFY` and `EXPN`"
+        },
+        {
+          "key": "C",
+          "text": "Upgrading to NSEC3 records"
+        },
+        {
+          "key": "D",
+          "text": "Enabling root squashing"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Disabling remote root mapping (root squashing) in `/etc/exports` stops remote root users from exercising administrative privileges on NFS shares."
+    },
+    {
+      "id": "mock2-q107",
+      "module": "M04",
+      "stem": "An enumeration script needs to query Active Directory objects across an entire multi-domain forest rather than a single domain controller. Which Global Catalog port serves multi-domain LDAP queries?",
+      "options": [
+        {
+          "key": "A",
+          "text": "TCP/UDP 3268"
+        },
+        {
+          "key": "B",
+          "text": "TCP/UDP 389"
+        },
+        {
+          "key": "C",
+          "text": "UDP 161"
+        },
+        {
+          "key": "D",
+          "text": "TCP 636"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Active Directory's Global Catalog Service listens on TCP/UDP port 3268 for forest-wide queries (389 is standard LDAP; 636 is LDAPS)."
+    },
+    {
+      "id": "mock2-q108",
+      "module": "M19",
+      "stem": "Which cloud-native security tool monitors serverless AWS Lambda or cloud function workloads specifically for observability, runtime errors, and anomalies?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Dashbird"
+        },
+        {
+          "key": "B",
+          "text": "Anchore"
+        },
+        {
+          "key": "C",
+          "text": "Forcepoint ONE CASB"
+        },
+        {
+          "key": "D",
+          "text": "Kubeaudit"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Dashbird provides serverless observability and error/threat detection, while Anchore/Aqua target container images and Kubeaudit targets Kubernetes."
+    },
+    {
+      "id": "mock2-q109",
+      "module": "M03",
+      "stem": "An attacker uses Whisker to chop an exploit string into tiny packets separated by long delays so an IDS stream reassembler times out before matching a signature. Which evasion technique is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "IP header spoofing"
+        },
+        {
+          "key": "B",
+          "text": "ACK scan"
+        },
+        {
+          "key": "C",
+          "text": "Insertion attack"
+        },
+        {
+          "key": "D",
+          "text": "Session splicing"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Session splicing divides payloads into tiny fragments with timing delays so IDS reassembly expires before reconstructing the attack."
+    },
+    {
+      "id": "mock2-q110",
+      "module": "M10",
+      "stem": "A defender implements a countermeasure where, during traffic surges, the web server forces connecting clients to solve a CPU- and memory-intensive cryptographic math challenge before allocating session resources. What defense is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Client Puzzle Defense"
+        },
+        {
+          "key": "B",
+          "text": "Remotely Triggered Black Hole (RTBH)"
+        },
+        {
+          "key": "C",
+          "text": "Egress Filtering"
+        },
+        {
+          "key": "D",
+          "text": "Cisco TCP Intercept Passive Watch"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Client Puzzle Defense forces clients to compute expensive cryptographic puzzles during floods, exhausting bot resources while real browsers solve them."
+    },
+    {
+      "id": "mock2-q111",
+      "module": "M08",
+      "stem": "An attacker connects a rogue laptop to a Cisco access port left in `dynamic auto` mode, negotiates an 802.1Q trunk via DTP, and sniffs traffic across every VLAN. Which pair of interface commands prevents this Switch Spoofing attack?",
+      "options": [
+        {
+          "key": "A",
+          "text": "`ip arp inspection vlan 1` and `ip dhcp snooping limit rate 15`"
+        },
+        {
+          "key": "B",
+          "text": "`switchport mode access` and `switchport mode nonegotiate`"
+        },
+        {
+          "key": "C",
+          "text": "`switchport port-security mac-address sticky` and `ip dhcp snooping trust`"
+        },
+        {
+          "key": "D",
+          "text": "`spanning-tree guard root` and `vlan dot1q tag native`"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Locking access ports with `switchport mode access` and disabling DTP via `switchport mode nonegotiate` prevents Switch Spoofing trunk negotiation."
+    },
+    {
+      "id": "mock2-q112",
+      "module": "M01",
+      "stem": "A threat intelligence analyst documents an intrusion: the overarching goal is 'Persistence,' the method is 'Scheduled Task,' and the exact PowerShell `schtasks` command script executed by the group is recorded. Which TTP component does that exact script represent?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Technique"
+        },
+        {
+          "key": "B",
+          "text": "Tactic"
+        },
+        {
+          "key": "C",
+          "text": "Atomic IoC"
+        },
+        {
+          "key": "D",
+          "text": "Procedure"
+        }
+      ],
+      "answer": "D",
+      "explanation": "In TTPs, Tactics define the 'why' (goal), Techniques define the 'how' (method), and Procedures describe the exact step-by-step execution or script."
+    },
+    {
+      "id": "mock2-q113",
+      "module": "M03",
+      "stem": "During an `nmap -sS` half-open scan, a target's open TCP port 443 responds with a `SYN-ACK` packet. What packet does Nmap immediately transmit next to prevent a full connection from being logged?",
+      "options": [
+        {
+          "key": "A",
+          "text": "URG"
+        },
+        {
+          "key": "B",
+          "text": "FIN"
+        },
+        {
+          "key": "C",
+          "text": "RST"
+        },
+        {
+          "key": "D",
+          "text": "ACK"
+        }
+      ],
+      "answer": "C",
+      "explanation": "In a SYN Stealth (`-sS`) scan, Nmap sends `RST` immediately after receiving `SYN-ACK`, tearing down the half-open handshake before `ACK` completes it."
+    },
+    {
+      "id": "mock2-q114",
+      "module": "M06",
+      "stem": "A digital forensics specialist suspects an ordinary-looking 24-bit bitmap image contains LSB-embedded secrets, even though the original clean file is unavailable. Which steganalysis techniques detect this tampering?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Checking Windows Security Event ID 1102"
+        },
+        {
+          "key": "B",
+          "text": "Running `!mona modules` in Immunity Debugger"
+        },
+        {
+          "key": "C",
+          "text": "Executing `dir /R` on the image"
+        },
+        {
+          "key": "D",
+          "text": "Statistical analysis and Chi-Square testing"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Steganalysis uncovers hidden LSB payloads without pristine originals by using statistical analysis and Chi-Square testing."
+    },
+    {
+      "id": "mock2-q115",
+      "module": "M02",
+      "stem": "In the Snort rule `alert tcp any any -> 10.199.10.3 21 (msg:\"FTP on the network!\"; sid:1000010;)`, what is the structural role of the parenthesized portion `(msg:\"FTP on the network!\"; sid:1000010;)`?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Packet Logger Directive"
+        },
+        {
+          "key": "B",
+          "text": "Rule Options"
+        },
+        {
+          "key": "C",
+          "text": "Transform Graph"
+        },
+        {
+          "key": "D",
+          "text": "Rule Header"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Snort rules consist of a Rule Header (action, protocol, IPs/ports, direction) followed by Rule Options inside parentheses (`msg`, `sid`, patterns)."
+    },
+    {
+      "id": "mock2-q116",
+      "module": "M19",
+      "stem": "According to the NIST Cloud Reference Architecture, which of the five cloud actors provides physical network connectivity and telecommunications transport between consumers and providers?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Cloud Broker"
+        },
+        {
+          "key": "B",
+          "text": "Cloud Carrier"
+        },
+        {
+          "key": "C",
+          "text": "Cloud Service Provider"
+        },
+        {
+          "key": "D",
+          "text": "Cloud Auditor"
+        }
+      ],
+      "answer": "B",
+      "explanation": "The Cloud Carrier provides network connectivity and transport lines between Cloud Consumers and Cloud Providers."
+    },
+    {
+      "id": "mock2-q117",
+      "module": "M15",
+      "stem": "Why does an attacker submit `%2527` instead of `%27` inside a SQL injection URL parameter when attacking a site behind an inspection filter?",
+      "options": [
+        {
+          "key": "A",
+          "text": "`%2527` acts as a null byte terminator cutting off trailing `AND` clauses"
+        },
+        {
+          "key": "B",
+          "text": "`%2527` converts the query into an Out-of-Band Oracle `UTL_HTTP` callback"
+        },
+        {
+          "key": "C",
+          "text": "Double-URL encoding bypasses filters that decode input only once before the backend decodes it a second time into a single quote"
+        },
+        {
+          "key": "D",
+          "text": "`%2527` replaces whitespace inside `SELECT/**/FROM` statements"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Double-URL encoding (`%2527` -> `%27` -> `'`) slips past single-pass inspection filters before backend double-decoding restores the single quote."
+    },
+    {
+      "id": "mock2-q118",
+      "module": "M03",
+      "stem": "An analyst examines a `.pcap` trace collected passively off a network tap to identify client operating systems from default TTL values and TCP window sizes without transmitting any packets. What is this technique?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Banner grabbing"
+        },
+        {
+          "key": "B",
+          "text": "Active OS fingerprinting"
+        },
+        {
+          "key": "C",
+          "text": "Passive OS fingerprinting"
+        },
+        {
+          "key": "D",
+          "text": "Firewalking"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Passive OS fingerprinting infers operating systems by observing TCP/IP header fields in sniffed traffic without sending probes."
+    },
+    {
+      "id": "mock2-q119",
+      "module": "M18",
+      "stem": "An OT penetration tester needs a network protocol fuzzer built specifically to send malformed frames to crash industrial Modbus, BACnet, and IPP implementations. Which tool matches?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Firmwalker"
+        },
+        {
+          "key": "B",
+          "text": "JTAGULATOR"
+        },
+        {
+          "key": "C",
+          "text": "Fuzzowski"
+        },
+        {
+          "key": "D",
+          "text": "NetworkMiner"
+        }
+      ],
+      "answer": "C",
+      "explanation": "`Fuzzowski` is a protocol fuzzer engineered to send malformed packets against industrial protocols like Modbus, BACnet, and IPP."
+    },
+    {
+      "id": "mock2-q120",
+      "module": "M11",
+      "stem": "To neutralize `sslstrip` downgrade attacks that force users from HTTPS back onto cleartext HTTP, which HTTP response header instructs browsers to communicate strictly over HTTPS?",
+      "options": [
+        {
+          "key": "A",
+          "text": "HttpOnly"
+        },
+        {
+          "key": "B",
+          "text": "HTTP Strict Transport Security (HSTS)"
+        },
+        {
+          "key": "C",
+          "text": "X-Forwarded-For"
+        },
+        {
+          "key": "D",
+          "text": "SameSite=Strict"
+        }
+      ],
+      "answer": "B",
+      "explanation": "HSTS compels browsers to enforce HTTPS-only connections, neutralizing `sslstrip` HTTP downgrade attacks."
+    },
+    {
+      "id": "mock2-q121",
+      "module": "M18",
+      "stem": "Which destructive electrical-substation malware strain directly targets grid equipment by speaking native substation protocols including IEC 60870-5-104, IEC 61850, and OPC DA?",
+      "options": [
+        {
+          "key": "A",
+          "text": "FuxNet"
+        },
+        {
+          "key": "B",
+          "text": "INDUSTROYER.V2"
+        },
+        {
+          "key": "C",
+          "text": "Mirai"
+        },
+        {
+          "key": "D",
+          "text": "PyLoose"
+        }
+      ],
+      "answer": "B",
+      "explanation": "INDUSTROYER.V2 disrupts electrical substations directly over IEC 60870-5-104, IEC 61850, and OPC DA (unlike FuxNet's NAND flash bricking)."
+    },
+    {
+      "id": "mock2-q122",
+      "module": "M11",
+      "stem": "Which utility allows security analysts to verify whether a web server has vulnerable SSL/TLS or SPDY `DEFLATE` compression enabled, exposing encrypted cookies to a CRIME attack?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Hetty"
+        },
+        {
+          "key": "B",
+          "text": "Colasoft Packet Builder"
+        },
+        {
+          "key": "C",
+          "text": "Rubeus"
+        },
+        {
+          "key": "D",
+          "text": "CrimeCheck"
+        }
+      ],
+      "answer": "D",
+      "explanation": "CrimeCheck verifies whether target servers support vulnerable SSL/TLS/SPDY compression exploited by CRIME attacks."
+    },
+    {
+      "id": "mock2-q123",
+      "module": "M05",
+      "stem": "Which vulnerability assessment approach executes a rigid, pre-selected checklist chosen by the administrator upfront and never alters its test path based on live services discovered during the scan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Anomaly-based AI assessment"
+        },
+        {
+          "key": "B",
+          "text": "Depth fuzzing assessment"
+        },
+        {
+          "key": "C",
+          "text": "Tree-based assessment"
+        },
+        {
+          "key": "D",
+          "text": "Inference-based assessment"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Tree-based assessment follows fixed, administrator-selected paths without adapting dynamically to discovered ports or services like Inference-based scans."
+    },
+    {
+      "id": "mock2-q124",
+      "module": "M14",
+      "stem": "Which high-speed command-line scanner enumerates hidden REST API endpoints using wordlists compiled from real-world API route datasets?",
+      "options": [
+        {
+          "key": "A",
+          "text": "CeWL"
+        },
+        {
+          "key": "B",
+          "text": "Kiterunner (`kr scan`)"
+        },
+        {
+          "key": "C",
+          "text": "Load Balancing Detector (`lbd`)"
+        },
+        {
+          "key": "D",
+          "text": "WAFW00F"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Kiterunner (`kr scan <url> -w <wordlist>`) discovers hidden API endpoints rapidly using real-world route wordlists."
+    },
+    {
+      "id": "mock2-q125",
+      "module": "M16",
+      "stem": "Which cryptographic suite does WPA3-Enterprise enforce over WPA2's 128-bit AES-CCMP to protect high-security corporate wireless deployments?",
+      "options": [
+        {
+          "key": "A",
+          "text": "GCMP-256 encryption, HMAC-SHA-384 key derivation, and 384-bit ECDH/ECDSA"
+        },
+        {
+          "key": "B",
+          "text": "104-bit WEP keys with 24-bit IVs and CRC-32"
+        },
+        {
+          "key": "C",
+          "text": "LEAP authentication with MS-CHAPv2 hashes"
+        },
+        {
+          "key": "D",
+          "text": "RC4-TKIP encryption with 48-bit IVs and 64-bit Michael MIC"
+        }
+      ],
+      "answer": "A",
+      "explanation": "WPA3-Enterprise upgrades encryption to 256-bit AES-GCMP (`GCMP-256`), HMAC-SHA-384, and 384-bit elliptic-curve cryptography."
+    }
+  ]
+}

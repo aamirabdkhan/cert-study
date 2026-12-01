@@ -158,3 +158,27 @@ test('pullVault falls back to default _site.json when site.json is schema-malfor
   const site = JSON.parse(fs.readFileSync(path.join(out, '_site.json'), 'utf8'));
   assert.deepEqual(site, { version: 1, sections: [] });
 });
+
+test('pullVault emits a roadmap index from the published plan note', async () => {
+  const v = fs.mkdtempSync(path.join(os.tmpdir(), 'vault-roadmap-'));
+  const plan = '03 - Certifications/CEH v13/Plan';
+  fs.mkdirSync(path.join(v, '.publish'), { recursive: true });
+  fs.mkdirSync(path.join(v, plan), { recursive: true });
+  fs.writeFileSync(path.join(v, '.publish/manifest.json'), JSON.stringify({ version: 1, published: [plan], excluded: [] }));
+  fs.writeFileSync(path.join(v, plan, 'CEH v13 — 45-Day Roadmap.md'), `Start = Tue 01 Dec 2026\n\n| Day | Date | Focus | Type |\n|---|---|---|---|\n| 1 | Tue 01 Dec | M01 Introduction | teach |\n| 7 | Mon 07 Dec | **Practice Exam #1** | practice |`);
+  const out = tmpOut();
+  await pullVault({ vaultDir: v, outDir: out });
+  const roadmap = JSON.parse(fs.readFileSync(path.join(out, '_roadmap.json'), 'utf8'));
+  assert.equal(roadmap.startDate, '2026-12-01');
+  assert.deepEqual(roadmap.days[0], { day: 1, date: 'Tue 01 Dec', focus: 'M01 Introduction', type: 'teach', moduleId: 'm01' });
+  assert.equal(roadmap.days[1].examRef, 'day7');
+});
+
+test('pullVault emits the empty roadmap default when no published roadmap exists', async () => {
+  const v = fs.mkdtempSync(path.join(os.tmpdir(), 'vault-no-roadmap-'));
+  fs.mkdirSync(path.join(v, '.publish'), { recursive: true });
+  fs.writeFileSync(path.join(v, '.publish/manifest.json'), JSON.stringify({ version: 1, published: [], excluded: [] }));
+  const out = tmpOut();
+  await pullVault({ vaultDir: v, outDir: out });
+  assert.deepEqual(JSON.parse(fs.readFileSync(path.join(out, '_roadmap.json'), 'utf8')), { version: 1, startDate: '', days: [] });
+});

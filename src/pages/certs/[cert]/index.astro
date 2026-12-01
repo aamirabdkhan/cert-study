@@ -1,19 +1,20 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import Nav from '../../../components/Nav.astro';
-import ModuleBoard from '../../../components/study/ModuleBoard.astro';
-import { readStudyIndex } from '../../../lib/study/load.ts';
+import Roadmap from '../../../components/study/Roadmap.astro';
+import { readRoadmap, readStudyIndex } from '../../../lib/study/load.ts';
 
 export const prerender = true;
 
 export async function getStaticPaths() {
   const index = readStudyIndex();
-  return index.cert ? [{ params: { cert: index.cert }, props: { index } }] : [];
+  const roadmap = readRoadmap();
+  return index.cert ? [{ params: { cert: index.cert }, props: { index, roadmap } }] : [];
 }
 
-const { index } = Astro.props;
+const { index, roadmap } = Astro.props;
 ---
-<Base title={`${index.cert.toUpperCase()} study board`} description="Module-by-module study board.">
+<Base title={`${index.cert.toUpperCase()} roadmap`} description="Your day-by-day certification study roadmap.">
   <Nav slot="nav" />
-  <ModuleBoard index={index} />
+  <Roadmap cert={index.cert} roadmap={roadmap} />
 </Base>

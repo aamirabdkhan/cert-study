@@ -1,0 +1,38 @@
+---
+import type { RoadmapIndex } from '../../lib/study/roadmap.ts';
+import { RoadmapToday } from './RoadmapToday.tsx';
+
+interface Props { cert: string; roadmap: RoadmapIndex; }
+const { cert, roadmap } = Astro.props;
+---
+
+<section class="roadmap" aria-labelledby="roadmap-title">
+  <header class="roadmap-head">
+    <p class="lbl">{cert.toUpperCase()} · 31-day sprint</p>
+    <h1 id="roadmap-title">Roadmap</h1>
+    <p>One day, one clear next move. Daily review stays in the loop.</p>
+  </header>
+  {roadmap.days.length ? (
+    <RoadmapToday client:load cert={cert} roadmap={roadmap} />
+  ) : (
+    <p class="empty mono">Roadmap unavailable. Pull the published vault plan, then rebuild.</p>
+  )}
+</section>
+
+<style>
+  .roadmap-head { padding: var(--s4) 0 var(--s5); border-bottom: .5px solid var(--line); }
+  h1 { margin: var(--s2) 0; }
+  .roadmap-head p:last-child, .empty { margin: 0; color: var(--mut); }
+  .empty { padding: var(--s5) 0; border-bottom: .5px solid var(--line); }
+</style>
+<style is:global>
+  .sprint-meta { display: flex; justify-content: space-between; gap: var(--s3); padding: var(--s4) 0 var(--s2); color: var(--mut); font-size: .68rem; }
+  .today { color: var(--fg); }.today i { display: inline-block; width: 6px; height: 6px; margin: 0 6px 1px 0; border-radius: 50%; background: var(--accent); }
+  .progress { height: 2px; background: var(--line); }.progress span { display: block; height: 100%; background: var(--accent); transition: width .18s ease; }
+  .roadmap-list { padding: 0; margin: 0; list-style: none; }.roadmap-day { position: relative; padding: var(--s4) 0; border-bottom: .5px solid var(--line); }
+  .roadmap-day.is-today { margin-inline: calc(-1 * var(--s3)); padding-inline: var(--s3); border-left: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 4%, transparent); }
+  .day-main { display: grid; grid-template-columns: 2.5ch minmax(0, 1fr) auto; gap: var(--s3); }.day-number, .type, .day-count { font-size: .66rem; color: var(--mut); }.day-number { padding-top: 2px; }.type { align-self: center; text-transform: uppercase; letter-spacing: .08em; }
+  .date { margin: 0 0 2px; font-size: .58rem; }.focus { display: block; margin: 0; font-family: var(--font-display); font-weight: 650; line-height: 1.3; text-decoration: none; }.focus:hover { text-decoration: underline; }
+  .day-tasks { display: grid; gap: 4px; padding: var(--s3) 0 0 calc(2.5ch + var(--s3)); margin: 0; list-style: none; }.day-tasks label { display: flex; gap: var(--s2); align-items: start; color: var(--mut); font: .72rem var(--font-mono); }.day-tasks input { accent-color: var(--accent); margin: 3px 0 0; }.day-tasks input:checked + span { text-decoration: line-through; color: var(--dim); }.day-tasks a { color: inherit; }.day-count { position: absolute; right: 0; bottom: var(--s4); }
+  @media (max-width: 420px) { .day-main { gap: var(--s2); grid-template-columns: 2.25ch minmax(0, 1fr) auto; }.type { font-size: .58rem; }.day-tasks { padding-left: calc(2.25ch + var(--s2)); } }
+</style>

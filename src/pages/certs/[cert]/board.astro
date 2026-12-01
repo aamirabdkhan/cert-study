@@ -1,0 +1,17 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Nav from '../../../components/Nav.astro';
+import ModuleBoard from '../../../components/study/ModuleBoard.astro';
+import { readStudyIndex } from '../../../lib/study/load.ts';
+
+export const prerender = true;
+export async function getStaticPaths() {
+  const index = readStudyIndex();
+  return index.cert ? [{ params: { cert: index.cert }, props: { index } }] : [];
+}
+const { index } = Astro.props;
+---
+<Base title={`${index.cert.toUpperCase()} study board`} description="Module-by-module study board.">
+  <Nav slot="nav" />
+  <ModuleBoard index={index} />
+</Base>

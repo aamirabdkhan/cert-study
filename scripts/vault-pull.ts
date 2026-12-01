@@ -14,6 +14,7 @@ import { resolveVaultDir } from '../src/lib/vault/fetch.ts';
 import { vaultNoteToRoute } from '../src/lib/vault/route.ts';
 import { parseAnkiTsv } from '../src/lib/study/deck.ts';
 import { buildStudyIndex, type BuildModuleInput } from '../src/lib/study/index-build.ts';
+import { emptyRoadmap, parseRoadmap } from '../src/lib/study/roadmap.ts';
 import { sectionIdForDeckFile } from '../src/lib/study/sections.ts';
 import { buildQuizIndex } from '../src/lib/quiz.ts';
 
@@ -168,6 +169,17 @@ export async function pullVault(opts: { vaultDir: string; outDir: string }): Pro
   // SF1 keeps old hub loaders until SF2; this normalized index is new source for study pages.
   const study = buildStudyIndex({ cert: 'ceh', modules: studyModules(vaultDir, all, notes, manifest) });
   fs.writeFileSync(path.join(outDir, '_study.json'), JSON.stringify(study, null, 2) + '\n');
+
+  const roadmapNote = notes.find((note) => /(?:^|\/)Plan\/[^/]*Roadmap[^/]*\.md$/i.test(note));
+  let roadmap = emptyRoadmap();
+  if (roadmapNote) {
+    try {
+      roadmap = parseRoadmap(fs.readFileSync(path.join(vaultDir, roadmapNote), 'utf8'));
+    } catch {
+      roadmap = emptyRoadmap();
+    }
+  }
+  fs.writeFileSync(path.join(outDir, '_roadmap.json'), JSON.stringify(roadmap, null, 2) + '\n');
 
   return { written, attachments: [...attachments], neutralized, siteConfigWritten: true };
 }
