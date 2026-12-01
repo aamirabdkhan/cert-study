@@ -93,7 +93,12 @@ export async function savePublish(
   let manifest: Manifest;
   let site: SiteConfig | null = null;
   try {
-    manifest = loadManifest(body?.manifest);
+    // The client sends an already-normalized Manifest ({published, excluded},
+    // no version). loadManifest's version gate is for the untrusted on-disk
+    // file, so stamp version:1 before validating the array shapes.
+    const rawM = body?.manifest;
+    if (typeof rawM !== 'object' || rawM === null) throw new Error('manifest: not an object');
+    manifest = loadManifest({ version: 1, ...(rawM as Record<string, unknown>) });
     if (body?.site !== undefined) site = loadSiteConfig(body.site);
   } catch (err) {
     return { error: err instanceof Error ? err.message : 'invalid body', status: 400 };

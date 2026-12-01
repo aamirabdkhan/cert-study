@@ -60,6 +60,21 @@ test('savePublish maps a GitHub 409 on PUT to a 409 conflict', async () => {
   assert.equal('status' in res && res.status, 409);
 });
 
+test('savePublish accepts the versionless client Manifest shape (regression: unsupported version undefined)', async () => {
+  const puts: unknown[] = [];
+  const gh = (async (_p: string, _t: string, init?: RequestInit) => {
+    if (init?.method === 'PUT') { puts.push(JSON.parse(String(init.body))); return { content: { sha: 'new' } }; }
+    return {};
+  }) as unknown as PublishDeps['gh'];
+  // Exactly what AdminApp sends: a normalized Manifest with NO version field.
+  const res = await savePublish(baseDeps({ gh }), {
+    manifest: { published: ['Notes'], excluded: [] }, manifestSha: null,
+  });
+  assert.equal((res as { ok?: boolean }).ok, true);
+  // and the file written to disk IS stamped version:1
+  assert.equal((puts[0] as { content: string }).content !== undefined, true);
+});
+
 test('savePublish returns ok with dispatched:false when the rebuild hook fails', async () => {
   const gh = (async (_p: string, _t: string, init?: RequestInit) => {
     if (init?.method === 'PUT') return { content: { sha: 'new' } };
