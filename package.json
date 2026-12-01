@@ -5,7 +5,8 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "node --import tsx scripts/vault-pull.ts && astro build",
+    "vault:pull": "node --import tsx scripts/vault-pull.ts",
     "preview": "astro preview",
     "test": "node --import tsx --test \"src/**/*.test.ts\"",
     "ingest": "node --import tsx scripts/ingest.ts"

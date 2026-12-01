@@ -1,0 +1,47 @@
+import { test } from 'node:test';
+import assert from 'node:assert';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { pullVault } from './vault-pull.ts';
+
+const FIXTURE = path.resolve('src/test/fixtures/vault');
+const tmpOut = () => fs.mkdtempSync(path.join(os.tmpdir(), 'vault-out-'));
+
+test('pullVault writes published notes and omits excluded ones', async () => {
+  const out = tmpOut();
+  const res = await pullVault({ vaultDir: FIXTURE, outDir: out });
+  assert.ok(fs.existsSync(path.join(out, 'Notes/a.md')), 'published Notes/a.md written');
+  assert.ok(!fs.existsSync(path.join(out, 'Notes/sub/b.md')), 'excluded Notes/sub/b.md omitted');
+  assert.ok(res.written.includes('Notes/a.md'));
+  assert.ok(!res.written.includes('Notes/sub/b.md'));
+});
+
+test('pullVault copies an attachment referenced by a published note', async () => {
+  const out = tmpOut();
+  const res = await pullVault({ vaultDir: FIXTURE, outDir: out });
+  // Notes/a.md embeds pic.png → img/pic.png should be copied
+  assert.ok(res.attachments.includes('img/pic.png'));
+  assert.ok(fs.existsSync(path.join(out, 'img/pic.png')));
+});
+
+test('pullVault throws on a missing manifest', async () => {
+  const bare = fs.mkdtempSync(path.join(os.tmpdir(), 'vault-bare-'));
+  fs.mkdirSync(path.join(bare, 'Notes'), { recursive: true });
+  fs.writeFileSync(path.join(bare, 'Notes/x.md'), '# X');
+  await assert.rejects(() => pullVault({ vaultDir: bare, outDir: tmpOut() }), /manifest/i);
+});
+
+test('pullVault completes when a published note references a missing embed', async () => {
+  const v = fs.mkdtempSync(path.join(os.tmpdir(), 'vault-miss-'));
+  fs.mkdirSync(path.join(v, '.publish'), { recursive: true });
+  fs.writeFileSync(
+    path.join(v, '.publish/manifest.json'),
+    JSON.stringify({ version: 1, published: ['note.md'], excluded: [] }),
+  );
+  fs.writeFileSync(path.join(v, 'note.md'), '# Note\n\n![[missing.png]]\n');
+  const out = tmpOut();
+  const res = await pullVault({ vaultDir: v, outDir: out });
+  assert.ok(res.written.includes('note.md'));
+  assert.ok(fs.existsSync(path.join(out, 'note.md')));
+});
