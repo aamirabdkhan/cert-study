@@ -80,3 +80,26 @@ test('a link to an unpublished note is neutralized despite a published note shar
   assert.ok(!body.includes('[['), 'link to private note must be neutralized, not survive');
   assert.ok(res.neutralized >= 1);
 });
+
+test('pullVault writes _site.json from the vault .publish/site.json', async () => {
+  const v = fs.mkdtempSync(path.join(os.tmpdir(), 'vault-site-'));
+  fs.mkdirSync(path.join(v, '.publish'), { recursive: true });
+  fs.writeFileSync(path.join(v, '.publish/manifest.json'), JSON.stringify({ version: 1, published: ['n.md'], excluded: [] }));
+  fs.writeFileSync(path.join(v, '.publish/site.json'), JSON.stringify({ version: 1, sections: [{ id: 's', title: 'S', children: [] }] }));
+  fs.writeFileSync(path.join(v, 'n.md'), '# N');
+  const out = tmpOut();
+  const res = await pullVault({ vaultDir: v, outDir: out });
+  assert.equal(res.siteConfigWritten, true);
+  const site = JSON.parse(fs.readFileSync(path.join(out, '_site.json'), 'utf8'));
+  assert.equal(site.sections[0].title, 'S');
+});
+
+test('pullVault writes an empty default _site.json when none exists', async () => {
+  const v = fs.mkdtempSync(path.join(os.tmpdir(), 'vault-nosite-'));
+  fs.mkdirSync(path.join(v, '.publish'), { recursive: true });
+  fs.writeFileSync(path.join(v, '.publish/manifest.json'), JSON.stringify({ version: 1, published: [], excluded: [] }));
+  const out = tmpOut();
+  await pullVault({ vaultDir: v, outDir: out });
+  const site = JSON.parse(fs.readFileSync(path.join(out, '_site.json'), 'utf8'));
+  assert.deepEqual(site, { version: 1, sections: [] });
+});

@@ -8,6 +8,7 @@ import path from 'node:path';
 import { loadManifest, resolvePublishState, isHardBlocked } from '../src/lib/vault/resolve.ts';
 import { walkVault, isEligibleNote, isAttachment, findEmbeds } from '../src/lib/vault/scan.ts';
 import { neutralizeLinks } from '../src/lib/vault/links.ts';
+import { loadSiteConfig } from '../src/lib/vault/sections.ts';
 import { transformNote } from '../src/lib/vault/transform.ts';
 import { resolveVaultDir } from '../src/lib/vault/fetch.ts';
 
@@ -15,6 +16,7 @@ export interface PullResult {
   written: string[];
   attachments: string[];
   neutralized: number;
+  siteConfigWritten: boolean;
 }
 
 export async function pullVault(opts: { vaultDir: string; outDir: string }): Promise<PullResult> {
@@ -94,7 +96,17 @@ export async function pullVault(opts: { vaultDir: string; outDir: string }): Pro
     fs.copyFileSync(src, dest);
   }
 
-  return { written, attachments: [...attachments], neutralized };
+  // Emit the site structure (sections) for the build to read. Missing or
+  // malformed → the normalized empty default, so the build never breaks.
+  let siteRaw: unknown;
+  const sitePath = path.join(vaultDir, '.publish/site.json');
+  if (fs.existsSync(sitePath)) {
+    try { siteRaw = JSON.parse(fs.readFileSync(sitePath, 'utf8')); } catch { siteRaw = undefined; }
+  }
+  const siteConfig = loadSiteConfig(siteRaw);
+  fs.writeFileSync(path.join(outDir, '_site.json'), JSON.stringify(siteConfig, null, 2) + '\n');
+
+  return { written, attachments: [...attachments], neutralized, siteConfigWritten: true };
 }
 
 // CLI: resolve the vault (GitHub tarball or fixture), then pull into the content dir.
