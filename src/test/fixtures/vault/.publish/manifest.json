@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "published": ["Notes"],
+  "excluded": ["Notes/sub"]
+}
