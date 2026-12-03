@@ -87,21 +87,21 @@ const { questions, title = 'Quiz', quiz, storageKey = 'cert-study:quiz' } = Astr
 
 <style>
   .quiz { max-width: 760px; margin: 0 auto; }
-  .head { display: flex; gap: var(--s4); align-items: start; justify-content: space-between; padding-bottom: var(--s4); border-bottom: 1px solid var(--line); }
+  .head { display: flex; gap: var(--s4); align-items: start; justify-content: space-between; padding: var(--s5) 0 var(--s4); border-bottom: .5px solid var(--line); }
   h1 { margin: var(--s2) 0 0; }
   .name, .count { margin: var(--s2) 0 0; color: var(--mut); font-size: .78rem; }
   .count { white-space: nowrap; }
   form { margin-top: var(--s5); }
-  fieldset { min-width: 0; margin: 0; padding: var(--s5) 0; border: 0; border-bottom: 1px solid var(--line); }
-  legend { max-width: 100%; padding: 0; font-family: var(--font-display); font-weight: 650; line-height: 1.35; overflow-wrap: anywhere; }
+  fieldset { min-width: 0; margin: 0; padding: var(--s5) 0; border: 0; border-bottom: .5px solid var(--line); }
+  legend { max-width: 100%; padding: 0; font-family: var(--font-display); font-weight: 700; line-height: 1.25; overflow-wrap: anywhere; }
   legend .mono { color: var(--mut); font-size: .78rem; }
   .options { display: grid; gap: var(--s2); margin-top: var(--s4); }
-  label { min-height: 44px; display: flex; align-items: center; gap: var(--s3); padding: var(--s2) var(--s3); border: 1px solid var(--line); border-radius: var(--radius); cursor: pointer; overflow-wrap: anywhere; }
+  label { min-height: 44px; display: flex; align-items: center; gap: var(--s3); padding: var(--s2) var(--s3); border: .5px solid var(--line); border-radius: var(--radius); cursor: pointer; overflow-wrap: anywhere; }
   label:has(input:checked) { border-color: var(--accent-2); background: var(--surface); }
   input { width: 1.1rem; height: 1.1rem; flex: 0 0 auto; accent-color: var(--accent-2); }
   .feedback { margin: var(--s3) 0 0; padding: var(--s3); color: var(--mut); border-left: 3px solid var(--accent-2); background: var(--surface); overflow-wrap: anywhere; }
-  .submit { min-height: 44px; margin-top: var(--s5); padding: var(--s2) var(--s4); color: var(--fg); background: transparent; border: 1px solid var(--fg); border-radius: var(--radius); font: 600 .9rem var(--font-sans); cursor: pointer; }
+  .submit { min-height: 44px; margin-top: var(--s5); padding: var(--s2) var(--s4); color: var(--fg); background: transparent; border: 1px solid var(--accent); border-radius: var(--radius); font: 700 .9rem var(--font-sans); cursor: pointer; }
   .submit:disabled { color: var(--mut); border-color: var(--line); cursor: default; }
   .result { margin: var(--s4) 0 0; color: var(--fg); font-size: .85rem; }
-  .empty { margin: var(--s5) 0; padding: var(--s5); color: var(--mut); border: 1px dashed var(--line); background-image: radial-gradient(var(--line) 1px, transparent 1px); background-size: 14px 14px; }
+  .empty { margin: var(--s5) 0; padding: var(--s5) 0; color: var(--mut); border-bottom: .5px solid var(--line); }
 </style>

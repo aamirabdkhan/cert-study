@@ -7,12 +7,12 @@ body {
   color: var(--fg);
   font-family: var(--font-sans);
   font-size: 16px;
-  line-height: 1.6;
+  line-height: 1.68;
   -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
-h1 { font-size: clamp(1.9rem, 5vw, 2.6rem); }
+h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.03em; line-height: 1.04; }
+h1 { font-size: clamp(2.1rem, 5vw, 2.85rem); }
 h2 { font-size: 1.5rem; margin-top: var(--s7); }
 h3 { font-size: 1.2rem; margin-top: var(--s6); }
 
@@ -20,13 +20,13 @@ a { color: inherit; text-decoration: underline; text-underline-offset: 2px; text
 a:hover { text-decoration-color: var(--fg); }
 
 .mono { font-family: var(--font-mono); }
-.lbl { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--mut); }
+.lbl { font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mut); }
 
 /* hairline rules, not cards */
 hr, .rule { border: 0; height: 1px; background: var(--line); margin: var(--s5) 0; }
 
 /* the one accent — punctuation only */
-.live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); display: inline-block; box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 16%, transparent); }
+.live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); display: inline-block; }
 .broken-link { color: var(--accent); text-decoration: line-through; text-decoration-thickness: 1px; cursor: not-allowed; }
 
 /* layout */
@@ -54,7 +54,7 @@ pre.astro-code code, pre[class*="shiki"] code { white-space: pre-wrap; }
 article img { max-width: 100%; height: auto; border-radius: var(--radius); cursor: zoom-in; }
 
 /* --- note reading (mobile-first legibility) --- */
-article { font-size: 1.02rem; line-height: 1.72; }
+article { font-size: 1.02rem; line-height: 1.76; }
 article > * + * { margin-top: var(--s4); }
 /* Note-only hierarchy: strongest ink → vermillion → calm annotation → muted labels. */
 article h1 { color: var(--note-heading-h1); }
