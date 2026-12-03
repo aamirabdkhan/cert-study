@@ -1,4 +1,5 @@
 import { buildBacklinkIndex } from './wikilinks.ts';
+import type { StudyIndex } from './study/index-build.ts';
 
 export interface NoteEntry {
   slug: string;
@@ -20,4 +21,11 @@ export function notePageProps(slug: string, notes: NoteEntry[]): NotePageProps |
     title: bySlug.get(s)?.data.title ?? s,
   }));
   return { entry, backlinks };
+}
+
+export function studyRunBackLink(noteRoute: string, index: Pick<StudyIndex, 'cert' | 'modules'>): { href: string; label: string } {
+  const module = index.modules.find((entry) => entry.noteRoute === noteRoute);
+  return module
+    ? { href: `/certs/${index.cert}/${module.id}`, label: `Back to ${module.code} study run` }
+    : { href: `/certs/${index.cert}/board`, label: `Back to ${index.cert.toUpperCase()} board` };
 }

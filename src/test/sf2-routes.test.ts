@@ -42,7 +42,13 @@ test('study routes expose section quizzes and aggregate review', () => {
   assert.ok(existsSync(path.resolve('src/pages/certs/[cert]/review.astro')));
   assert.ok(readFileSync(path.resolve('src/components/study/StudyRun.astro'), 'utf8').includes('/${cert}/${module.id}/${section.id}/quiz'));
   assert.match(readFileSync(path.resolve('src/components/Nav.astro'), 'utf8'), /\/review/);
-  assert.match(readFileSync(path.resolve('src/components/study/StudyRun.astro'), 'utf8'), /\/recall/);
-  assert.match(readFileSync(path.resolve('src/components/study/StudyRun.astro'), 'utf8'), /\/misses/);
-  assert.match(readFileSync(path.resolve('src/components/study/StudyRun.astro'), 'utf8'), /\/exam/);
+  const studyRun = readFileSync(path.resolve('src/components/study/StudyRun.astro'), 'utf8');
+  assert.match(studyRun, /module\.recall/);
+  assert.match(studyRun, /module\.misses/);
+  assert.match(studyRun, /module\.exam/);
+  assert.ok(studyRun.includes('/${cert}/${module.id}/recall'));
+  assert.ok(studyRun.includes('/${cert}/${module.id}/misses'));
+  assert.ok(existsSync(path.resolve('src/pages/certs/[cert]/[module]/recall.astro')));
+  assert.ok(existsSync(path.resolve('src/pages/certs/[cert]/[module]/misses.astro')));
+  assert.match(readFileSync(path.resolve('src/components/MissReview.astro'), 'utf8'), /No misses logged yet/);
 });

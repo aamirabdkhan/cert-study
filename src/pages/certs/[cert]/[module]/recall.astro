@@ -1,0 +1,18 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import Nav from '../../../../components/Nav.astro';
+import RecallDrill from '../../../../components/RecallDrill.astro';
+import { loadCert } from '../../../../lib/certs.ts';
+import { loadRecallSheets } from '../../../../lib/recall.ts';
+import { readStudyIndex } from '../../../../lib/study/load.ts';
+
+export const prerender = true;
+export async function getStaticPaths() {
+  const index = readStudyIndex();
+  return index.modules.map((module) => ({ params: { cert: index.cert, module: module.id }, props: { module } }));
+}
+const { cert, module } = Astro.params;
+const manifest = loadCert(cert!);
+const sheets = loadRecallSheets(cert!, module!);
+---
+<Base title={`${manifest.code} ${module?.toUpperCase()} recall`} description={`Module recall drill for ${manifest.title}.`}><Nav slot="nav" /><RecallDrill sheets={sheets} certId={cert!} certCode={manifest.code} certTitle={manifest.title} storageKey={`cert-study:recall:${cert}:${module}`} backHref={`/certs/${cert}/${module}`} /></Base>

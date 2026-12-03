@@ -1,5 +1,6 @@
 import { basename, extname } from 'node:path';
 import { slugify } from './notes.ts';
+import { canonicalModuleId, moduleIdFromContent } from './study/module-id.ts';
 
 export interface RecallPrompt {
   n: number;
@@ -217,12 +218,14 @@ function extractTrapWarnings(body: string): string[] {
 export function buildRecallSheets(
   files: Record<string, string>,
   certId: string,
+  moduleId?: string,
 ): RecallSheet[] {
   const sheets: RecallSheet[] = [];
 
   for (const [path, markdown] of Object.entries(files)) {
     const match = path.match(/\/certs\/([^/]+)\/(?:.*\/)?([^/]+\.md)$/);
     if (match?.[1] !== certId) continue;
+    if (moduleId && moduleIdFromContent(path, markdown) !== canonicalModuleId(moduleId)) continue;
 
     const prompts = parseRecallSheet(markdown);
     if (prompts.length === 0) continue;

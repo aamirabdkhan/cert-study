@@ -7,6 +7,7 @@ interface Props {
   certCode: string;
   certTitle: string;
   title?: string;
+  backHref?: string;
 }
 
 const {
@@ -15,6 +16,7 @@ const {
   certCode,
   certTitle,
   title = 'Miss-Log Review',
+  backHref = `/certs/${certId}`,
 } = Astro.props;
 
 const trapCounts = new Map<string, number>();
@@ -32,7 +34,7 @@ const traps = [...trapCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].local
 >
   <header class="head">
     <div class="head-left">
-      <a class="back lbl" href={`/certs/${certId}`}>← {certCode}</a>
+      <a class="back lbl" href={backHref}>← {certCode}</a>
       <p class="lbl kind">Study · Miss-Log</p>
       <h1>{title}</h1>
       <p class="sub mono">{certTitle} · {cards.length} active {cards.length === 1 ? 'miss' : 'misses'}</p>
@@ -46,8 +48,8 @@ const traps = [...trapCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].local
 
   {cards.length === 0 ? (
     <div class="empty">
-      <p>No active misses logged yet.</p>
-      <a class="back-link mono" href={`/certs/${certId}`}>← Back to {certCode}</a>
+      <p>No misses logged yet.</p>
+      <a class="back-link mono" href={backHref}>← Back to {certCode}</a>
     </div>
   ) : (
     <>

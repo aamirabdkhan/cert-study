@@ -17,6 +17,60 @@ import { buildStudyIndex, type BuildModuleInput } from '../src/lib/study/index-b
 import { emptyRoadmap, parseRoadmap } from '../src/lib/study/roadmap.ts';
 import { sectionIdForDeckFile } from '../src/lib/study/sections.ts';
 import { buildQuizIndex } from '../src/lib/quiz.ts';
+import { moduleIdFromContent } from '../src/lib/study/module-id.ts';
+
+function contentSlug(file: string): string {
+  return path.posix.basename(file, path.posix.extname(file)).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+function filesUnder(root: string): string[] {
+  if (!fs.existsSync(root)) return [];
+  const out: string[] = [];
+  const walk = (dir: string) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) walk(full);
+      else out.push(full);
+    }
+  };
+  walk(root);
+  return out;
+}
+
+function assignModuleTools(modules: BuildModuleInput[], certDir: string): BuildModuleInput[] {
+  const byDay = new Map(modules.map((module) => [module.day, module.id]));
+  const owned = (file: string, text: string) => moduleIdFromContent(file, text, byDay);
+  const recallByModule = new Map<string, { slug: string }>();
+  const misses = new Set<string>();
+  const exams = new Map<string, { slug: string }>();
+
+  for (const file of filesUnder(path.join(certDir, 'study'))) {
+    if (!/\.md$/i.test(file)) continue;
+    const text = fs.readFileSync(file, 'utf8');
+    const moduleId = owned(file, text);
+    if (!moduleId) continue;
+    if (/recall/i.test(path.basename(file))) recallByModule.set(moduleId, { slug: contentSlug(file) });
+    if (/miss[ -]?log/i.test(path.basename(file))) misses.add(moduleId);
+  }
+  for (const file of filesUnder(path.join(certDir, 'exams'))) {
+    if (!/\.json$/i.test(file)) continue;
+    const text = fs.readFileSync(file, 'utf8');
+    let declaredModule: string | undefined;
+    try {
+      declaredModule = (JSON.parse(text) as { module?: string }).module;
+    } catch {
+      continue;
+    }
+    const moduleId = moduleIdFromContent(file, `---\nmodule: ${declaredModule ?? ''}\n---`, byDay);
+    if (moduleId) exams.set(moduleId, { slug: contentSlug(file) });
+  }
+  return modules.map((module) => ({
+    ...module,
+    ...(recallByModule.has(module.id) ? { recall: recallByModule.get(module.id)! } : {}),
+    ...(misses.has(module.id) ? { misses: true } : {}),
+    ...(exams.has(module.id) ? { exam: exams.get(module.id)! } : {}),
+  }));
+}
 
 export interface PullResult {
   written: string[];
@@ -75,8 +129,8 @@ function studyModules(vaultDir: string, all: string[], notes: string[], manifest
     });
 }
 
-export async function pullVault(opts: { vaultDir: string; outDir: string }): Promise<PullResult> {
-  const { vaultDir, outDir } = opts;
+export async function pullVault(opts: { vaultDir: string; outDir: string; contentDir?: string }): Promise<PullResult> {
+  const { vaultDir, outDir, contentDir = path.resolve('src/content/certs') } = opts;
   const manifestPath = path.join(vaultDir, '.publish/manifest.json');
   if (!fs.existsSync(manifestPath)) {
     throw new Error(`vault pull: manifest not found at ${manifestPath}`);
@@ -169,7 +223,7 @@ export async function pullVault(opts: { vaultDir: string; outDir: string }): Pro
   fs.writeFileSync(path.join(outDir, '_site.json'), JSON.stringify(siteConfig, null, 2) + '\n');
 
   // SF1 keeps old hub loaders until SF2; this normalized index is new source for study pages.
-  const study = buildStudyIndex({ cert: 'ceh', modules: studyModules(vaultDir, all, notes, manifest) });
+  const study = buildStudyIndex({ cert: 'ceh', modules: assignModuleTools(studyModules(vaultDir, all, notes, manifest), path.join(contentDir, 'ceh')) });
   fs.writeFileSync(path.join(outDir, '_study.json'), JSON.stringify(study, null, 2) + '\n');
 
   const roadmapNote = notes.find((note) => /(?:^|\/)Plan\/[^/]*Roadmap[^/]*\.md$/i.test(note));

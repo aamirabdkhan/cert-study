@@ -112,6 +112,35 @@ test('pullVault writes study index for published vault modules only', async () =
   assert.ok(!study.modules.some((entry: { code: string }) => entry.code === 'M02'));
 });
 
+test('pullVault assigns recall, miss-log, and exam tools only to their owning module', async () => {
+  const v = fs.mkdtempSync(path.join(os.tmpdir(), 'vault-module-tools-'));
+  const content = fs.mkdtempSync(path.join(os.tmpdir(), 'cert-content-'));
+  const day1 = 'CEH/Day - 1';
+  const day2 = 'CEH/Day - 2';
+  fs.mkdirSync(path.join(v, '.publish'), { recursive: true });
+  fs.mkdirSync(path.join(v, day1), { recursive: true });
+  fs.mkdirSync(path.join(v, day2), { recursive: true });
+  fs.mkdirSync(path.join(content, 'ceh/study'), { recursive: true });
+  fs.mkdirSync(path.join(content, 'ceh/exams'), { recursive: true });
+  fs.writeFileSync(path.join(v, '.publish/manifest.json'), JSON.stringify({ version: 1, published: ['CEH'], excluded: [] }));
+  fs.writeFileSync(path.join(v, day1, 'M01 Intro (hourly).md'), '# M01 Intro');
+  fs.writeFileSync(path.join(v, day2, 'M02 Recon (hourly).md'), '# M02 Recon');
+  fs.writeFileSync(path.join(content, 'ceh/study/recall-day1.md'), '---\nday: 1\n---\n# Recall\n\n1. Prompt');
+  fs.writeFileSync(path.join(content, 'ceh/study/miss-log.md'), '| Fact | Module | Trap |\n|---|---|---|\n| Fact | [[Module 01 - Intro]] | blank |');
+  fs.writeFileSync(path.join(content, 'ceh/exams/m01-final.json'), JSON.stringify({ id: 'm01-final', module: 'M01', questions: [] }));
+  fs.writeFileSync(path.join(content, 'ceh/exams/mock-mixed.json'), JSON.stringify({ id: 'mock-mixed', questions: [{ module: 'M02' }] }));
+
+  const out = tmpOut();
+  await pullVault({ vaultDir: v, outDir: out, contentDir: content });
+  const modules = JSON.parse(fs.readFileSync(path.join(out, '_study.json'), 'utf8')).modules;
+  assert.deepEqual(modules.find((m: { id: string }) => m.id === 'm01').recall, { slug: 'recall-day1' });
+  assert.equal(modules.find((m: { id: string }) => m.id === 'm01').misses, true);
+  assert.deepEqual(modules.find((m: { id: string }) => m.id === 'm01').exam, { slug: 'm01-final' });
+  assert.equal(modules.find((m: { id: string }) => m.id === 'm02').recall, undefined);
+  assert.equal(modules.find((m: { id: string }) => m.id === 'm02').misses, undefined);
+  assert.equal(modules.find((m: { id: string }) => m.id === 'm02').exam, undefined);
+});
+
 test('pullVault emits only answerable single-answer MCQs and derives quiz count from them', async () => {
   const v = fs.mkdtempSync(path.join(os.tmpdir(), 'vault-quiz-filter-'));
   const dayDir = 'CEH/Day - 1';

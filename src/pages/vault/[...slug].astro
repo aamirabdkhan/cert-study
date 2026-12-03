@@ -3,6 +3,8 @@ import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Nav from '../../components/Nav.astro';
 import { vaultNoteSlug } from '../../lib/vault/route.ts';
+import { studyRunBackLink } from '../../lib/note-page.ts';
+import { readStudyIndex } from '../../lib/study/load.ts';
 
 export async function getStaticPaths() {
   const notes = await getCollection('vault');
@@ -16,13 +18,15 @@ const { entryId } = Astro.props;
 const notes = await getCollection('vault');
 const entry = notes.find((e) => e.id === entryId)!;
 const { Content } = await render(entry);
+const backLink = studyRunBackLink(`/vault/${vaultNoteSlug(entry.id)}`, readStudyIndex());
 const title =
   (entry.data as { title?: string }).title ??
   entry.id.split('/').pop()!.replace(/[-_]+/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
 ---
 <Base title={title} body={entry.body}>
   <Nav slot="nav" />
-  <article>
+  <article><a class="back lbl" href={backLink.href}>← {backLink.label}</a>
     <Content />
   </article>
 </Base>
+<style>.back { display: inline-flex; min-height: 44px; align-items: center; text-decoration: none; }</style>

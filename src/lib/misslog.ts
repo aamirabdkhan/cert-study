@@ -1,3 +1,5 @@
+import { canonicalModuleId } from './study/module-id.ts';
+
 export interface MissCard {
   front: string;
   back: string;
@@ -10,6 +12,7 @@ export interface MissCard {
 
 export interface ParseMissLogOptions {
   includeRetired?: boolean;
+  moduleId?: string;
 }
 
 const missLogFiles: Record<string, string> = import.meta.env
@@ -213,7 +216,10 @@ export function buildMissCards(
     .filter(([path]) => path.match(/\/certs\/([^/]+)\//)?.[1] === certId)
     .sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true }));
 
-  return matchingEntries.flatMap(([, markdown]) => parseMissLog(markdown, options));
+  const moduleId = canonicalModuleId(options.moduleId);
+  return matchingEntries
+    .flatMap(([, markdown]) => parseMissLog(markdown, options))
+    .filter((card) => !moduleId || canonicalModuleId(card.module) === moduleId);
 }
 
 /** Load all bundled active miss-log cards for a certification. */

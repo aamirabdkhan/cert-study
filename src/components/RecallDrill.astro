@@ -7,6 +7,7 @@ interface Props {
   certCode: string;
   certTitle: string;
   storageKey?: string;
+  backHref?: string;
 }
 
 const {
@@ -15,6 +16,7 @@ const {
   certCode,
   certTitle,
   storageKey = `cert-study:recall:${certId}`,
+  backHref = `/certs/${certId}`,
 } = Astro.props;
 
 const firstSheet = sheets[0] ?? null;
@@ -29,7 +31,7 @@ const hasPrompts = Boolean(firstSheet && firstSheet.prompts.length > 0);
 >
   <header class="head">
     <div class="head-left">
-      <a class="back lbl" href={`/certs/${certId}`}>← {certCode}</a>
+      <a class="back lbl" href={backHref}>← {certCode}</a>
       <p class="lbl kind">Study · Recall Drill</p>
       <h1 data-sheet-title>{firstSheet ? firstSheet.title : `${certTitle} Recall`}</h1>
       {firstSheet?.day !== undefined && (
@@ -46,7 +48,7 @@ const hasPrompts = Boolean(firstSheet && firstSheet.prompts.length > 0);
   {!hasPrompts ? (
     <div class="empty">
       <p>No recall sheets available yet.</p>
-      <a class="back-link mono" href={`/certs/${certId}`}>← Back to {certCode}</a>
+      <a class="back-link mono" href={backHref}>← Back to {certCode}</a>
     </div>
   ) : (
     <>

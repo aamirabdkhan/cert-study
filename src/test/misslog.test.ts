@@ -88,6 +88,18 @@ test('buildMissCards filters by certId and ignores other certs', () => {
   assert.equal(cards[0]?.front, 'COBIT');
 });
 
+test('buildMissCards filters by canonical module id, including display and wikilink module names', () => {
+  const log = `| Fact | Module | Trap |
+|---|---|---|
+| M01 fact = shown | [[Module 01 - Intro]] | blank |
+| M02 fact = hidden | M02 Footprinting | blank |
+`;
+  const files = { '../content/certs/ceh/study/miss-log.md': log };
+
+  assert.deepEqual(buildMissCards(files, 'ceh', { moduleId: 'm01' }).map((card) => card.fact), ['M01 fact = shown']);
+  assert.deepEqual(buildMissCards(files, 'ceh', { moduleId: 'module 02' }).map((card) => card.fact), ['M02 fact = hidden']);
+});
+
 test('loadMissLog returns empty array for unknown cert', () => {
   assert.deepEqual(loadMissLog('missing-cert'), []);
 });

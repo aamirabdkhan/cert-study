@@ -1,0 +1,18 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import Nav from '../../../../components/Nav.astro';
+import MissReview from '../../../../components/MissReview.astro';
+import { loadCert } from '../../../../lib/certs.ts';
+import { loadMissLog } from '../../../../lib/misslog.ts';
+import { readStudyIndex } from '../../../../lib/study/load.ts';
+
+export const prerender = true;
+export async function getStaticPaths() {
+  const index = readStudyIndex();
+  return index.modules.map((module) => ({ params: { cert: index.cert, module: module.id }, props: { module } }));
+}
+const { cert, module } = Astro.params;
+const manifest = loadCert(cert!);
+const cards = loadMissLog(cert!, { moduleId: module! });
+---
+<Base title={`${manifest.code} ${module?.toUpperCase()} miss-log`} description={`Module miss-log review for ${manifest.title}.`}><Nav slot="nav" /><MissReview cards={cards} certId={cert!} certCode={manifest.code} certTitle={manifest.title} title={`${module?.toUpperCase()} Miss-Log Review`} backHref={`/certs/${cert}/${module}`} /></Base>

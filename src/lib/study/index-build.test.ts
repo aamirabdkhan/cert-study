@@ -71,3 +71,20 @@ test('buildStudyIndex carries section quiz questions for the interactive route',
     count: 1, questions: [{ question: 'Pick one', choices: ['A', 'B'], correctIndex: 1 }],
   });
 });
+
+test('buildStudyIndex emits module tools only for module-owned content', () => {
+  const index = buildStudyIndex({
+    cert: 'ceh',
+    modules: [
+      { published: true, id: 'm01', code: 'M01', title: 'Intro', day: 1, noteRoute: '/vault/m01', noteMarkdown: '', cards: [], quizCounts: {}, recall: { slug: 'recall-day1' }, misses: true, exam: { slug: 'm01-final' } },
+      { published: true, id: 'm02', code: 'M02', title: 'Footprinting', day: 2, noteRoute: '/vault/m02', noteMarkdown: '', cards: [], quizCounts: {} },
+    ],
+  });
+
+  assert.deepEqual(index.modules[0]?.recall, { slug: 'recall-day1' });
+  assert.equal(index.modules[0]?.misses, true);
+  assert.deepEqual(index.modules[0]?.exam, { slug: 'm01-final' });
+  assert.equal(index.modules[1]?.recall, undefined);
+  assert.equal(index.modules[1]?.misses, undefined);
+  assert.equal(index.modules[1]?.exam, undefined);
+});

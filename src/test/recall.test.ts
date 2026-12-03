@@ -128,6 +128,16 @@ day: 1
   assert.equal(sheets[1]?.day, 2);
 });
 
+test('buildRecallSheets limits sheets to canonical module id from frontmatter, filename, or day', () => {
+  const files = {
+    '../content/certs/ceh/study/recall-day1.md': '---\nday: 1\n---\n# M01\n\n1. First.',
+    '../content/certs/ceh/study/m02-recall.md': '---\nmodule: Module 02\n---\n# M02\n\n1. Second.',
+  };
+
+  assert.deepEqual(buildRecallSheets(files, 'ceh', 'm01').map((sheet) => sheet.id), ['recall-day1']);
+  assert.deepEqual(buildRecallSheets(files, 'ceh', 'M02').map((sheet) => sheet.id), ['m02-recall']);
+});
+
 test('loadRecallSheets returns empty array for unknown cert', () => {
   assert.deepEqual(loadRecallSheets('missing-cert'), []);
 });
