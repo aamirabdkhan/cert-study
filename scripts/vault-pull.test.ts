@@ -112,6 +112,36 @@ test('pullVault writes study index for published vault modules only', async () =
   assert.ok(!study.modules.some((entry: { code: string }) => entry.code === 'M02'));
 });
 
+test('pullVault emits only answerable single-answer MCQs and derives quiz count from them', async () => {
+  const v = fs.mkdtempSync(path.join(os.tmpdir(), 'vault-quiz-filter-'));
+  const dayDir = 'CEH/Day - 1';
+  fs.mkdirSync(path.join(v, '.publish'), { recursive: true });
+  fs.mkdirSync(path.join(v, dayDir), { recursive: true });
+  fs.writeFileSync(path.join(v, '.publish/manifest.json'), JSON.stringify({ version: 1, published: [dayDir], excluded: [] }));
+  fs.writeFileSync(path.join(v, dayDir, 'M01 Intro (hourly).md'), '# M01 Intro (hourly)\n\n## Hour 1: Quiz');
+  fs.writeFileSync(path.join(v, dayDir, 'M01 Session 1 Quiz.md'), `**1. Kept?**
+- [ ] Wrong
+- [x] Right
+
+**2. Fill this blank: ____**
+
+**3. Multiple answers?**
+- [x] First
+- [x] Second
+
+**4. No answer?**
+- [ ] Alpha
+- [ ] Beta
+`);
+
+  const out = tmpOut();
+  await pullVault({ vaultDir: v, outDir: out });
+  const study = JSON.parse(fs.readFileSync(path.join(out, '_study.json'), 'utf8'));
+  const quiz = study.modules[0].sections[0].quiz;
+  assert.deepEqual(quiz.questions, [{ question: 'Kept?', choices: ['Wrong', 'Right'], correctIndex: 1 }]);
+  assert.equal(quiz.count, quiz.questions.length);
+});
+
 test('pullVault excludes manifest-blocked deck and quiz files from the public study index', async () => {
   const v = fs.mkdtempSync(path.join(os.tmpdir(), 'vault-study-gate-'));
   const dayDir = 'CEH/Day - 1';

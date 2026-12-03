@@ -57,15 +57,17 @@ function studyModules(vaultDir: string, all: string[], notes: string[], manifest
         );
         for (const [slug, quiz] of Object.entries(quizIndex)) {
           const prior = quizCounts[section];
-          const count = typeof prior === 'number' ? prior : prior?.count ?? 0;
           const questions = typeof prior === 'number' ? [] : prior?.questions ?? [];
+          const emitted = quiz.questions.flatMap((question) => {
+            const correctIndex = question.answer ? question.options.indexOf(question.answer) : -1;
+            return question.options.length >= 2 && correctIndex >= 0
+              ? [{ question: question.stem, choices: question.options, correctIndex }]
+              : [];
+          });
+          const nextQuestions = [...questions, ...emitted];
           quizCounts[section] = {
-            count: count + quiz.questions.length,
-            questions: [...questions, ...quiz.questions.map((question) => ({
-              question: question.stem,
-              choices: question.options,
-              correctIndex: question.answer ? question.options.indexOf(question.answer) : -1,
-            }))],
+            count: nextQuestions.length,
+            questions: nextQuestions,
           };
         }
       }

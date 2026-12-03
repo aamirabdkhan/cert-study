@@ -5,7 +5,7 @@ import { localStorageBackend, type SrsBackend } from '../../lib/srs/store.ts';
 import { getSupabaseClient } from '../../lib/auth/supabase-client.ts';
 import { chooseSyncedBackend } from '../auth/sync.ts';
 import { SignIn } from '../auth/SignIn.tsx';
-import { createReviewSession, nextCard, type ReviewSession } from './review-core.ts';
+import { createReviewSession, mergeReviewSession, nextCard, type ReviewSession } from './review-core.ts';
 import '../../styles/flashcard.css';
 
 type Filter = 'ALL' | 'CORE' | 'SKIM';
@@ -29,6 +29,7 @@ function intervalHint(days: number): string {
 
 export function FlashcardReview({ cards, noteHref, cert }: { cards: Card[]; noteHref: string; cert: string }) {
   const backend = useRef<SrsBackend>();
+  const hydrated = useRef(false);
   const history = useRef<{ session: ReviewSession; cardId: string; previous: ReturnType<SrsBackend['getAll']>[string] | undefined }[]>([]);
   const toastTimer = useRef<ReturnType<typeof setTimeout>>();
   const [filter, setFilter] = useState<Filter>('ALL');
@@ -56,17 +57,23 @@ export function FlashcardReview({ cards, noteHref, cert }: { cards: Card[]; note
   useEffect(() => {
     const local = localStorageBackend();
     backend.current = local;
-    reset('ALL', true);
+    if (!hydrated.current) {
+      hydrated.current = true;
+      const now = Date.now();
+      setSession(createReviewSession(shuffle(activeCards('ALL')), local.getAll(), now));
+      setPosition(0);
+      setFlipped(false);
+    }
     const select = async (userId: string | null) => {
       backend.current = await chooseSyncedBackend(getSupabaseClient(), userId, local, cert);
-      reset('ALL', true);
+      setSession((currentSession) => mergeReviewSession(currentSession, backend.current?.getAll() ?? {}));
     };
     const client = getSupabaseClient();
     if (client) void client.auth.getSession().then(({ data }) => select(data.session?.user.id ?? null));
     const onAuth = (event: Event) => void select((event as CustomEvent<string | null>).detail);
     window.addEventListener('cert-sync-auth', onAuth);
     return () => { window.removeEventListener('cert-sync-auth', onAuth); if (toastTimer.current) clearTimeout(toastTimer.current); };
-    // Mount only: hydrate from local storage and shuffle after client render.
+    // Mount only: hydrate and shuffle once after client render.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

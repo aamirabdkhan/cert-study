@@ -13,11 +13,11 @@ test('normalizeTsvDeck strips Anki headers and malformed lines', () => {
   });
 });
 
-test('ingestQuizNote parses question counts and flags blank answer-key cells', () => {
+test('ingestQuizNote counts only answerable MCQs', () => {
   const md = `**1. First question?**\r\n- [ ] Alpha\r\n- [ ] Beta\r\n\r\n**2. Second question?**\r\n- [ ] Yes\r\n- [ ] No\r\n\r\n### ANSWER KEY\r\n| Q | Answer | Key Concept |\r\n|---|---|---|\r\n| 1 | Beta | First concept. |\r\n| 2 |  | Missing key. |\r\n`;
   const res = ingestQuizNote(md);
-  assert.equal(res.questionCount, 2);
-  assert.deepEqual(res.missingAnswers, [2]);
+  assert.equal(res.questionCount, 1);
+  assert.deepEqual(res.missingAnswers, []);
   assert.ok(!res.markdown.includes('\r'));
 });
 

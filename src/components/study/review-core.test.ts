@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import type { Card } from '../../lib/study/deck.ts';
-import { createReviewSession, nextCard } from './review-core.ts';
+import { createReviewSession, mergeReviewSession, nextCard } from './review-core.ts';
 
 const NOW = 1_700_000_000_000;
 const cards: Card[] = [
@@ -21,4 +21,14 @@ test('again requeues card once, then rating every queued card terminates session
   session = nextCard(session, 'good', NOW);
   session = nextCard(session, 'good', NOW);
   assert.equal(session.queue.length, 0);
+});
+
+test('backend state merge preserves current queue order', () => {
+  const session = createReviewSession(cards, {}, NOW);
+  const merged = mergeReviewSession(session, {
+    two: { ease: 2.5, intervalDays: 3, due: NOW + 86_400_000, reps: 2, lapses: 0, lastReviewed: NOW },
+  });
+
+  assert.deepEqual(merged.queue.map((entry) => entry.card.cardId), ['one', 'two']);
+  assert.equal(merged.states.two?.reps, 2);
 });

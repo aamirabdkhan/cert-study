@@ -8,6 +8,10 @@ export function createReviewSession(cards: Card[], states: Record<string, SrsSta
   return { queue: cards.filter((card) => !states[card.cardId] || states[card.cardId].due <= now).map((card) => ({ card, requeued: false })), states: { ...states } };
 }
 
+export function mergeReviewSession(session: ReviewSession, states: Record<string, SrsState>): ReviewSession {
+  return { queue: session.queue, states: { ...session.states, ...states } };
+}
+
 export function nextCard(session: ReviewSession, rating: Rating, now: number): ReviewSession {
   const [current, ...rest] = session.queue;
   if (!current) return session;
