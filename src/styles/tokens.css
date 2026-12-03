@@ -9,6 +9,12 @@
   --accent: #e2362f;
   /* secondary accent — technical/annotation tint for sub-heading hierarchy only */
   --accent-2: #2b6a8a;
+  /* note content hierarchy — tune reading colors here, not app chrome */
+  --note-heading-h1: var(--fg);
+  --note-heading-h2: var(--accent);
+  --note-heading-h3: var(--accent-2);
+  --note-heading-muted: var(--mut);
+  --note-strong: var(--accent);
 
   /* light (warm paper) */
   --bg: #f3efe6;

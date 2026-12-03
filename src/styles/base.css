@@ -56,17 +56,18 @@ article img { max-width: 100%; height: auto; border-radius: var(--radius); curso
 /* --- note reading (mobile-first legibility) --- */
 article { font-size: 1.02rem; line-height: 1.72; }
 article > * + * { margin-top: var(--s4); }
-/* color-coded heading hierarchy: fg major → accent-2 subsection → mono-muted label */
-article h2 { font-size: 1.5rem; margin-top: var(--s7); padding-bottom: var(--s2); border-bottom: 1px solid var(--line); color: var(--fg); }
-article h3 { font-size: 1.2rem; margin-top: var(--s6); color: var(--accent-2); }
-article h4 { font-size: 0.82rem; margin-top: var(--s5); color: var(--mut); font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; }
+/* Note-only hierarchy: strongest ink → vermillion → calm annotation → muted labels. */
+article h1 { color: var(--note-heading-h1); }
+article h2 { font-size: 1.5rem; margin-top: var(--s7); padding-bottom: var(--s2); border-bottom: 1px solid var(--line); color: var(--note-heading-h2); }
+article h3 { font-size: 1.2rem; margin-top: var(--s6); color: var(--note-heading-h3); }
+article h4, article h5, article h6 { font-size: 0.82rem; margin-top: var(--s5); color: var(--note-heading-muted); font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; }
 article p { margin: 0; overflow-wrap: break-word; }
 article ul, article ol { margin: 0; padding-left: 1.3em; }
 article li + li { margin-top: var(--s2); }
 article li { line-height: 1.6; }
 article :not(pre) > code { font-family: var(--font-mono); font-size: 0.88em; background: var(--surface); border: 1px solid var(--line-soft); border-radius: 5px; padding: 1px 5px; overflow-wrap: anywhere; }
 article blockquote { margin: var(--s4) 0; padding-left: var(--s4); border-left: 3px solid var(--line); color: var(--mut); }
-article strong { color: var(--fg); font-weight: 650; }
+article strong { color: var(--note-strong); font-weight: 650; }
 article hr { margin: var(--s6) 0; }
 @media (max-width: 480px) {
   article { font-size: 1rem; }

@@ -1,0 +1,38 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../../../../layouts/Base.astro';
+import Nav from '../../../../../components/Nav.astro';
+import { renderMarkdown } from '../../../../../lib/markdown.ts';
+import { sliceHour } from '../../../../../lib/study/sections.ts';
+import { readStudyIndex } from '../../../../../lib/study/load.ts';
+import { vaultNoteSlug } from '../../../../../lib/vault/route.ts';
+
+export const prerender = true;
+
+export async function getStaticPaths() {
+  const index = readStudyIndex();
+  const notes = await getCollection('vault');
+  return index.modules.flatMap((module) => {
+    const note = notes.find((entry) => `/vault/${vaultNoteSlug(entry.id)}` === module.noteRoute);
+    if (!note) return [];
+    return module.sections.map((section) => ({
+      params: { cert: index.cert, module: module.id, section: section.id },
+      props: { module, section, noteMarkdown: note.body },
+    }));
+  });
+}
+
+const { module, section, noteMarkdown } = Astro.props;
+const hour = Number(section.id.replace(/^h/, ''));
+const markdown = sliceHour(noteMarkdown, hour);
+if (!markdown) throw new Error(`Missing Hour ${hour} in ${module.noteRoute}`);
+const html = await renderMarkdown(markdown);
+---
+<Base title={`${module.code} · Hour ${hour} · ${section.title}`} description={`${section.title} study note.`} body={markdown}>
+  <Nav slot="nav" />
+  <article>
+    <a class="back lbl" href={`/certs/${Astro.params.cert}/${module.id}`}>← Back to study run</a>
+    <Fragment set:html={html} />
+  </article>
+</Base>
+<style>.back { display: inline-flex; min-height: 44px; align-items: center; text-decoration: none; }</style>
